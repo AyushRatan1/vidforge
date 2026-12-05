@@ -3984,6 +3984,203 @@ KIT.planet = (o) => {
   return g;
 };
 
+// ================================================================== mountaineering kit (Everest, December 2026)
+// massif: one heightfield mesh for mountains, snowfields, ice walls and cloud seas. Local units are metres-ish.
+// o.size [w, d] and o.n (grid cells per side); o.peaks [[x, z, h, r, sharp], ...] (each peak a ridged pyramid, the
+// highest wins); o.ridges (main ridges per peak, 3); o.amp (rolling noise height everywhere), o.noise_scale;
+// o.incline (degrees: the ground rises towards -z, for an ice face); o.flat [x, z, r, y] pads levelled to y (a tent
+// ledge); o.palette "snow" (rock below o.snowline, snow on gentle slopes above), "ice", "moraine", "rock" or "cloud";
+// o.snowline (absolute height); o.crest {x, base, incline, side} adds a knife-edge ridge rising towards -z.
+// The surface is coloured by slope and height, so faces read as rock and snow.
+const PALETTES = {
+  snow: { snow: "#eef2f7", snow2: "#c9d6e4", rock: "#3e4046", rock2: "#5e6067", slope: 0.42, line: 0.16 },
+  ice: { snow: "#e9f2f9", snow2: "#bcd6ea", rock: "#8fb6d6", rock2: "#a9c9e2" },
+  moraine: { snow: "#eef2f6", snow2: "#cfd7e0", rock: "#6b6560", rock2: "#8a827a" },
+  rock: { snow: "#e8ecf1", snow2: "#c3ccd6", rock: "#4f4a46", rock2: "#77706a" },
+  cloud: { snow: "#f4f7fb", snow2: "#c8d4e4", rock: "#bccadb", rock2: "#e6edf5" },
+};
+function massifHeight(o) {
+  const peaks = (o.peaks || []).map((p) => ({ x: num(p[0], 0), z: num(p[1], 0), h: num(p[2], 100), r: num(p[3], 120), k: num(p[4], 1.6) }));
+  const n1 = vnoise(num(o.seed, 3), 64), n2 = vnoise(num(o.seed, 3) + 7, 64), r = rng(num(o.seed, 3) + 1);
+  const ridges = num(o.ridges, 3), phases = peaks.map(() => r() * 6.283), amp = num(o.amp, 0), ns = num(o.noise_scale, 0.012);
+  const inc = Math.tan(num(o.incline, 0) * Math.PI / 180), flats = o.flat || [];
+  const RA = num(o.ridge_amt, 1), WA = num(o.warp, 1), CA = num(o.crag, 1); const CR = o.crest || null;   // 0 makes peak tips exactly o.peaks heights
+  const fbm = (x, z) => n1(x * ns * 64 / 64, z * ns) * 0.6 + n2(x * ns * 2.7, z * ns * 2.7) * 0.3 + n1(x * ns * 7.3 + 3, z * ns * 7.3) * 0.1;
+  return (x, z) => {
+    let H = amp * (fbm(x, z) - 0.5) * 2 + inc * -z;
+    peaks.forEach((p, i) => {
+      const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz), th = Math.atan2(dz, dx);
+      const ridge = 1 + RA * (0.28 * Math.pow(Math.abs(Math.cos(ridges * th / 2 + phases[i])), 3) - 0.12);
+      const warp = 1 + (n2(x * 0.004 + i * 3, z * 0.004) - 0.5) * 0.35 * WA;
+      const s = clamp(1 - d / (p.r * ridge * warp));
+      if (s <= 0) return;
+      const crag = CA * ((n1(x * 0.02 + i, z * 0.02) - 0.5) * 0.16 + (n2(x * 0.07, z * 0.07 + i) - 0.5) * 0.05);
+      H = Math.max(H, p.h * Math.pow(s, p.k) * (1 + crag * (1 - s * 0.6)));
+    });
+    if (CR) H = Math.max(H, num(CR.base, 0) + Math.tan(num(CR.incline, 12) * Math.PI / 180) * -z - num(CR.side, 1.1) * Math.abs(x - num(CR.x, 0))
+                             - CA * (n1(x * 0.05, z * 0.05) - 0.5) * 2 * Math.min(1, Math.abs(x - num(CR.x, 0)) * 0.08));
+    for (const f of flats) {   // [x, z, r, y]: a levelled pad that blends out over half its radius
+      const d = Math.hypot(x - f[0], z - f[1]), w = 1 - smooth(clamp((d - f[2]) / (f[2] * 0.5)));
+      if (w > 0) H = lerp(H, f[3], w);
+    }
+    return H;
+  };
+}
+KIT.massif = (o) => {
+  const [W, D] = vec(o.size, [800, 800, 0]), n = Math.round(num(o.n, 160));
+  const geo = new T3.PlaneGeometry(W, D, n, n); geo.rotateX(-Math.PI / 2);
+  const Hf = massifHeight(o), P = PALETTES[o.palette || "snow"], pos = geo.attributes.position;
+  const ys = new Float32Array(pos.count);
+  for (let k = 0; k < pos.count; k++) { ys[k] = Hf(pos.getX(k), pos.getZ(k)); pos.setY(k, ys[k]); }
+  geo.computeVertexNormals();
+  const nrm = geo.attributes.normal, cols = new Float32Array(pos.count * 3), nz = vnoise(num(o.seed, 3) + 13, 64);
+  const cS = new T3.Color(P.snow), cS2 = new T3.Color(P.snow2), cR = new T3.Color(P.rock), cR2 = new T3.Color(P.rock2), c = new T3.Color(), c2 = new T3.Color();
+  let hmax = 1; for (const y of ys) hmax = Math.max(hmax, y);
+  const snowline = num(o.snowline, o.palette === "ice" || o.palette === "cloud" ? -1e9 : hmax * num(P.line, 0.32));
+  for (let k = 0; k < pos.count; k++) {
+    const x = pos.getX(k), z = pos.getZ(k), y = ys[k], ny = nrm.getY(k), jitter = nz(x * 0.01, z * 0.01) - 0.5;
+    c2.copy(cR).lerp(cR2, 0.5 + 0.5 * Math.sin(y * 0.08 + jitter * 6));          // rock in strata
+    c.copy(cS).lerp(cS2, clamp((1 - ny) * 1.6 + jitter * 0.4));                     // snow, bluer on steeper faces
+    const steep = o.palette === "cloud" ? 1 : smooth(clamp((ny - num(o.snow_slope, num(P.slope, 0.62)) - jitter * 0.25) / 0.12));
+    const high = smooth(clamp((y - snowline + jitter * hmax * 0.12) / Math.max(1, hmax * 0.06)));
+    c2.lerp(c, o.palette === "ice" ? 0.55 + 0.45 * steep : steep * high);
+    cols[3 * k] = c2.r; cols[3 * k + 1] = c2.g; cols[3 * k + 2] = c2.b;
+  }
+  geo.setAttribute("color", new T3.BufferAttribute(cols, 3));
+  const m = new THREE.Mesh(geo, o.palette === "cloud"
+    ? new T3.MeshLambertMaterial({ vertexColors: true, emissive: new T3.Color(o.glow || "#000000") })
+    : new THREE.MeshLambertMaterial({ vertexColors: true }));
+  if (o.palette === "cloud") { m.userData.noAO = true; m.castShadow = false; }
+  const g = new THREE.Group(); g.add(m);
+  g.userData.heightAt = Hf;
+  return g;
+};
+
+// tent: a dome tent about 2.2 m across (o.s scales it), o.color fly colour, a dark door on +z
+KIT.tent = (o) => {
+  const s = num(o.s, 1), g = new THREE.Group(), col = o.color || "#f2b01e";
+  const dome = new THREE.Mesh(new T3.SphereGeometry(1, 18, 9, 0, Math.PI * 2, 0, Math.PI / 2), mat(col));
+  dome.scale.set(1.15 * s, 0.85 * s, 0.95 * s); g.add(dome);
+  const door = new THREE.Mesh(new T3.SphereGeometry(1.002, 10, 6, -0.5, 1.0, 0.55, 1.0), mat(o.door || "#2a2622"));
+  door.scale.copy(dome.scale); door.rotation.y = 0; g.add(door);
+  const poleM = mat(o.pole || "#3a3a3a");
+  for (const a of [Math.PI / 4, -Math.PI / 4]) {
+    const arc = new THREE.Mesh(new T3.TorusGeometry(1.005, 0.018, 4, 24, Math.PI), poleM);
+    arc.scale.set(1.15 * s, 0.85 * s, 1); arc.rotation.y = a; g.add(arc);
+  }
+  const fly = new THREE.Mesh(new T3.CylinderGeometry(1.25 * s, 1.3 * s, 0.08 * s, 18), mat(shade(col, 0.8)));
+  fly.position.y = 0.04 * s; g.add(fly);
+  return g;
+};
+
+// prayerflags: strings of Tibetan prayer flags between o.points [[x,y,z], ...] (world positions), sagging, fluttering
+KIT.prayerflags = (o) => {
+  const g = new THREE.Group(), pts = (o.points || []).map((p) => vec(p)), cols = ["#2f6fd6", "#f4f4f0", "#d8332f", "#2e9d4c", "#f2c81f"];
+  const flags = [], fs = num(o.size, 0.34), gap = num(o.gap, 0.42), sag = num(o.sag, 0.08), lineM = new T3.LineBasicMaterial({ color: "#d9d2c3" });
+  let ci = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), N = Math.max(2, Math.floor(L / gap));
+    const at = (u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - sag * L * 4 * u * (1 - u), lerp(a[2], b[2], u)];
+    const lp = []; for (let k = 0; k <= 24; k++) lp.push(new T3.Vector3(...at(k / 24)));
+    g.add(new T3.Line(new T3.BufferGeometry().setFromPoints(lp), lineM));
+    const yaw = Math.atan2(b[0] - a[0], b[2] - a[2]);
+    for (let k = 1; k < N; k++) {
+      const p = at(k / N), f = new THREE.Mesh(new T3.PlaneGeometry(fs * 0.8, fs), new T3.MeshLambertMaterial({ color: cols[ci++ % 5], side: T3.DoubleSide }));
+      f.geometry.translate(0, -fs / 2, 0);
+      f.position.set(...p); f.rotation.y = yaw + Math.PI / 2; flags.push(f); g.add(f);
+    }
+  }
+  g.userData.abs = true;
+  const wind = num(o.wind, 1);
+  g.userData.tick = (t) => flags.forEach((f, k) => { f.rotation.x = Math.sin(t * 5.3 * wind + k * 0.9) * 0.35 * wind + 0.25 * wind; });
+  return g;
+};
+
+// climber: a high-altitude climber in a down suit, about 1.8 m tall, facing +z. o.suit, o.pants, o.helmet, o.pack;
+// o.oxygen (a bottle on the pack and a mask), o.lamp (a headlamp glow), o.walk (legs and arms swing, steps per
+// second), o.pose "climb" (arms up on the rope), o.axe (an ice axe in the right hand), o.s scale
+KIT.climber = (o) => {
+  const s = num(o.s, 1), g = new THREE.Group(), suit = o.suit || "#f0642a", pants = o.pants || suit;
+  const M = (c) => mat(c);
+  const leg = (x) => {
+    const hip = new THREE.Group(); hip.position.set(x * s, 0.88 * s, 0);
+    const th = new THREE.Mesh(new T3.CylinderGeometry(0.11 * s, 0.1 * s, 0.82 * s, 8), M(pants)); th.position.y = -0.41 * s; hip.add(th);
+    const boot = box(0.17 * s, 0.14 * s, 0.3 * s, M(o.boots || "#e8e2d4"), 0, -0.82 * s, 0.05 * s); hip.add(boot);
+    g.add(hip); return hip;
+  };
+  const L = leg(-0.12), R = leg(0.12);
+  const torso = new THREE.Mesh(new T3.CapsuleGeometry(0.25 * s, 0.42 * s, 4, 10), M(suit)); torso.position.y = 1.22 * s; g.add(torso);
+  const band = new THREE.Mesh(new T3.CylinderGeometry(0.26 * s, 0.26 * s, 0.06 * s, 12), M(o.harness || "#2b2f3a")); band.position.y = 0.97 * s; g.add(band);
+  const head = new THREE.Mesh(new T3.SphereGeometry(0.15 * s, 12, 10), M(o.hood || shade(suit, 0.9))); head.position.y = 1.7 * s; g.add(head);
+  const helm = new THREE.Mesh(new T3.SphereGeometry(0.165 * s, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), M(o.helmet || "#f5d21f")); helm.position.y = 1.73 * s; g.add(helm);
+  const gog = box(0.24 * s, 0.075 * s, 0.06 * s, M("#14161c"), 0, 1.71 * s, 0.13 * s); g.add(gog);
+  const pack = box(0.4 * s, 0.55 * s, 0.24 * s, M(o.pack || "#33476a"), 0, 1.2 * s, -0.3 * s); g.add(pack);
+  if (o.oxygen) {
+    const bot = new THREE.Mesh(new T3.CylinderGeometry(0.06 * s, 0.06 * s, 0.42 * s, 10), M("#d9532b")); bot.position.set(0.1 * s, 1.42 * s, -0.4 * s); g.add(bot);
+    const mask = box(0.14 * s, 0.1 * s, 0.08 * s, M("#2a2d33"), 0, 1.62 * s, 0.15 * s); g.add(mask);
+  }
+  if (o.lamp) { const gl = glow(o.lamp === true ? "#fff3cf" : o.lamp, 0.9 * s); gl.position.set(0, 1.78 * s, 0.2 * s); g.add(gl); }
+  const arm = (x) => {
+    const sh = new THREE.Group(); sh.position.set(x * s, 1.48 * s, 0);
+    const a = new THREE.Mesh(new T3.CylinderGeometry(0.08 * s, 0.075 * s, 0.62 * s, 8), M(suit)); a.position.y = -0.31 * s; sh.add(a);
+    const mitt = new THREE.Mesh(new T3.SphereGeometry(0.085 * s, 8, 6), M(o.mitts || "#1f2228")); mitt.position.y = -0.64 * s; sh.add(mitt);
+    g.add(sh); return sh;
+  };
+  const LA = arm(-0.33), RA = arm(0.33);
+  if (o.axe) {
+    const axe = new THREE.Group();
+    axe.add(box(0.035 * s, 0.6 * s, 0.035 * s, M("#30343a"), 0, -0.3 * s, 0));
+    axe.add(box(0.3 * s, 0.05 * s, 0.05 * s, M("#9aa1aa"), 0.05 * s, 0, 0));
+    axe.position.set(0, -0.64 * s, 0.05 * s); RA.add(axe);
+  }
+  const climb = o.pose === "climb", rate = num(o.walk, 0);
+  if (climb) { LA.rotation.x = -2.5; RA.rotation.x = -2.1; }
+  else { LA.rotation.z = -0.12; RA.rotation.z = 0.12; }
+  g.userData.tick = (t) => {
+    if (!rate) return;
+    const ph = Math.sin(t * rate * Math.PI);
+    L.rotation.x = ph * 0.45; R.rotation.x = -ph * 0.45;
+    if (climb) { LA.rotation.x = -2.5 + ph * 0.25; RA.rotation.x = -2.1 - ph * 0.25; }
+    else { LA.rotation.x = -ph * 0.35; RA.rotation.x = ph * 0.35; }
+    g.position.y = Math.abs(Math.cos(t * rate * Math.PI)) * 0.03 * s;
+  };
+  return g;
+};
+
+// seracs: a jumble of ice blocks (the Khumbu Icefall) over an area o.size [w, d], o.n blocks of o.min..o.max metres
+KIT.seracs = (o) => {
+  const r = rng(num(o.seed, 9)), [W, D] = vec(o.size, [60, 60, 0]), n = num(o.n, 60), g = new THREE.Group();
+  const cols = o.colors || ["#eef5fb", "#dbeaf6", "#c4dcef", "#f6f9fc"], lo = num(o.min, 1.5), hi = num(o.max, 7);
+  const keep = o.keep_clear || [];   // [[x, z, r], ...] areas left open (a path, a crevasse)
+  for (let k = 0; k < n; k++) {
+    const x = (r() - 0.5) * W, z = (r() - 0.5) * D;
+    if (keep.some((c) => Math.hypot(x - c[0], z - c[1]) < c[2])) continue;
+    const sz = lo + Math.pow(r(), 2) * (hi - lo), h = sz * (0.6 + r() * 0.9);
+    const b = new THREE.Mesh(new T3.BoxGeometry(sz * (0.7 + r() * 0.6), h, sz * (0.7 + r() * 0.6)), mat(cols[Math.floor(r() * cols.length)]));
+    b.position.set(x, h * 0.3, z); b.rotation.set((r() - 0.5) * 0.5, r() * 3, (r() - 0.5) * 0.5);
+    g.add(b);
+  }
+  return g;
+};
+
+// rope: a fixed line through o.points (world positions), o.color, o.r thickness
+KIT.rope = (o) => {
+  const pts = (o.points || []).map((p) => new T3.Vector3(...vec(p)));
+  const g = new THREE.Group();
+  if (pts.length >= 2) g.add(new THREE.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts), Math.max(16, pts.length * 12), num(o.r, 0.03), 5), mat(o.color || "#e0453a")));
+  g.userData.abs = true;
+  return g;
+};
+
+// lamps: headlamps of a line of climbers in the dark, glows at o.points (world positions), gently bobbing
+KIT.lamps = (o) => {
+  const g = new THREE.Group(), list = [];
+  (o.points || []).forEach((p, k) => { const gl = glow(o.color || "#fff1c4", num(o.size, 2)); gl.position.set(...vec(p)); gl.userData.y0 = gl.position.y; list.push(gl); g.add(gl); });
+  g.userData.abs = true;
+  g.userData.tick = (t) => list.forEach((gl, k) => { gl.position.y = gl.userData.y0 + Math.sin(t * 2.2 + k * 1.7) * 0.06; gl.material.opacity = 0.8 + 0.2 * Math.sin(t * 3 + k); });
+  return g;
+};
+
 // ---------------- subduction: a cutaway block of a subduction zone, the way geology diagrams draw it: an ocean plate
 // sliding under a continent, the sea on top, a coastal town and forest. Local units (block 120 wide, front face at
 // z = +depth); o.scale scales it. o.strain [{at, s}] 0..1: the locked edge is dragged down and the coast bulges;
