@@ -6,6 +6,11 @@
 import * as T3 from "./vendor/three.module.js";
 import { mergeGeometries } from "./vendor/BufferGeometryUtils.js";
 import { HDRLoader } from "./vendor/HDRLoader.js";
+import { EffectComposer } from "./vendor/EffectComposer.js";
+import { ShaderPass } from "./vendor/ShaderPass.js";
+import { UnrealBloomPass } from "./vendor/UnrealBloomPass.js";
+import { GTAOPass } from "./vendor/GTAOPass.js";
+import { BokehPass } from "./vendor/BokehPass.js";
 
 // ------------------------------------------------------------------ look: physically based mode
 // world.look = {pbr: true, ...} turns every Lambert/Phong material the kits make into a MeshStandardMaterial, so the
@@ -28,8 +33,51 @@ function stdParams(p = {}, kind) {
   if (q.envMapIntensity === undefined) q.envMapIntensity = num(LOOK.env, 1);
   return q;
 }
-function LambertShim(p) { return PBR ? new T3.MeshStandardMaterial(stdParams(p, "lambert")) : new T3.MeshLambertMaterial(p); }
-function PhongShim(p) { return PBR ? new T3.MeshStandardMaterial(stdParams(p, "phong")) : new T3.MeshPhongMaterial(p); }
+// Surface detail: in PBR mode every plain (untextured, opaque) surface gets a faint world-space grain, so big flat
+// faces read as stone, snow or paint instead of plastic. Octaves smaller than a pixel fade out, so it never shimmers.
+// look.detail sets the strength (0.14, false for none), look.detail_scale the size (0.6 = features about 1.7 units).
+const DETAIL = { amt: { value: 0.14 }, scale: { value: 0.6 } };
+const DETAIL_GLSL = `
+uniform float dAmt; uniform float dScale; varying vec3 vWPos;
+float dHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float dNoise(vec3 x) {
+  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(dHash(i), dHash(i + vec3(1, 0, 0)), f.x), mix(dHash(i + vec3(0, 1, 0)), dHash(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(dHash(i + vec3(0, 0, 1)), dHash(i + vec3(1, 0, 1)), f.x), mix(dHash(i + vec3(0, 1, 1)), dHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+float detailFactor(vec3 p) {
+  vec3 q = p * dScale; float n = 0.0, a = 0.5, tot = 0.0;
+  for (int o = 0; o < 4; o++) {
+    float w = a * (1.0 - smoothstep(0.35, 1.0, length(fwidth(q))));
+    n += w * (dNoise(q) - 0.5); tot += a; q *= 2.03; a *= 0.5;
+  }
+  return 1.0 + dAmt * 2.0 * n / tot;
+}`;
+function addDetail(m) {
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.dAmt = DETAIL.amt; sh.uniforms.dScale = DETAIL.scale;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWPos;")
+      .replace("#include <project_vertex>", `#include <project_vertex>
+        #ifdef USE_INSTANCING
+          vWPos = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
+        #else
+          vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+        #endif`);
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + DETAIL_GLSL)
+      .replace("#include <map_fragment>", "#include <map_fragment>\n  diffuseColor.rgb *= detailFactor(vWPos);");
+  };
+  m.customProgramCacheKey = () => "vf-detail";
+  return m;
+}
+function stdMat(p = {}, kind) {
+  const q = stdParams(p, kind), plain = !q.map && !q.transparent && !p.noDetail;
+  delete q.noDetail;
+  const m = new T3.MeshStandardMaterial(q);
+  return plain && DETAIL.amt.value > 0 ? addDetail(m) : m;
+}
+function plainParams(p = {}) { const q = { ...p }; delete q.noDetail; return q; }
+function LambertShim(p) { return PBR ? stdMat(p, "lambert") : new T3.MeshLambertMaterial(plainParams(p)); }
+function PhongShim(p) { return PBR ? stdMat(p, "phong") : new T3.MeshPhongMaterial(plainParams(p)); }
 const THREE = { ...T3, MeshLambertMaterial: LambertShim, MeshPhongMaterial: PhongShim };
 
 // ------------------------------------------------------------------ assets (served from ./assets, loaded before setup)
@@ -3606,6 +3654,7 @@ function makeCamera(keys, W, H, far = 400) {
         tmp.y += shake * (Math.sin(t * 11.3 + 1) * 0.6 + Math.sin(t * 5.3) * 0.4);
       }
       cam.position.copy(tmp); cam.lookAt(tmpL);
+      cam.userData.focus = tmp.distanceTo(tmpL);
       if (roll) cam.rotateZ(roll * DEG);
       if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
     },
@@ -3613,6 +3662,120 @@ function makeCamera(keys, W, H, far = 400) {
 }
 
 // ------------------------------------------------------------------ world
+// ------------------------------------------------------------------ post: the finishing pass on every frame
+// The frame is drawn exactly as before (tone mapping, sRGB), copied, and then finished on top of that copy:
+// ambient occlusion (contact shadows in creases and where things meet the ground, at half resolution), an optional
+// depth of field, a soft bloom on the brightest highlights only, and a light grade (contrast, saturation, warmth,
+// vignette, a touch of lens fringe, optional grain). Pill tags live on their own layer and are drawn after the
+// finish, so they stay crisp. world.look.post = false turns all of it off; look.post = {ao, bloom, dof, grade}
+// tunes or disables each part (dof: {focus (distance, default the camera's look distance), aperture, maxblur}).
+const OVERLAY = 1;
+const GRADE = {
+  uniforms: { tDiffuse: { value: null }, contrast: { value: 1.06 }, saturation: { value: 1.08 }, warmth: { value: 0 },
+              vignette: { value: 0.3 }, grain: { value: 0 }, fringe: { value: 0.0008 }, seed: { value: 0 }, aspect: { value: 9 / 16 } },
+  vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float contrast, saturation, warmth, vignette, grain, fringe, seed, aspect;
+    varying vec2 vUv;
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233)) + seed) * 43758.5453); }
+    void main() {
+      vec2 d = vUv - 0.5;
+      vec3 c;
+      c.r = texture2D(tDiffuse, vUv + d * fringe).r;
+      c.g = texture2D(tDiffuse, vUv).g;
+      c.b = texture2D(tDiffuse, vUv - d * fringe).b;
+      c = (c - 0.5) * contrast + 0.5;
+      float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      c = mix(vec3(l), c, saturation);
+      c += vec3(warmth, warmth * 0.35, -warmth) * 0.06;
+      vec2 v = d * vec2(aspect, 1.0) * 1.6;
+      c *= 1.0 - vignette * smoothstep(0.35, 1.25, dot(v, v) * 1.6);
+      if (grain > 0.0) c += (hash(vUv * 1000.0) - 0.5) * grain;
+      gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+    }`,
+};
+const SOURCE = {   // hands the copied frame to the composer unchanged
+  uniforms: { tDiffuse: { value: null }, src: { value: null } },
+  vertexShader: GRADE.vertexShader,
+  fragmentShader: "uniform sampler2D src; varying vec2 vUv; void main() { gl_FragColor = texture2D(src, vUv); }",
+};
+let FX = null;
+function makePost(look, W, H) {
+  const P = look.post === false ? null : (typeof look.post === "object" ? look.post : {});
+  if (!P) return null;
+  const comp = new EffectComposer(R, new T3.WebGLRenderTarget(W, H, { type: T3.HalfFloatType }));
+  comp.setPixelRatio(1);
+  comp.setSize(W, H);
+  const frameTex = new T3.FramebufferTexture(W, H);
+  const src = new ShaderPass(SOURCE);
+  src.uniforms.src.value = frameTex;
+  comp.addPass(src);
+  let ao = null;
+  if (P.ao !== false) {
+    const A = typeof P.ao === "object" ? P.ao : {};
+    const res = num(A.res, 0.5);
+    ao = new GTAOPass(SCENE, CAM.cam, Math.round(W * res), Math.round(H * res));
+    ao.output = GTAOPass.OUTPUT.Default;
+    ao.blendIntensity = num(A.intensity, 0.7);
+    ao.updateGtaoMaterial({ radius: num(A.radius, 0.5), distanceExponent: 1, thickness: num(A.thickness, 1), scale: 1, samples: num(A.samples, 8), screenSpaceRadius: true });   // radius in screen terms, so it suits any world scale
+    ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, rings: 2, samples: 8 });
+    // sky domes, glows, clouds, water and anything see-through are not solid: keep them out of the occlusion
+    const hidden = [];
+    ao._overrideVisibility = function () {
+      SCENE.traverse((m) => {
+        if (!m.visible) return;
+        const mt = m.material;
+        if (m.isPoints || m.isLine || m.isSprite || m.userData.noAO || (mt && (mt.transparent || mt.side === T3.BackSide || mt.depthWrite === false))) {
+          m.visible = false; hidden.push(m);
+        }
+      });
+    };
+    ao._restoreVisibility = function () { for (const m of hidden) m.visible = true; hidden.length = 0; };
+    comp.addPass(ao);
+    ao.setSize(Math.round(W * res), Math.round(H * res));
+  }
+  let dof = null;
+  if (P.dof) {
+    const D = typeof P.dof === "object" ? P.dof : {};
+    dof = new BokehPass(SCENE, CAM.cam, { focus: num(D.focus, 20), aperture: num(D.aperture, 0.00012), maxblur: num(D.maxblur, 0.006) });
+    dof.userData = { auto: D.focus === undefined };
+    comp.addPass(dof);
+  }
+  if (P.bloom !== false) {
+    const B = typeof P.bloom === "object" ? P.bloom : {};
+    comp.addPass(new UnrealBloomPass(new T3.Vector2(W, H), num(B.strength, 0.28), num(B.radius, 0.35), num(B.threshold, 0.93)));
+  }
+  const grade = new ShaderPass(GRADE);
+  const G = typeof P.grade === "object" ? P.grade : {};
+  for (const k of ["contrast", "saturation", "warmth", "vignette", "grain", "fringe"]) if (typeof G[k] === "number") grade.uniforms[k].value = G[k];
+  grade.uniforms.aspect.value = W / H;
+  if (P.grade === false) { grade.uniforms.contrast.value = 1; grade.uniforms.saturation.value = 1; grade.uniforms.vignette.value = 0; grade.uniforms.fringe.value = 0; }
+  comp.addPass(grade);
+  return { comp, frameTex, ao, dof, grade, origin: new T3.Vector2(0, 0) };
+}
+
+// draw one frame: the world, then the finish, then the tags on top
+function draw(t) {
+  const cam = CAM.cam;
+  if (!FX) { cam.layers.enableAll(); R.render(SCENE, cam); return; }
+  cam.layers.set(0);
+  R.render(SCENE, cam);
+  R.copyFramebufferToTexture(FX.frameTex, FX.origin);
+  if (FX.dof && FX.dof.userData.auto) FX.dof.uniforms.focus.value = num(cam.userData.focus, 20);
+  FX.grade.uniforms.seed.value = (t * 7.31) % 13;
+  const au = R.shadowMap.autoUpdate;
+  R.shadowMap.autoUpdate = false;
+  FX.comp.render();
+  R.shadowMap.autoUpdate = au;
+  // tags: same camera, overlay layer only, drawn over the finished frame
+  const bg = SCENE.background, fog = SCENE.fog, ac = R.autoClear;
+  SCENE.background = null; R.autoClear = false;
+  cam.layers.set(OVERLAY);
+  R.render(SCENE, cam);
+  SCENE.background = bg; SCENE.fog = fog; R.autoClear = ac;
+  cam.layers.set(0);
+}
+
 let R = null, SCENE = null, CAM = null, TERRAIN = null, ITEMS = [], QUALITY = 0.9;
 
 const TONE = { neutral: T3.NeutralToneMapping, aces: T3.ACESFilmicToneMapping, agx: T3.AgXToneMapping };
@@ -3630,6 +3793,8 @@ async function setup(world, opts = {}) {
   const look = world.look || {};
   if (!!look.pbr !== PBR) MAT.clear();
   LOOK = look; PBR = !!look.pbr;
+  DETAIL.amt.value = look.detail === false ? 0 : num(look.detail, 0.14);
+  DETAIL.scale.value = num(look.detail_scale, 0.6);
   R.toneMapping = TONE[look.tone] || T3.NeutralToneMapping;
   await preload(world);
   R.setPixelRatio(1);
@@ -3667,6 +3832,7 @@ async function setup(world, opts = {}) {
     const make = KIT[o.type];
     if (!make) { console.warn("world3d: unknown object type " + o.type); continue; }
     const inner = make(o, TERRAIN);
+    if (typeof o.mag === "number" && o.mag !== 1) inner.scale.multiplyScalar(o.mag);   // any object, scaled up or down
     if (!FLIGHT_KIT.has(o.type)) shadow(inner, o.cast !== false, true);
     const holder = new THREE.Group();
     holder.add(inner);
@@ -3683,7 +3849,9 @@ async function setup(world, opts = {}) {
     ITEMS.push(it);
   }
   CAM = makeCamera(world.camera, W, H, num(world.far, 400));
-  return { objects: ITEMS.length, width: W, height: H };
+  if (FX) { FX.comp.dispose(); FX.frameTex.dispose(); }
+  FX = makePost(look, W, H);
+  return { objects: ITEMS.length, width: W, height: H, post: !!FX };
 }
 
 // Any object with a `path` and a {from, to} window travels along it (constant speed, eased at the ends), facing
@@ -3706,12 +3874,24 @@ function follower(o, holder) {
   };
 }
 
+// o.scale_keys [{at, s: [x, y, z] or a number}]: the object's scale eased between keys (stretching, squashing, growing)
+function scaleAt(keys, t) {
+  const ks = keys.map((k) => ({ at: num(k.at, 0), s: Array.isArray(k.s) ? vec(k.s, [1, 1, 1]) : [num(k.s, 1), num(k.s, 1), num(k.s, 1)] })).sort((a, b) => a.at - b.at);
+  if (!ks.length) return [1, 1, 1];
+  if (t <= ks[0].at) return ks[0].s;
+  for (let i = 0; i < ks.length - 1; i++) {
+    if (t < ks[i + 1].at) { const u = easeInOut((t - ks[i].at) / Math.max(1e-6, ks[i + 1].at - ks[i].at)); return [0, 1, 2].map((j) => lerp(ks[i].s[j], ks[i + 1].s[j], u)); }
+  }
+  return ks[ks.length - 1].s;
+}
+
 function update(t) {
   applyEnv(t);
   if (TERRAIN) TERRAIN.update(t);
   for (const it of ITEMS) {
     if (it.follow) it.follow(t);
     applyBuild(it.holder, it.o, t);
+    if (it.o.scale_keys) { const k = scaleAt(it.o.scale_keys, t); it.holder.scale.x *= k[0]; it.holder.scale.y *= k[1]; it.holder.scale.z *= k[2]; }
     if (it.inner.userData.tick) it.inner.userData.tick(t);
   }
   CAM.update(t);
@@ -3720,13 +3900,13 @@ function update(t) {
 
 function frame(t, type = "image/jpeg") {
   update(t);
-  R.render(SCENE, CAM.cam);
+  draw(t);
   return R.domElement.toDataURL(type, QUALITY);
 }
 
 function renderOnly(t) {   // profiling: draw a frame and wait for it, without encoding it
   update(t);
-  R.render(SCENE, CAM.cam);
+  draw(t);
   const gl = R.getContext(), px = new Uint8Array(4);
   gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
   return px[0];
@@ -3734,7 +3914,7 @@ function renderOnly(t) {   // profiling: draw a frame and wait for it, without e
 
 function benchSplit(t) {   // profiling: time update() and render() separately
   const a = performance.now(); update(t); const b = performance.now();
-  R.render(SCENE, CAM.cam); const gl = R.getContext(), px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  draw(t); const gl = R.getContext(), px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
   const c = performance.now(); return [Math.round(b - a), Math.round(c - b), R.info.render.calls];
 }
 function bench(mode) {   // profiling switches: "base", "noshadow", "noaa" (needs a fresh renderer), "info"
@@ -3742,6 +3922,67 @@ function bench(mode) {   // profiling switches: "base", "noshadow", "noaa" (need
   if (mode === "base") { R.shadowMap.enabled = true; SCENE.traverse((m) => { if (m.material) m.material.needsUpdate = true; }); }
   return { calls: R.info.render.calls, tris: R.info.render.triangles, meshes: (() => { let n = 0; SCENE.traverse((m) => { if (m.isMesh) n++; }); return n; })() };
 }
+
+// ---------------- planet: a textured world drawn on a canvas at build time. o.kind "rocky" (noise terrain and craters in o.colors) or
+// "banded" (gas-giant stripes with turbulence in o.colors); o.r radius, o.ring [inner, outer, colour] for Saturn's
+// rings, o.spin turns per second, o.tilt degrees, o.halo a soft atmosphere glow colour (o.halo_size, o.halo_opacity),
+// o.glow true for a star (unlit and bright enough to bloom).
+KIT.planet = (o) => {
+  const R = num(o.r, 10), r = rng(num(o.seed, 5)), g = new THREE.Group();
+  const W = 1024, H = 512, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), cols = o.colors || ["#9a9590", "#7d7873", "#b5afa8"];
+  const n1 = vnoise(num(o.seed, 5), 6), n2 = vnoise(num(o.seed, 5) + 11, 24);
+  const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const P = cols.map(hex), img = x.createImageData(W, H);
+  const pick = (f) => { f = clamp(f, 0, 0.9999) * (P.length - 1); const i = Math.floor(f), u = f - i; return [0, 1, 2].map((j) => lerp(P[i][j], P[i + 1][j], u)); };
+  for (let yy = 0; yy < H; yy++) {
+    for (let xx = 0; xx < W; xx++) {
+      const u = xx / W, v = yy / H;
+      let f;
+      if (o.kind === "banded") {
+        const warp = n1(u * 6, v * 3) * 0.08 + n2(u * 24, v * 12) * 0.02;
+        f = 0.5 + 0.5 * Math.sin((v + warp) * Math.PI * num(o.bands, 14) + Math.sin(v * 9) * 1.5);
+      } else {
+        f = clamp(n1(u * 8, v * 4) * 0.7 + n2(u * 32, v * 16) * 0.3, 0, 1);
+      }
+      const p = pick(f), k = (yy * W + xx) * 4;
+      img.data[k] = p[0]; img.data[k + 1] = p[1]; img.data[k + 2] = p[2]; img.data[k + 3] = 255;
+    }
+  }
+  x.putImageData(img, 0, 0);
+  if (o.kind !== "banded") {            // craters: dark rims with lit floors
+    for (let k = 0; k < num(o.craters, 160); k++) {
+      const cx = r() * W, cy = H * (0.1 + 0.8 * r()), cr = 2 + Math.pow(r(), 3) * 26;
+      x.fillStyle = "rgba(0,0,0,0.22)"; x.beginPath(); x.ellipse(cx, cy, cr, cr, 0, 0, 6.283); x.fill();
+      x.fillStyle = "rgba(255,255,255,0.10)"; x.beginPath(); x.ellipse(cx - cr * 0.15, cy - cr * 0.15, cr * 0.72, cr * 0.72, 0, 0, 6.283); x.fill();
+    }
+  }
+  if (o.spot) {                          // a great storm
+    const [su, sv, sw, sc] = o.spot;
+    x.fillStyle = sc || "#c46a42"; x.beginPath(); x.ellipse(su * W, sv * H, sw * W, sw * W * 0.55, 0, 0, 6.283); x.fill();
+  }
+  const tex = new T3.CanvasTexture(c); tex.colorSpace = T3.SRGBColorSpace;
+  const body = new THREE.Mesh(new T3.SphereGeometry(R, 96, 64), o.glow
+    ? new T3.MeshBasicMaterial({ map: tex, toneMapped: false, color: new T3.Color(1.6, 1.5, 1.3) })
+    : new THREE.MeshLambertMaterial({ map: tex, noDetail: true }));
+  const tilt = new THREE.Group(); tilt.rotation.z = (num(o.tilt, 0) * Math.PI) / 180; tilt.add(body); g.add(tilt);
+  if (o.ring) {
+    const [ri, ro, rc] = o.ring;
+    const rcv = document.createElement("canvas"); rcv.width = 512; rcv.height = 8;
+    const rx = rcv.getContext("2d");
+    for (let k = 0; k < 512; k++) { rx.fillStyle = rc || "#d8c8a0"; rx.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(k * 0.09) * Math.sin(k * 0.031)); rx.fillRect(k, 0, 1, 8); }
+    const rt = new T3.CanvasTexture(rcv); rt.colorSpace = T3.SRGBColorSpace;
+    const geo = new T3.RingGeometry(R * ri, R * ro, 160, 1);
+    const pos = geo.attributes.position, uv = geo.attributes.uv;
+    for (let k = 0; k < pos.count; k++) { const d = Math.hypot(pos.getX(k), pos.getY(k)); uv.setXY(k, (d - R * ri) / (R * (ro - ri)), 0.5); }
+    const ring = new T3.Mesh(geo, new T3.MeshBasicMaterial({ map: rt, transparent: true, side: T3.DoubleSide, depthWrite: false }));
+    ring.rotation.x = -Math.PI / 2 + 0.35; tilt.add(ring);
+  }
+  if (o.halo) { const h = glow(o.halo, R * num(o.halo_size, 2.6)); h.material.opacity = num(o.halo_opacity, 0.45); g.add(h); }
+  const sp = num(o.spin, 0.01);
+  g.userData.tick = (t) => { body.rotation.y = t * sp * 6.283; };
+  return g;
+};
 
 // ---------------- subduction: a cutaway block of a subduction zone, the way geology diagrams draw it: an ocean plate
 // sliding under a continent, the sea on top, a coastal town and forest. Local units (block 120 wide, front face at
@@ -3908,6 +4149,7 @@ KIT.tag = (o) => {
   const tex = new T3.CanvasTexture(c); tex.colorSpace = T3.SRGBColorSpace; tex.anisotropy = 4;
   const sp = new T3.Sprite(new T3.SpriteMaterial({ map: tex, sizeAttenuation: false, depthTest: false, depthWrite: false, transparent: true, toneMapped: false, fog: false }));
   sp.renderOrder = 999;
+  sp.layers.set(OVERLAY);
   sp.center.set(0.5, o.dot ? 0 : -num(o.lift, 0.15));
   const g = new T3.Group(); g.add(sp); g.userData.abs = true;
   const wins = (o.show || [{ from: o.from === undefined ? -1e9 : o.from, to: o.to === undefined ? 1e9 : o.to }]).map((w) => ({ from: num(w.from, -1e9), to: num(w.to, 1e9) }));

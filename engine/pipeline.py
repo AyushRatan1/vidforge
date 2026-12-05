@@ -134,19 +134,25 @@ def word_time(narration: str, word: str, voice_start: float, voice_dur: float) -
 
 
 def resolve_word_cues(spec: dict, tl: list):
-    """Elements may use `at_word` (and optional `at_offset`) instead of a numeric `at`."""
+    """Elements may use `at_word` (and optional `at_offset`) instead of a numeric `at`, and `until_word` to end early."""
     for sc, seg in zip(spec["scenes"], tl):
         cue_text = sc.get("narration", "")
         cap = sc.get("caption")
         for el in sc.get("elements", []):
             w = el.get("at_word")
-            if not w:
-                continue
-            t = word_time(cue_text, w, seg["voice_start"], seg["voice_dur"])
-            if t is None and cap:
-                t = word_time(cap, w, seg["voice_start"], seg["voice_dur"])
-            if t is not None:
-                el["at"] = max(0.0, t + float(el.get("at_offset", -0.1)))
+            if w:
+                t = word_time(cue_text, w, seg["voice_start"], seg["voice_dur"])
+                if t is None and cap:
+                    t = word_time(cap, w, seg["voice_start"], seg["voice_dur"])
+                if t is not None:
+                    el["at"] = max(0.0, t + float(el.get("at_offset", -0.1)))
+            u = el.get("until_word")   # and `until_word` (optional `until_offset`) ends it there instead of at the cut
+            if u:
+                t = word_time(cue_text, u, seg["voice_start"], seg["voice_dur"])
+                if t is None and cap:
+                    t = word_time(cap, u, seg["voice_start"], seg["voice_dur"])
+                if t is not None:
+                    el["until"] = max(float(el.get("at", 0)) + 0.3, t + float(el.get("until_offset", -0.25)))
 
 
 def resolve_footage(spec: dict, tl: list, out_dir: str) -> list:

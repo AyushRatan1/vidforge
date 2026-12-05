@@ -27,23 +27,34 @@ def at(scene, t=None, word=None, offset=0.0):
     return ref
 
 
-def CHIP(text, at_time=0.05, until=None, y=0.1):
-    """The small dark context chip at the top of the frame."""
+def CHIP(text, at_time=0.05, until=None, y=0.1, at_word=None, until_word=None):
+    """The small dark context chip at the top of the frame (from a time or a spoken word, until a time or a word)."""
     el = {"type": "text", "text": text, "x": 0.5, "y": y, "size": 0.03, "color": "#ffffff", "bg": "#14181f",
-          "bg_alpha": 0.82, "style": "label", "stroke": False, "enter": "fade", "at": at_time}
+          "bg_alpha": 0.82, "style": "label", "stroke": False, "enter": "fade"}
+    if at_word:
+        el["at_word"] = at_word
+    else:
+        el["at"] = at_time
     if until is not None:
         el["until"] = until
+    if until_word:
+        el["until_word"] = until_word
     return el
 
 
-def BIG(text, at_word=None, y=0.2, color="#ffffff", size=0.07, at_time=None):
-    """A large number or phrase in the upper third (no box), for the one fact a shot is about."""
+def BIG(text, at_word=None, y=0.2, color="#ffffff", size=0.07, at_time=None, until_word=None, backed=False):
+    """A large number or phrase in the upper third, for the one fact a shot is about. backed=True puts it on a dark
+    box so it stays readable over bright snow, sky or water; until_word ends it at that word."""
     el = {"type": "text", "text": text, "x": 0.5, "y": y, "size": size, "color": color, "style": "title",
           "stroke": False, "shadow": True, "enter": "pop"}
     if at_word:
         el["at_word"] = at_word
     else:
         el["at"] = 0.15 if at_time is None else at_time
+    if until_word:
+        el["until_word"] = until_word
+    if backed:
+        el.update({"bg": "#0b0f16", "bg_alpha": 0.55})
     return el
 
 
