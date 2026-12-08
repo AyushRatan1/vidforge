@@ -4181,6 +4181,151 @@ KIT.lamps = (o) => {
   return g;
 };
 
+// ================================================================== meteor kit (Geminids, December 2026)
+// meteors: a meteor shower that rides with the camera. Streaks shoot outward from o.radiant (a direction [x, y, z])
+// at o.rate per second between o.from and o.to, each living 0.4 to 1.3 s with a white head and a fading tail; a few
+// are tinted (sodium yellow, magnesium green). o.spread (degrees from the radiant), o.dist, o.width (pixels-ish),
+// o.burst [{at, n}] adds a cluster at a moment. Drawn after the sky, never occluded by far scenery.
+KIT.meteors = (o) => {
+  const r = rng(num(o.seed, 7)), dist = num(o.dist, 5000), t0 = num(o.from, 0), t1 = num(o.to, t0 + 60), rate = num(o.rate, 2);
+  const rad = new T3.Vector3(...vec(o.radiant, [0.3, 0.8, -0.5])).normalize(), spread = num(o.spread, 55) * Math.PI / 180;
+  const tints = [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 0.92, 0.6], [0.7, 1, 0.75], [0.8, 0.9, 1]];
+  const list = [];
+  const add = (ts) => {
+    const ang = 0.08 + r() * spread, az = r() * Math.PI * 2;
+    const u = new T3.Vector3().crossVectors(rad, Math.abs(rad.y) < 0.9 ? new T3.Vector3(0, 1, 0) : new T3.Vector3(1, 0, 0)).normalize();
+    const v = new T3.Vector3().crossVectors(rad, u);
+    const off = u.clone().multiplyScalar(Math.cos(az)).add(v.clone().multiplyScalar(Math.sin(az)));
+    const start = rad.clone().multiplyScalar(Math.cos(ang)).add(off.clone().multiplyScalar(Math.sin(ang))).normalize();
+    const axis = new T3.Vector3().crossVectors(rad, start).normalize();   // they move away from the radiant
+    list.push({ ts, life: 0.4 + r() * 0.9, start, axis, sweep: (0.08 + r() * 0.22) * (0.6 + ang), tint: tints[Math.floor(r() * tints.length)], b: 0.55 + r() * 0.45 });
+  };
+  for (let t = t0; t < t1; t += -Math.log(1 - r() * 0.999) / Math.max(0.01, rate)) add(t);
+  for (const b of o.burst || []) for (let k = 0; k < num(b.n, 6); k++) add(num(b.at, 0) + r() * 0.8);
+  const MAX = 64, SEG = 10, pos = new Float32Array(MAX * SEG * 2 * 3), col = new Float32Array(MAX * SEG * 2 * 3), idx = [];
+  for (let m = 0; m < MAX; m++) for (let s = 0; s < SEG - 1; s++) { const a = (m * SEG + s) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const geo = new T3.BufferGeometry();
+  geo.setAttribute("position", new T3.BufferAttribute(pos, 3)); geo.setAttribute("color", new T3.BufferAttribute(col, 3)); geo.setIndex(idx);
+  const mesh = new T3.Mesh(geo, new T3.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: T3.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false, side: T3.DoubleSide }));
+  mesh.frustumCulled = false; mesh.renderOrder = -8; mesh.userData.abs = true; mesh.userData.noAO = true;
+  const heads = [];
+  for (let m = 0; m < 16; m++) { const h = glow("#ffffff", 1); h.material.fog = false; h.material.toneMapped = false; h.renderOrder = -7; h.visible = false; heads.push(h); mesh.add(h); }
+  const W = num(o.width, 1.6) * dist * 0.0012, tmp = new T3.Vector3(), tmp2 = new T3.Vector3(), side = new T3.Vector3(), q = new T3.Quaternion();
+  POST.push((t, cp) => {
+    mesh.position.copy(cp);
+    pos.fill(0); col.fill(0);
+    let m = 0, hk = 0;
+    for (const e of list) {
+      const a = (t - e.ts) / e.life;
+      if (a < 0 || a > 1 || m >= MAX) continue;
+      const env = Math.min(1, a * 6) * (1 - Math.pow(a, 3)) * e.b, headAng = e.sweep * a, tailLen = e.sweep * Math.min(0.55, 0.15 + a * 0.6);
+      for (let s = 0; s < SEG; s++) {
+        const f = s / (SEG - 1), ang = Math.max(0, headAng - tailLen * f);
+        q.setFromAxisAngle(e.axis, ang); tmp.copy(e.start).applyQuaternion(q).multiplyScalar(dist);
+        q.setFromAxisAngle(e.axis, ang + 0.002); tmp2.copy(e.start).applyQuaternion(q).multiplyScalar(dist);
+        side.crossVectors(tmp2.sub(tmp), tmp).normalize().multiplyScalar(W * (1 - f * 0.85));
+        const k = (m * SEG + s) * 2 * 3, w = env * Math.pow(1 - f, 1.6);
+        pos[k] = tmp.x + side.x; pos[k + 1] = tmp.y + side.y; pos[k + 2] = tmp.z + side.z;
+        pos[k + 3] = tmp.x - side.x; pos[k + 4] = tmp.y - side.y; pos[k + 5] = tmp.z - side.z;
+        for (let c = 0; c < 3; c++) { col[k + c] = e.tint[c] * w * 1.6; col[k + 3 + c] = e.tint[c] * w * 1.6; }
+        if (s === 0 && hk < heads.length) { const h = heads[hk++]; h.visible = true; h.position.copy(tmp); h.scale.setScalar(W * 9 * env + 0.001); h.material.opacity = env; }
+      }
+      m++;
+    }
+    for (; hk < heads.length; hk++) heads[hk].visible = false;
+    geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+  });
+  return mesh;
+};
+
+// asteroid: a lumpy, cratered rock of radius o.r (o.shape [sx, sy, sz] stretches it), o.color; o.spin turns per
+// second; o.hot glows its surface red-orange (0..1, or keys [{at, v}]), for a rock baking near the Sun
+KIT.asteroid = (o) => {
+  const R = num(o.r, 3), geo = new T3.IcosahedronGeometry(1, num(o.detail, 5)), p = geo.attributes.position, sd = num(o.seed, 5);
+  const n1 = vnoise(sd, 32), n2 = vnoise(sd + 3, 32), r = rng(sd + 1), sh = vec(o.shape, [1.25, 0.85, 1]);
+  const craters = []; for (let k = 0; k < num(o.craters, 14); k++) { const v = new T3.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(); craters.push([v, 0.12 + r() * 0.28, 0.05 + r() * 0.08]); }
+  const v = new T3.Vector3(), cols = new Float32Array(p.count * 3), c0 = new T3.Color(o.color || "#4a4540"), c1 = new T3.Color(o.color2 || "#6b625a");
+  for (let k = 0; k < p.count; k++) {
+    v.fromBufferAttribute(p, k).normalize();
+    let d = 1 + 0.22 * (n1(v.x * 2.2 + v.z * 1.3 + 4, v.y * 2.2 + 4) - 0.5) + 0.08 * (n2(v.x * 7 + v.z * 3 + 9, v.y * 7 - v.z * 2 + 9) - 0.5);
+    for (const [cv, cr, cd] of craters) { const a = v.angleTo(cv) / cr; if (a < 1) d -= cd * (1 - a * a); else if (a < 1.3) d += cd * 0.25 * Math.sin((a - 1) / 0.3 * Math.PI); }
+    p.setXYZ(k, v.x * d * R * sh[0], v.y * d * R * sh[1], v.z * d * R * sh[2]);
+    const c = c0.clone().lerp(c1, n2(v.x * 5 + 2, v.y * 5 + v.z * 2));
+    cols[3 * k] = c.r; cols[3 * k + 1] = c.g; cols[3 * k + 2] = c.b;
+  }
+  geo.setAttribute("color", new T3.BufferAttribute(cols, 3));
+  geo.computeVertexNormals();
+  const mt = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: new T3.Color(o.hot_color || "#ff4a14"), emissiveIntensity: 0, noDetail: true });
+  const m = new THREE.Mesh(geo, mt), g = new THREE.Group(); g.add(m);
+  const hot = Array.isArray(o.hot) ? keyed(o.hot, "v", 0) : () => num(o.hot, 0), spin = num(o.spin, 0.05);
+  g.userData.tick = (t) => { m.rotation.y = t * spin * Math.PI * 2; m.rotation.x = t * spin * 0.7; mt.emissiveIntensity = hot(t); };
+  return g;
+};
+
+// dust: a stream of glinting grains along a line from o.a to o.b (world positions), radius o.r, drifting along it at
+// o.speed units per second; o.count, o.size (pixels), o.color
+KIT.dust = (o) => {
+  const a = new T3.Vector3(...vec(o.a)), b = new T3.Vector3(...vec(o.b)), r = rng(num(o.seed, 11)), N = num(o.count, 3000), R = num(o.r, 10);
+  const dir = b.clone().sub(a), L = dir.length(); dir.normalize();
+  const u = new T3.Vector3().crossVectors(dir, new T3.Vector3(0, 1, 0)); if (u.lengthSq() < 1e-6) u.set(1, 0, 0); u.normalize();
+  const w = new T3.Vector3().crossVectors(dir, u);
+  const base = new Float32Array(N * 3), pos = new Float32Array(N * 3), cols = new Float32Array(N * 3);
+  for (let k = 0; k < N; k++) {
+    const s = r(), rr = R * Math.sqrt(r()) * (0.4 + 0.6 * Math.sin(s * Math.PI)), th = r() * 6.283;
+    base[3 * k] = s; base[3 * k + 1] = rr * Math.cos(th); base[3 * k + 2] = rr * Math.sin(th);
+    const br = 0.6 + r() * 0.8; cols[3 * k] = br; cols[3 * k + 1] = br * 0.92; cols[3 * k + 2] = br * 0.82;
+  }
+  const geo = new T3.BufferGeometry(); geo.setAttribute("position", new T3.BufferAttribute(pos, 3)); geo.setAttribute("color", new T3.BufferAttribute(cols, 3));
+  const pts = new T3.Points(geo, new T3.PointsMaterial({ size: num(o.size, 2.2), sizeAttenuation: false, vertexColors: true, color: o.color || "#ffe9c8", transparent: true, opacity: num(o.opacity, 0.85), blending: T3.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  pts.frustumCulled = false; pts.userData.abs = true;
+  const sp = num(o.speed, 0) / Math.max(1, L);
+  pts.userData.tick = (t) => {
+    for (let k = 0; k < N; k++) {
+      const s = (base[3 * k] + t * sp) % 1;
+      pos[3 * k] = a.x + dir.x * s * L + u.x * base[3 * k + 1] + w.x * base[3 * k + 2];
+      pos[3 * k + 1] = a.y + dir.y * s * L + u.y * base[3 * k + 1] + w.y * base[3 * k + 2];
+      pos[3 * k + 2] = a.z + dir.z * s * L + u.z * base[3 * k + 1] + w.z * base[3 * k + 2];
+    }
+    geo.attributes.position.needsUpdate = true;
+  };
+  return pts;
+};
+
+// fireball: a burning meteoroid: a white-hot head inside an orange glow and a tail of glowing air streaming back along
+// -o.dir (world direction of travel) for o.len units, o.w wide. o.burn keys [{at, v}] set how hard it burns (0..1):
+// ramp it up as it hits the air and back to 0 as it vaporises. Ride it on a path with the rock it belongs to.
+KIT.fireball = (o) => {
+  const g = new THREE.Group(), S = 16, L = num(o.len, 30), Wd = num(o.w, 1.2), dir = new T3.Vector3(...vec(o.dir, [0, -1, 0])).normalize();
+  const burn = Array.isArray(o.burn) ? keyed(o.burn, "v", 0) : () => num(o.burn, 1);
+  const core = glow("#fffaf0", Wd * 2.2), halo = glow(o.color || "#ff8a3a", Wd * 5), halo2 = glow("#9fc8ff", Wd * 3.2);
+  for (const h of [core, halo, halo2]) { h.material.toneMapped = false; g.add(h); }
+  const pos = new Float32Array(S * 2 * 3), col = new Float32Array(S * 2 * 3), idx = [];
+  for (let s = 0; s < S - 1; s++) { const a = s * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const geo = new T3.BufferGeometry(); geo.setAttribute("position", new T3.BufferAttribute(pos, 3)); geo.setAttribute("color", new T3.BufferAttribute(col, 3)); geo.setIndex(idx);
+  const tail = new T3.Mesh(geo, new T3.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: T3.AdditiveBlending, depthWrite: false, toneMapped: false, side: T3.DoubleSide }));
+  tail.frustumCulled = false; tail.userData.noAO = true; g.add(tail);
+  const hot = new T3.Color(o.color || "#ff8a3a"), wp = new T3.Vector3(), p = new T3.Vector3(), side = new T3.Vector3(), toCam = new T3.Vector3(), inv = new T3.Quaternion();
+  POST.push((t, cp) => {
+    const k = clamp(burn(t));
+    core.material.opacity = k; halo.material.opacity = k * 0.8; halo2.material.opacity = k * 0.35;
+    core.scale.setScalar(Wd * 2.2 * (0.4 + k * 0.6) + 1e-3); halo.scale.setScalar(Wd * 5 * (0.3 + k * 0.7) + 1e-3); halo2.scale.setScalar(Wd * 3.2 * (0.3 + k * 0.7) + 1e-3);
+    g.getWorldPosition(wp); g.getWorldQuaternion(inv); inv.invert();
+    toCam.copy(cp).sub(wp).normalize();
+    side.crossVectors(dir, toCam).normalize();
+    for (let s = 0; s < S; s++) {
+      const f = s / (S - 1), len = L * k * f, wdt = Wd * (1 - f * 0.9) * (0.5 + k * 0.5);
+      for (let j = 0; j < 2; j++) {
+        p.copy(dir).multiplyScalar(-len).addScaledVector(side, j ? -wdt : wdt).applyQuaternion(inv);
+        const i = (s * 2 + j) * 3; pos[i] = p.x; pos[i + 1] = p.y; pos[i + 2] = p.z;
+        const e = k * Math.pow(1 - f, 1.4) * 1.4;
+        col[i] = lerp(1, hot.r, f) * e; col[i + 1] = lerp(0.95, hot.g, f) * e; col[i + 2] = lerp(0.85, hot.b, f) * e;
+      }
+    }
+    geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+  });
+  return g;
+};
+
 // ---------------- subduction: a cutaway block of a subduction zone, the way geology diagrams draw it: an ocean plate
 // sliding under a continent, the sea on top, a coastal town and forest. Local units (block 120 wide, front face at
 // z = +depth); o.scale scales it. o.strain [{at, s}] 0..1: the locked edge is dragged down and the coast bulges;
