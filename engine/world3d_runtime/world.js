@@ -3998,6 +3998,7 @@ const PALETTES = {
   moraine: { snow: "#eef2f6", snow2: "#cfd7e0", rock: "#6b6560", rock2: "#8a827a" },
   rock: { snow: "#e8ecf1", snow2: "#c3ccd6", rock: "#4f4a46", rock2: "#77706a" },
   cloud: { snow: "#f4f7fb", snow2: "#c8d4e4", rock: "#bccadb", rock2: "#e6edf5" },
+  forest: { snow: "#58813f", snow2: "#466c34", rock: "#3b5530", rock2: "#5a7a45", slope: 0.0, line: 0 },
 };
 function massifHeight(o) {
   const peaks = (o.peaks || []).map((p) => ({ x: num(p[0], 0), z: num(p[1], 0), h: num(p[2], 100), r: num(p[3], 120), k: num(p[4], 1.6) }));
@@ -4324,6 +4325,119 @@ KIT.fireball = (o) => {
     geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
   });
   return g;
+};
+
+// ================================================================== Taipei 101 kit (December 2026)
+// facade texture: one window cell (glass, mullions, a floor band), repeated over every face
+function facadeTex(glass, frame, band, lit) {
+  const c = document.createElement("canvas"); c.width = 64; c.height = 64; const x = c.getContext("2d");
+  if (lit) { x.fillStyle = "#000"; x.fillRect(0, 0, 64, 64); x.fillStyle = lit; x.fillRect(6, 10, 52, 44); }
+  else {
+    const gr = x.createLinearGradient(0, 0, 64, 64); gr.addColorStop(0, shade(glass, 1.12)); gr.addColorStop(1, shade(glass, 0.86));
+    x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    x.fillStyle = frame; x.fillRect(0, 0, 64, 4); x.fillRect(0, 0, 4, 64); x.fillRect(31, 0, 2, 64);
+    x.fillStyle = band; x.fillRect(0, 54, 64, 10);
+    x.fillStyle = "rgba(255,255,255,0.18)"; x.fillRect(6, 8, 20, 4);
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = T3.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+// cityblocks: a grid of towers around a clear centre: o.area [x0, z0, x1, z1], o.clear radius, o.n, heights o.h [min, max]
+KIT.cityblocks = (o) => {
+  const g = new THREE.Group(), r = rng(num(o.seed, 3)), A = Array.isArray(o.area) ? o.area.map(Number) : [-600, -600, 600, 600], [x0, z0, x1, z1] = A, n = num(o.n, 120);
+  const H = Array.isArray(o.h) ? o.h.map(Number) : [20, 120], clear = num(o.clear, 120);
+  const tints = ["#9aa6b2", "#b7c0c8", "#8e9aa5", "#c9cfd4", "#7f8d99", "#a7b4ae"];
+  const tex = tints.map((c) => facadeTex(c, shade(c, 1.25), shade(c, 0.7)));
+  for (let k = 0; k < n; k++) {
+    const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0);
+    if (Math.hypot(x, z) < clear) continue;
+    const w = 18 + r() * 30, d = 18 + r() * 30, h = H[0] + Math.pow(r(), 2.2) * (H[1] - H[0]), ti = Math.floor(r() * tints.length);
+    const t = tex[ti].clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, Math.round(w / 4)), Math.max(1, Math.round(h / 4)));
+    const m = new THREE.Mesh(new T3.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ map: t, noDetail: true }));
+    m.position.set(x, h / 2, z); m.rotation.y = Math.round(r() * 3) * 0.04; g.add(m);
+  }
+  return g;
+};
+
+// taipei101: the tower, about 508 m to the tip, built of a podium, a tapering base, eight flared eight-floor modules,
+// a stepped crown and the spire; the 660-tonne damper ball hangs inside near the top.
+// o.build [{at, v}] 0..1 stacks the pieces in order; o.sway [{at, v}] leans the tower back and forth by up to v degrees
+// (period o.period seconds) while the ball lags the other way (up to o.ball_max metres); o.push [{at, v}] shoves the
+// ball by v metres by itself (the typhoon record); o.cut [{at, v}] turns the upper facade to clear glass to show the
+// ball, cables, shock absorbers and the viewing floors; o.night [{at, v}] lights the windows.
+KIT.taipei101 = (o) => {
+  const root = new THREE.Group(), tower = new THREE.Group(); root.add(tower);
+  const glass = o.glass || "#3f8186", tex = facadeTex(glass, "#b9cfd0", "#2a4b50"), lit = facadeTex(glass, "#000", "#000", "#ffd79a");
+  const pieces = [], shells = [];
+  const frustum = (rb, rt, h, y, floors, cut) => {   // a square frustum (radius to the corners), facade on four sides
+    const geo = new T3.CylinderGeometry(rt, rb, h, 4, 1, true); geo.rotateY(Math.PI / 4); geo.translate(0, h / 2, 0);
+    const t = tex.clone(); t.needsUpdate = true; t.repeat.set(4 * Math.max(2, Math.round(rb / 3.2)), floors);
+    const e = lit.clone(); e.needsUpdate = true; e.repeat.copy(t.repeat);
+    const mt = new T3.MeshStandardMaterial({ map: t, emissiveMap: e, emissive: new T3.Color("#ffd79a"), emissiveIntensity: 0, roughness: 0.25, metalness: 0.45, transparent: !!cut, side: T3.DoubleSide });
+    const m = new THREE.Mesh(geo, mt); m.position.y = y;
+    const grp = new THREE.Group(); grp.add(m); tower.add(grp);
+    if (!cut) { const cap = new THREE.Mesh(new T3.CylinderGeometry(rt * 0.98, rt * 0.98, 0.8, 4, 1), mat("#c9d2d4")); cap.rotation.y = Math.PI / 4; cap.position.y = y + h; grp.add(cap); }
+    pieces.push({ g: grp, y }); if (cut) shells.push(mt);
+    return grp;
+  };
+  // podium (mall), the base section, eight modules, crown, spire
+  const pod = new THREE.Mesh(new T3.BoxGeometry(150, 30, 110), mat("#b9b3a6")); pod.position.set(0, 15, 25);
+  const podG = new THREE.Group(); podG.add(pod); tower.add(podG); pieces.push({ g: podG, y: 0 });
+  frustum(46, 36, 100, 0, 25, false);
+  for (const [i, sx] of [[0, 1], [1, -1]]) for (const sz of [1, -1]) {   // the gold "coin" ornaments on the base
+    const ring = new THREE.Mesh(new T3.TorusGeometry(6, 1.1, 8, 24), mat("#d4a62a")); ring.position.set(i ? sx * 26.5 : 0, 92, i ? 0 : sz * 26.5); ring.rotation.y = i ? Math.PI / 2 : 0;
+    pieces[1].g.add(ring);
+  }
+  for (let k = 0; k < 8; k++) frustum(25.5, 34, 36, 100 + k * 36, 8, k >= 6);
+  frustum(24, 21, 26, 388, 6, true);
+  frustum(18, 15, 20, 414, 4, false);
+  const crown = new THREE.Mesh(new T3.CylinderGeometry(7, 10, 14, 8), mat("#9fb3b5")); crown.position.y = 441;
+  const spire = new THREE.Mesh(new T3.CylinderGeometry(0.6, 2.2, 60, 8), mat("#c8cfd4")); spire.position.y = 448 + 30;
+  const top = new THREE.Group(); top.add(crown, spire); tower.add(top); pieces.push({ g: top, y: 434 });
+  // inside: viewing floors, the damper ball on cables, shock absorbers
+  const inner = new THREE.Group(); tower.add(inner);
+  for (const fy of [338, 343, 348]) { const f = new THREE.Mesh(new T3.CylinderGeometry(21, 21, 0.6, 4, 1), mat("#d8d3c8")); f.rotation.y = Math.PI / 4; f.position.y = fy; f.userData.noAO = false; inner.add(f); }
+  const BY = 352, R = 2.75, ballG = new THREE.Group(); ballG.position.y = BY; inner.add(ballG);
+  const ball = new THREE.Mesh(new T3.SphereGeometry(R, 40, 24), new T3.MeshStandardMaterial({ color: "#d9a326", metalness: 0.85, roughness: 0.32 }));
+  ballG.add(ball);
+  for (let k = 0; k < 41; k += 4) { const pl = new THREE.Mesh(new T3.TorusGeometry(R * Math.sqrt(1 - Math.pow((k - 20) / 21, 2)) + 0.02, 0.03, 4, 32), mat("#8a6a1a")); pl.rotation.x = Math.PI / 2; pl.position.y = (k - 20) / 21 * R; ballG.add(pl); }
+  const cables = [];
+  for (let k = 0; k < 8; k++) {
+    const a = k / 8 * Math.PI * 2, top0 = new T3.Vector3(Math.cos(a) * 4.5, 392, Math.sin(a) * 4.5);
+    const c = new THREE.Mesh(new T3.CylinderGeometry(0.09, 0.09, 1, 6), mat("#40464d")); inner.add(c); cables.push({ c, top0, a });
+  }
+  const pist = [];
+  for (let k = 0; k < 8; k++) {
+    const a = k / 8 * Math.PI * 2 + Math.PI / 8, foot = new T3.Vector3(Math.cos(a) * 8, 343.3, Math.sin(a) * 8);
+    const p = new THREE.Mesh(new T3.CylinderGeometry(0.22, 0.22, 1, 8), mat("#9aa3ab")); inner.add(p); pist.push({ p, foot, a });
+  }
+  const ring = new THREE.Mesh(new T3.TorusGeometry(7.5, 0.35, 6, 40), mat("#5b6168")); ring.rotation.x = Math.PI / 2; ring.position.y = 344.5; inner.add(ring);
+  const people = [];
+  for (let k = 0; k < 7; k++) { const a = 0.4 + k * 0.32, p = KIT.person({ cloth: ["#2f6fd6", "#d8332f", "#f2b01e", "#2e9d4c", "#e8e2d4"][k % 5], turban: false, scale: 1 }); p.position.set(Math.cos(a) * 12.5, 348.3, Math.sin(a) * 12.5); p.rotation.y = -a - Math.PI / 2; inner.add(p); people.push(p); }
+  const build = keyed(o.build || [{ at: 0, v: 1 }], "v", 1), sway = keyed(o.sway || [], "v", 0), push = keyed(o.push || [], "v", 0);
+  const cut = keyed(o.cut || [], "v", 0), night = keyed(o.night || [], "v", 0), per = num(o.period, 2.4), bmax = num(o.ball_max, 1.5);
+  const tmp = new T3.Vector3(), up = new T3.Vector3(0, 1, 0);
+  const place = (mesh, a, b) => { tmp.subVectors(b, a); mesh.position.copy(a).addScaledVector(tmp, 0.5); mesh.scale.set(1, tmp.length(), 1); mesh.quaternion.setFromUnitVectors(up, tmp.normalize()); };
+  root.userData.tick = (t) => {
+    const b = clamp(build(t)), n = pieces.length;
+    pieces.forEach((p, k) => {   // each piece rises into place in turn
+      const u = clamp(b * n - k);
+      p.g.visible = u > 0.001; p.g.scale.set(1, Math.max(0.001, smooth(u)), 1);
+    });
+    inner.visible = b > 0.98;
+    const lean = sway(t) * Math.sin(t * 2 * Math.PI / per);
+    tower.rotation.z = lean * Math.PI / 180;
+    const bx = clamp(-lean / Math.max(0.01, num(o.sway_ref, 1.5)) * bmax * 0.6 + push(t) * Math.sin(Math.max(0, t) * 2 * Math.PI / (per * 1.8)), -bmax, bmax);
+    ballG.position.x = bx;
+    const bc = new T3.Vector3(bx, BY + R * 0.92, 0);
+    for (const c of cables) place(c.c, c.top0, new T3.Vector3(bx + Math.cos(c.a) * 1.6, BY + R * 0.85, Math.sin(c.a) * 1.6));
+    for (const q of pist) place(q.p, q.foot, new T3.Vector3(bx + Math.cos(q.a) * 2.0, BY - R * 0.75, Math.sin(q.a) * 2.0));
+    const cv = clamp(cut(t));
+    for (const m of shells) { m.opacity = 1 - cv * 0.88; m.depthWrite = cv < 0.5; }
+    const nv = clamp(night(t)); for (const p of pieces) p.g.traverse((m) => { if (m.material && m.material.emissiveMap) m.material.emissiveIntensity = nv * 1.4; });
+    ball.material.emissive = ball.material.emissive || new T3.Color(); ball.material.emissive.set("#3a2600"); ball.material.emissiveIntensity = nv * 0.6;
+  };
+  return root;
 };
 
 // ---------------- subduction: a cutaway block of a subduction zone, the way geology diagrams draw it: an ocean plate
