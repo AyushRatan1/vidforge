@@ -4440,6 +4440,230 @@ KIT.taipei101 = (o) => {
   return root;
 };
 
+
+// twisttower: the Shanghai Tower, 632 m. A rounded-triangle plan with a V notch that tapers and turns 120 degrees as it
+// rises, its skin banded at the nine zones. All keys run 0..1: o.build raises it floor by floor; o.round (square plan
+// to rounded triangle), o.taper (straight to tapered) and o.twist (0 to 120 degrees), so 0/0/0 is a plain square tower;
+// o.sway [{at, v}] rocks it across the wind (+x) by v degrees (period o.period s); o.cut [{at, v}] clears the skin to
+// show the core, the eight super columns and the nine stacked inner buildings; o.swing [{at, v}] swings the 1,000-tonne
+// damper near the top by v metres.
+KIT.twisttower = (o) => {
+  const TOPS = num(o.skin_top, 600), RB = num(o.r_base, 42), RT = num(o.r_top, 23), NA = 120, NY = 128, TW = 2 * Math.PI / 3;
+  const root = new THREE.Group(), tower = new THREE.Group(); root.add(tower);
+  const NV = (NA + 1) * (NY + 1);
+  const pos = new Float32Array(NV * 3), uv = new Float32Array(NV * 2), col = new Float32Array(NV * 3);
+  let idx = [];
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NA; i++) { const a = j * (NA + 1) + i, b = a + 1, c = a + NA + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  geo.setIndex(idx);
+  const glass = o.glass || "#8fb0c4";
+  const tex = facadeTex(glass, "#e3e9ec", "#6b7f8c");
+  const skinMat = new T3.MeshStandardMaterial({ map: tex, vertexColors: true, roughness: 0.16, metalness: 0.55, side: T3.DoubleSide, transparent: false, opacity: 1 });
+  const skin = new THREE.Mesh(geo, skinMat); tower.add(skin);
+  // roof: a fan over the top ring
+  const NC = NA + 2, cpos = new Float32Array(NC * 3), cidx = [];
+  for (let i = 0; i < NA; i++) cidx.push(0, i + 1, i + 2);
+  const cgeo = new THREE.BufferGeometry(); cgeo.setAttribute("position", new THREE.BufferAttribute(cpos, 3)); cgeo.setIndex(cidx);
+  const roof = new THREE.Mesh(cgeo, new T3.MeshStandardMaterial({ color: "#7f95a2", roughness: 0.35, metalness: 0.6, side: T3.DoubleSide })); tower.add(roof);
+  const sq = (th) => 0.82 / Math.max(Math.abs(Math.cos(th)), Math.abs(Math.sin(th)));
+  const tri = (th) => {
+    let r = (1 + 0.17 * Math.cos(3 * th)) / 1.17;
+    const d = Math.atan2(Math.sin(th), Math.cos(th)), w = 0.2;
+    if (Math.abs(d) < w) r -= 0.16 * (1 - Math.abs(d) / w);
+    return r;
+  };
+  const build = keyed(o.build || [{ at: 0, v: 1 }], "v", 1), kr = keyed(o.round || [{ at: 0, v: 1 }], "v", 1), kt = keyed(o.taper || [{ at: 0, v: 1 }], "v", 1);
+  const kw = keyed(o.twist || [{ at: 0, v: 1 }], "v", 1), sway = keyed(o.sway || [], "v", 0), cut = keyed(o.cut || [], "v", 0), swing = keyed(o.swing || [], "v", 0);
+  const per = num(o.period, 3.2);
+  const zoneY = []; for (let k = 1; k <= 8; k++) zoneY.push(k * TOPS / 9);
+  const radiusAt = (th, y, R, T) => {
+    const s = Math.pow(clamp(y / TOPS), 1.12);
+    return RB * lerp(1, lerp(1, RT / RB, s), T) * lerp(sq(th), tri(th), R);
+  };
+  let last = "";
+  let flipped = null;
+  const shape = (R, T, Wt) => {
+    const key = [R, T, Wt].map((v) => v.toFixed(4)).join();
+    if (key === last) return; last = key;
+    let sumTop = 0;
+    for (let i = 0; i <= NA; i++) {
+      const th0 = (i / NA) * 2 * Math.PI;
+      const ytop = lerp(TOPS, 572 + 60 * (0.5 + 0.5 * Math.cos(th0)), R);
+      for (let j = 0; j <= NY; j++) {
+        const y = (j / NY) * ytop, th = th0 + Wt * TW * (y / 632), r = radiusAt(th0, y, R, T);
+        const v = j * (NA + 1) + i;
+        pos[v * 3] = r * Math.cos(th); pos[v * 3 + 1] = y; pos[v * 3 + 2] = -r * Math.sin(th);
+        uv[v * 2] = (i / NA) * 72; uv[v * 2 + 1] = y / 4.4;
+        let c = 1; for (const zy of zoneY) if (Math.abs(y - zy) < 2.6) c = 0.55;
+        const dn = Math.abs(Math.atan2(Math.sin(th0), Math.cos(th0))); if (dn < 0.21) c *= lerp(1, 0.38, R);
+        col[v * 3] = col[v * 3 + 1] = col[v * 3 + 2] = c;
+      }
+      const vt = NY * (NA + 1) + i;
+      if (i < NA) { cpos.set([pos[vt * 3], pos[vt * 3 + 1], pos[vt * 3 + 2]], (i + 1) * 3); sumTop += pos[vt * 3 + 1]; }
+    }
+    const vt = NY * (NA + 1) + NA; cpos.set([pos[vt * 3], pos[vt * 3 + 1], pos[vt * 3 + 2]], (NA + 1) * 3);
+    cpos.set([0, sumTop / NA + 4 * R, 0], 0);
+    geo.attributes.position.needsUpdate = geo.attributes.uv.needsUpdate = geo.attributes.color.needsUpdate = true;
+    geo.computeVertexNormals();
+    if (flipped === null) {   // make the normals face out
+      const n = geo.attributes.normal; flipped = n.getX(NY / 2 * (NA + 1)) * pos[(NY / 2 * (NA + 1)) * 3] < 0;
+      if (flipped) { const ix = geo.index.array; for (let k = 0; k < ix.length; k += 3) { const t2 = ix[k + 1]; ix[k + 1] = ix[k + 2]; ix[k + 2] = t2; } geo.index.needsUpdate = true; geo.computeVertexNormals(); }
+    }
+    cgeo.attributes.position.needsUpdate = true; cgeo.computeVertexNormals(); cgeo.computeBoundingSphere(); geo.computeBoundingSphere();
+  };
+  // inside: the concrete core, eight super columns, nine stacked round buildings and their floors
+  const inner = new THREE.Group(); tower.add(inner);
+  const core = new THREE.Mesh(new T3.CylinderGeometry(12, 15, 540, 24), new T3.MeshStandardMaterial({ color: "#8f8b84", roughness: 0.85 })); core.position.y = 270; inner.add(core);
+  const innerMat = new T3.MeshStandardMaterial({ color: "#9ec3d6", roughness: 0.2, metalness: 0.3, transparent: true, opacity: 0.3, side: T3.DoubleSide, depthWrite: false });
+  for (let k = 0; k < 8; k++) {
+    const y0 = k * TOPS / 9, h = TOPS / 9 - 3, r = lerp(33, 18, k / 8);
+    const c = new THREE.Mesh(new T3.CylinderGeometry(r, r, h, 40, 1, true), innerMat); c.position.y = y0 + h / 2 + 3; c.userData.noAO = true; inner.add(c);
+    const f = new THREE.Mesh(new T3.CylinderGeometry(r + 4, r + 4, 2.2, 40), mat("#d9d4c9")); f.position.y = y0 + 1.1; inner.add(f);
+  }
+  const up = new T3.Vector3(0, 1, 0), tmp = new T3.Vector3();
+  const place = (mesh, a, b) => { tmp.subVectors(b, a); mesh.position.copy(a).addScaledVector(tmp, 0.5); mesh.scale.set(1, tmp.length(), 1); mesh.quaternion.setFromUnitVectors(up, tmp.normalize()); };
+  for (let k = 0; k < 8; k++) {
+    const a = k / 8 * Math.PI * 2 + Math.PI / 8, c = new THREE.Mesh(new T3.BoxGeometry(4.5, 1, 4.5), mat("#7d8790"));
+    place(c, new T3.Vector3(Math.cos(a) * 30, 0, Math.sin(a) * 30), new T3.Vector3(Math.cos(a) * 18, 540, Math.sin(a) * 18)); inner.add(c);
+  }
+  // the damper room near the top: a floor, the copper plate, the mass on twelve cables, people for scale
+  const DY = 556, room = new THREE.Group(); inner.add(room);
+  const floor = new THREE.Mesh(new T3.CylinderGeometry(21, 21, 1.2, 40), mat("#cfc9bd")); floor.position.y = DY; room.add(floor);
+  const plate = new THREE.Mesh(new T3.BoxGeometry(14, 0.3, 14), new T3.MeshStandardMaterial({ color: "#c46a34", metalness: 0.9, roughness: 0.28 })); plate.position.y = DY + 0.75; room.add(plate);
+  const massG = new THREE.Group(); massG.position.y = DY + 4.2; room.add(massG);
+  const mass = new THREE.Mesh(new T3.BoxGeometry(8.5, 4.6, 8.5), new T3.MeshStandardMaterial({ color: "#3d4550", metalness: 0.75, roughness: 0.35 })); massG.add(mass);
+  const glow = new THREE.Mesh(new T3.BoxGeometry(8.2, 0.25, 8.2), new T3.MeshBasicMaterial({ color: "#58a8ff", toneMapped: false, transparent: true, opacity: 0.0 })); glow.position.y = -2.4; massG.add(glow);
+  const eye = new THREE.Mesh(new T3.SphereGeometry(2.6, 32, 20), new T3.MeshStandardMaterial({ color: "#2f6fb0", metalness: 0.4, roughness: 0.25 })); eye.scale.set(1, 1.3, 1); eye.position.y = 5.6; massG.add(eye);
+  const cables = [];
+  for (let k = 0; k < 12; k++) {
+    const a = k / 12 * Math.PI * 2, c = new THREE.Mesh(new T3.CylinderGeometry(0.1, 0.1, 1, 6), mat("#3a3f45")); room.add(c);
+    cables.push({ c, top: new T3.Vector3(Math.cos(a) * 7.5, DY + 26, Math.sin(a) * 7.5), a });
+  }
+  for (let k = 0; k < 6; k++) { const a = 0.5 + k * 0.42, p = KIT.person({ cloth: ["#2f6fd6", "#d8332f", "#f2b01e", "#2e9d4c", "#e8e2d4"][k % 5], turban: false, scale: 1 }); p.position.set(Math.cos(a) * 15, DY + 0.6, Math.sin(a) * 15); p.rotation.y = -a - Math.PI / 2; room.add(p); }
+  root.userData.tick = (t) => {
+    const R = clamp(kr(t)), T = clamp(kt(t)), Wt = kw(t);
+    shape(R, T, Wt);
+    const b = clamp(build(t));
+    geo.setDrawRange(0, Math.round(b * NY) * NA * 6); skin.visible = b > 0.005; roof.visible = b > 0.995;
+    const lean = sway(t) * Math.sin(t * 2 * Math.PI / per);
+    tower.rotation.x = lean * Math.PI / 180;
+    const cv = clamp(cut(t));
+    const tr = cv > 0.01; if (skinMat.transparent !== tr) { skinMat.transparent = tr; skinMat.needsUpdate = true; }
+    skinMat.opacity = 1 - cv * 0.8; skinMat.depthWrite = cv < 0.5; roof.visible = roof.visible && cv < 0.5;
+    inner.visible = cv > 0.01 && b > 0.99;
+    const sw = swing(t), mx = sw * Math.sin(t * 2 * Math.PI / 4.5), mz = sw * 0.35 * Math.sin(t * 2 * Math.PI / 6.1);
+    massG.position.x = mx; massG.position.z = mz;
+    glow.material.opacity = clamp(Math.abs(sw) / 1.2) * (0.35 + 0.5 * Math.abs(Math.cos(t * 2 * Math.PI / 4.5)));
+    for (const c of cables) place(c.c, c.top, new T3.Vector3(mx + Math.cos(c.a) * 3.6, DY + 6.5, mz + Math.sin(c.a) * 3.6));
+  };
+  return root;
+};
+
+// windwake: wind along +x past a tower at the origin (plan radius o.r), drawn as glowing streaks on o.levels heights
+// between o.y0 and o.y1. Near the tower the streaks bend round it; behind it they swing side to side by o.wake
+// [{at, v}] metres. o.mix [{at, v}]: 0 = every height swings together (a square tower), 1 = each height on its own
+// (a twisted one). o.op [{at, v}] fades it.
+KIT.windwake = (o) => {
+  const R = num(o.r, 42), X0 = num(o.x0, -300), X1 = num(o.x1, 620), Y0 = num(o.y0, 330), Y1 = num(o.y1, 560);
+  const NL = num(o.levels, 5), NZ = num(o.lanes, 12), PER = num(o.per, 3), W = num(o.width, 1.8), SEG = 16, LEN = num(o.len, 110), SPD = num(o.speed, 120);
+  const LAM = num(o.lambda, 5.2 * R), r = rng(num(o.seed, 3));
+  const streaks = [];
+  for (let l = 0; l < NL; l++) for (let m = 0; m < NZ; m++) for (let s = 0; s < num(o.per_lane, 1); s++) {
+    const z0 = (m - (NZ - 1) / 2) * (5.2 * R / NZ) + (r() - 0.5) * 4;
+    streaks.push({ y: lerp(Y0, Y1, NL > 1 ? l / (NL - 1) : 0.5) + (r() - 0.5) * 10, z0, ph: r(), lp: l * 2.17 + r() * 0.8, sp: SPD * (0.9 + r() * 0.2) });
+  }
+  const NVS = (SEG + 1) * 2, n = streaks.length;
+  const pos = new Float32Array(n * NVS * 3), col = new Float32Array(n * NVS * 3), idx = [];
+  for (let k = 0; k < n; k++) for (let q = 0; q < SEG; q++) { const a = k * NVS + q * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3)); geo.setIndex(idx);
+  const m = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(geo, m); mesh.frustumCulled = false; mesh.userData.noAO = true;
+  const g = new THREE.Group(); g.add(mesh); g.userData.abs = true;
+  const wake = keyed(o.wake || [{ at: 0, v: 30 }], "v", 30), mix = keyed(o.mix || [], "v", 0), op = keyed(o.op || [{ at: 0, v: 1 }], "v", 1);
+  const base = new THREE.Color(o.color || "#9fd8ff").multiplyScalar(num(o.gain, 0.5));
+  const P = (x, z0, y, t, A, mx, lp) => {
+    const az = Math.abs(z0), sz = Math.sign(z0) || 1, near = Math.exp(-Math.pow(x / (1.4 * R), 2));
+    let z = z0;
+    if (az < 1.2 * R) z = z0 + sz * (1.2 * R - az) * near; else z = z0 + sz * 0.45 * R * near * Math.exp(-(az - 1.2 * R) / (1.6 * R));
+    if (x > 0) {
+      const env = smooth(clamp(x / (1.6 * R))) * Math.exp(-Math.max(0, az - R) / (3.2 * R));
+      z += A * env * Math.sin(2 * Math.PI * (x / LAM - t / PER) + mx * lp) * (1 - 0.55 * mx);
+    }
+    return z;
+  };
+  const span = X1 - X0, view = new THREE.Vector3(), tg = new THREE.Vector3(), sd = new THREE.Vector3();
+  POST.push((t, cp) => {
+    const O = op(t); mesh.visible = O > 0.01; if (!mesh.visible) return;
+    const A = wake(t), mx = clamp(mix(t));
+    for (let k = 0; k < n; k++) {
+      const s = streaks[k], head = X0 + ((((s.ph * span + t * s.sp) % span) + span) % span);
+      for (let q = 0; q <= SEG; q++) {
+        const x = head - LEN * q / SEG, z = P(x, s.z0, s.y, t, A, mx, s.lp), x2 = x + 2, z2 = P(x2, s.z0, s.y, t, A, mx, s.lp);
+        tg.set(x2 - x, 0, z2 - z).normalize(); view.set(cp.x - x, cp.y - s.y, cp.z - z).normalize(); sd.crossVectors(tg, view).normalize();
+        const w = W * (1 - 0.7 * q / SEG);
+        const fade = O * (1 - q / SEG) * smooth(clamp((x - X0) / 80)) * smooth(clamp((X1 - x) / 120)) * (Math.abs(z) < R * 0.98 && Math.abs(x) < R ? 0 : 1);
+        const v = k * NVS + q * 2;
+        pos.set([x + sd.x * w, s.y + sd.y * w, z + sd.z * w, x - sd.x * w, s.y - sd.y * w, z - sd.z * w], v * 3);
+        col.set([base.r * fade, base.g * fade, base.b * fade, base.r * fade, base.g * fade, base.b * fade], v * 3);
+      }
+    }
+    geo.attributes.position.needsUpdate = geo.attributes.color.needsUpdate = true;
+  });
+  return g;
+};
+
+// lujiazui: the Shanghai World Financial Center (the "bottle opener", 492 m) at o.swfc, Jin Mao Tower (420 m, stepped
+// octagon) at o.jinmao, the Oriental Pearl Tower (468 m) at o.pearl, and the Huangpu river (o.river [x, z, angle deg]).
+KIT.lujiazui = (o) => {
+  const g = new THREE.Group();
+  const fac = (glass, rx, ry) => { const t = facadeTex(glass, shade(glass, 1.3), shade(glass, 0.7)); t.repeat.set(rx, ry); return t; };
+  // SWFC: a square that narrows to a blade, with the open top
+  const [sx, sz] = vec(o.swfc, [170, -60]);
+  const sw = new THREE.Group(); sw.position.set(sx, 0, sz); sw.rotation.y = num(o.swfc_rot, 0.6); g.add(sw);
+  const bg = new T3.BoxGeometry(58, 440, 58, 1, 8, 1); bg.translate(0, 220, 0);
+  const p = bg.attributes.position; for (let k = 0; k < p.count; k++) { const y = p.getY(k), f = lerp(1, 0.3, Math.pow(y / 440, 1.2)); p.setZ(k, p.getZ(k) * f); }
+  bg.computeVertexNormals();
+  const swm = new T3.MeshStandardMaterial({ map: fac("#6f8796", 14, 100), roughness: 0.22, metalness: 0.5 });
+  sw.add(new THREE.Mesh(bg, swm));
+  for (const s of [-1, 1]) { const pr = new THREE.Mesh(new T3.BoxGeometry(14, 52, 15), swm); pr.position.set(s * 22, 466, 0); sw.add(pr); }
+  const bridge = new THREE.Mesh(new T3.BoxGeometry(58, 8, 15), swm); bridge.position.y = 488; sw.add(bridge);
+  // Jin Mao: a stepped octagonal pagoda with a spire
+  const [jx, jz] = vec(o.jinmao, [-60, 180]);
+  const jm = new THREE.Group(); jm.position.set(jx, 0, jz); g.add(jm);
+  const jmm = new T3.MeshStandardMaterial({ map: fac("#7d8a8f", 16, 40), roughness: 0.35, metalness: 0.55 });
+  let y = 0, r0 = 27;
+  for (let k = 0; k < 14; k++) {
+    const h = lerp(50, 10, k / 13), rb = r0, rt = r0 * 0.975;
+    const s = new THREE.Mesh(new T3.CylinderGeometry(rt, rb, h, 8), jmm); s.position.y = y + h / 2; jm.add(s);
+    const lip = new THREE.Mesh(new T3.CylinderGeometry(rt * 1.06, rt * 1.06, 1.4, 8), mat("#c9ced1")); lip.position.y = y + h; jm.add(lip);
+    y += h; r0 = rt * 0.985;
+  }
+  const crown = new THREE.Mesh(new T3.CylinderGeometry(3, r0, 28, 8), jmm); crown.position.y = y + 14; jm.add(crown);
+  const jsp = new THREE.Mesh(new T3.CylinderGeometry(0.4, 2, 40, 8), mat("#c8cfd4")); jsp.position.y = y + 28 + 20; jm.add(jsp);
+  // Oriental Pearl: three legs, three columns, two big pink spheres, a small one and the spire
+  const [px, pz] = vec(o.pearl, [-320, -200]);
+  const pe = new THREE.Group(); pe.position.set(px, 0, pz); g.add(pe);
+  const pink = new T3.MeshStandardMaterial({ color: "#c8487c", metalness: 0.6, roughness: 0.3 }), pc = mat("#d8d2c8");
+  for (let k = 0; k < 3; k++) {
+    const a = k / 3 * Math.PI * 2, c = new THREE.Mesh(new T3.CylinderGeometry(4.5, 5, 350, 12), pc); c.position.set(Math.cos(a) * 9, 175, Math.sin(a) * 9); pe.add(c);
+    const leg = new THREE.Mesh(new T3.CylinderGeometry(3, 3.5, 110, 10), pc); leg.position.set(Math.cos(a + 1.05) * 30, 45, Math.sin(a + 1.05) * 30); leg.rotation.set(Math.sin(a + 1.05) * 0.45, 0, -Math.cos(a + 1.05) * 0.45); pe.add(leg);
+  }
+  for (const [yy, rr] of [[93, 25], [263, 25], [350, 8]]) { const s = new THREE.Mesh(new T3.SphereGeometry(rr, 40, 24), pink); s.position.y = yy; pe.add(s); }
+  for (let k = 0; k < 5; k++) { const s = new THREE.Mesh(new T3.SphereGeometry(5, 20, 12), pink); s.position.y = 140 + k * 24; s.position.x = 0; pe.add(s); }
+  const ps = new THREE.Mesh(new T3.CylinderGeometry(0.8, 4, 118, 10), mat("#c8cfd4")); ps.position.y = 350 + 59; pe.add(ps);
+  // the river
+  const [rx, rz, ra] = vec(o.river, [-700, 0, 25]);
+  const river = new THREE.Mesh(new T3.PlaneGeometry(420, 6000), new T3.MeshStandardMaterial({ color: "#3f6878", roughness: 0.12, metalness: 0.2 }));
+  river.rotation.x = -Math.PI / 2; river.rotation.z = ra * Math.PI / 180; river.position.set(rx, 0.6, rz); g.add(river);
+  const away = (o.away || []).map((w) => [num(w.from, -1e9), num(w.to, 1e9)]);   // windows when the three towers step out
+  g.userData.tick = (t) => { const off = away.some(([f, e]) => t >= f && t < e); sw.visible = jm.visible = pe.visible = !off; };
+  return g;
+};
+
 // ---------------- subduction: a cutaway block of a subduction zone, the way geology diagrams draw it: an ocean plate
 // sliding under a continent, the sea on top, a coastal town and forest. Local units (block 120 wide, front face at
 // z = +depth); o.scale scales it. o.strain [{at, s}] 0..1: the locked edge is dragged down and the coast bulges;
