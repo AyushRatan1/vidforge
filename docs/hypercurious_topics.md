@@ -1,0 +1,40 @@
+# Hypercurious topics
+
+The daily runbook is `docs/hypercurious_daily_short.md`. Take the first backlog item that is not done. When a Short is
+published, add it to "Done" and delete it from the backlog.
+
+## Done (newest first)
+
+- 2026-12-15: Why did this skyscraper melt a car? (Walkie-Talkie, London)
+- 2026-12-12: Why is China's tallest skyscraper twisted? (Shanghai Tower) https://youtube.com/shorts/4KoD6nE8fRE
+- 2026-12-10: Why is there a giant golden ball inside this skyscraper? (Taipei 101 damper) https://youtube.com/shorts/Llbxiwhl7ac
+- 2026-12-08: What if you rode a shooting star? (Geminids) https://youtube.com/shorts/G_S4w2xNf3U
+- 2026-12-05: What if you climbed Everest in one minute? https://youtube.com/shorts/n9tKFx_Dbog
+- 2026-12-03: What if you stood on every planet for one second?
+- 2026-12-02: What if you floated up to the edge of space on a balloon?
+- 2026-12-02: What if you fell into a black hole? (suppressed by YouTube: avoid dark or body-stretching openings)
+- 2026-11-30: What if you dug straight down through your backyard?
+- Earlier: the Mariana Trench Short.
+
+## Backlog ("Why does this building / structure ...?")
+
+1. Why doesn't the Leaning Tower of Pisa fall over? (soft soil, the 1990 to 2001 rescue that pulled soil from the north side)
+2. Why does Marina Bay Sands have a ship on top? (the SkyPark, its cantilever, joints that let the towers move)
+3. Why does the Eiffel Tower grow in summer? (thermal expansion of the iron)
+4. Why is the Hoover Dam curved? (an arch-gravity dam pushes the water's force into the canyon walls)
+5. Why did the Millennium Bridge in London wobble on its opening day? (people walking in step, the dampers that fixed it)
+6. Why does this New York skyscraper stand on stilts? (Citicorp Center, and the 1978 secret repair)
+7. Why does Tokyo Skytree have a concrete column inside it? (the central shaft that damps earthquakes)
+8. Why does London's Tower Bridge split in half? (bascules, counterweights)
+9. Why don't the Petronas Towers' skybridge break? (it slides and pivots as the towers sway)
+10. Why do cooling towers have that shape? (the hyperboloid: strong, made of straight lines, and it draws air up)
+11. Why doesn't Venice sink? (wooden piles in the mud)
+12. Why does the Falkirk Wheel turn? (a rotating boat lift that balances itself)
+13. Why does the Burj Khalifa step back as it rises? (confusing the wind; space it far from the Shanghai Tower Short)
+14. Why did the Tacoma Narrows Bridge twist apart in 1940? (wind and flutter; no people died, a dog was lost: keep it light)
+15. Why is the Pentagon five-sided?
+16. Why does the Panama Canal need locks?
+17. Why does the Sydney Opera House roof not fall down? (all the shells are cut from one sphere)
+18. Why is the Gherkin round? (wind around it, natural ventilation)
+19. Why do Japanese skyscrapers sit on rubber? (base isolation)
+20. Why does the Golden Gate Bridge sag on hot days? (the cables stretch with heat)

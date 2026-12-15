@@ -4664,6 +4664,210 @@ KIT.lujiazui = (o) => {
   return g;
 };
 
+
+// walkietalkie: 20 Fenchurch Street, London, 160 m. Wider at the top; the south face (-z) curves out as it rises and
+// is concave in plan, so it works like a giant concave mirror. With it, the street in front: a road along x, pavements
+// and a row of low stone buildings across the road. Keys (0..1): o.build raises it floor by floor; o.curve [{at, v}]
+// draws glowing lines along the south face to show the curve; o.rays_in / o.rays_out draw the sunlight coming in
+// (parallel, from o.sun) and bouncing off the south face into one spot (o.focus); o.hot [{at, v}] lights that spot;
+// o.fins [{at, v}] adds the aluminium sunshade fins from the bottom up; o.glare [{at, v}] makes the face shine.
+KIT.walkietalkie = (o) => {
+  const H = 160, W = 62, root = new THREE.Group();
+  const zs = (x, y) => -(18 + 16 * Math.pow(y / H, 1.5)) - 5 * Math.pow(2 * x / W, 2);   // south face
+  const zn = (x, y) => 18 + 8 * Math.pow(y / H, 1.5) + 2 * Math.pow(2 * x / W, 2);       // north face
+  const hw = (y) => (W / 2) * (1 + 0.04 * y / H);
+  const topY = (z, zS, zN) => H - 12 * (z - zS) / (zN - zS);
+  const gridGeo = (fn, na, nb, uS, vS) => {     // a grid na x nb, rows of b (height) outermost, so drawRange reveals rows
+    const pos = [], uv = [], idx = [];
+    for (let b = 0; b <= nb; b++) for (let a = 0; a <= na; a++) { const [x, y, z, u, v] = fn(a / na, b / nb); pos.push(x, y, z); uv.push(u / uS, v / vS); }
+    for (let b = 0; b < nb; b++) for (let a = 0; a < na; a++) { const p = b * (na + 1) + a, q = p + na + 1; idx.push(p, p + 1, q, p + 1, q + 1, q); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  };
+  const glassTex = facadeTex(o.glass || "#8aa1ae", "#dfe5e8", "#6d7f8a");
+  const faceMat = new T3.MeshStandardMaterial({ map: glassTex, roughness: num(o.rough, 0.3), metalness: 0.6, side: T3.DoubleSide, emissive: new T3.Color("#fff1c4"), emissiveIntensity: 0 });
+  const sideMat = new T3.MeshStandardMaterial({ map: glassTex, roughness: 0.15, metalness: 0.6, side: T3.DoubleSide });
+  const NY = 40, faces = [];
+  const addFace = (fn, na, m) => { const g = gridGeo(fn, na, NY, 3.5, 4.0); const me = new THREE.Mesh(g, m); root.add(me); faces.push({ me, na }); return me; };
+  const sx = (a, y) => -hw(y) + 2 * hw(y) * a;
+  const yAt = (b, x, z, zS, zN) => b * topY(z, zS, zN);
+  addFace((a, b) => { const y0 = b * H, x = sx(a, y0), zS = zs(x, y0), zN = zn(x, y0), y = yAt(b, x, zS, zS, zN); return [x, y, zs(x, y), a * 2 * hw(y), y]; }, 40, faceMat);
+  addFace((a, b) => { const y0 = b * H, x = -sx(a, y0), zS = zs(x, y0), zN = zn(x, y0), y = yAt(b, x, zN, zS, zN); return [x, y, zn(x, y), a * 2 * hw(y), y]; }, 40, sideMat);
+  for (const s of [-1, 1]) addFace((a, b) => { const y0 = b * H, x = s * hw(y0), zS = zs(x, y0), zN = zn(x, y0), z = s > 0 ? lerp(zS, zN, a) : lerp(zN, zS, a), y = yAt(b, x, z, zS, zN); return [s * hw(y), y, s > 0 ? lerp(zs(x, y), zn(x, y), a) : lerp(zn(x, y), zs(x, y), a), a * 40, y]; }, 10, sideMat);
+  const roofG = gridGeo((a, b) => { const x = sx(a, H), zS = zs(x, H), zN = zn(x, H), z = lerp(zS, zN, b); return [x, topY(z, zS, zN) + 0.3, z, a * 30, b * 20]; }, 20, 10, 1, 1);
+  const roof = new THREE.Mesh(roofG, new T3.MeshStandardMaterial({ color: "#c3d3da", roughness: 0.2, metalness: 0.4, side: T3.DoubleSide })); root.add(roof);
+  for (const f of faces) { const n = f.me.geometry.attributes.normal; void n; }
+  // the curve lines: one up the middle of the south face, one across it at 2/3 height
+  const lineMat = new THREE.MeshBasicMaterial({ color: "#ffd34d", toneMapped: false, transparent: true, opacity: 0 });
+  const up = [], across = [];
+  for (let k = 0; k <= 30; k++) { const y = 4 + k / 30 * 150; up.push(new T3.Vector3(0, y, zs(0, y) - 0.6)); }
+  for (let k = 0; k <= 30; k++) { const y = 105, x = -hw(y) + 1 + k / 30 * (2 * hw(y) - 2); across.push(new T3.Vector3(x, y, zs(x, y) - 0.6)); }
+  for (const pts of [up, across]) root.add(new THREE.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts), 80, 0.55, 8), lineMat));
+  // the fins: one strip every 4 m from about the 3rd to the 34th floor, sticking out 1.6 m
+  const FR = [], fpos = [], fidx = [];
+  for (let y = 12; y <= 138; y += 4) FR.push(y);
+  for (const y of FR) for (let k = 0; k < 30; k++) {
+    const xa = -hw(y) + 0.5 + k / 30 * (2 * hw(y) - 1), xb = -hw(y) + 0.5 + (k + 1) / 30 * (2 * hw(y) - 1);
+    const za = zs(xa, y), zb = zs(xb, y), o1 = 1.6, base = fpos.length / 3;
+    fpos.push(xa, y, za - 0.1, xb, y, zb - 0.1, xa, y - 0.35, za - o1, xb, y - 0.35, zb - o1);
+    fidx.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
+  }
+  const fg = new THREE.BufferGeometry(); fg.setAttribute("position", new THREE.Float32BufferAttribute(fpos, 3)); fg.setIndex(fidx); fg.computeVertexNormals();
+  const finsMesh = new THREE.Mesh(fg, new T3.MeshStandardMaterial({ color: "#d9dcde", metalness: 0.55, roughness: 0.35, side: T3.DoubleSide })); root.add(finsMesh);
+  const perRow = 30 * 6;
+  // the street: pavement, road, kerbs, and the low buildings across the road
+  const street = new THREE.Group(); root.add(street);
+  const slab = (w, d, x, z, y, c) => { const m = new THREE.Mesh(new T3.BoxGeometry(w, 0.3, d), mat(c)); m.position.set(x, y, z); street.add(m); };
+  slab(420, 30, 0, -42, 0.15, "#b9b4aa");       // plaza and pavement on the building's side
+  slab(420, 12, 0, -63, 0.05, "#3c3e42");       // the road (Eastcheap)
+  slab(420, 5, 0, -71.5, 0.2, "#b4afa5");       // the far pavement
+  for (let k = -20; k <= 20; k++) { const m = new THREE.Mesh(new T3.BoxGeometry(3, 0.02, 0.18), mat("#e8e4d8")); m.position.set(k * 9, 0.22, -63); street.add(m); }
+  const r = rng(num(o.seed, 7)), stones = ["#d8cdb6", "#c9b79a", "#b8a58a", "#d5c7ae", "#a98a6e", "#cfc3ad"];
+  let x = -200;
+  while (x < 200) {
+    const w = 12 + r() * 12, h = 16 + r() * 14, c = stones[Math.floor(r() * stones.length)];
+    const t = facadeTex(shade(c, 0.45), c, shade(c, 0.85)); t.repeat.set(Math.max(2, Math.round(w / 3.4)), Math.max(3, Math.round(h / 3.6)));
+    const b = new THREE.Mesh(new T3.BoxGeometry(w - 0.4, h, 20), new THREE.MeshLambertMaterial({ map: t, noDetail: true })); b.position.set(x + w / 2, h / 2, -84); street.add(b);
+    const shop = new THREE.Mesh(new T3.BoxGeometry(w - 1.2, 3.6, 0.3), mat(["#1f4d3a", "#6a1f24", "#20304f", "#2c2c2c"][Math.floor(r() * 4)])); shop.position.set(x + w / 2, 2.2, -73.9); street.add(shop);
+    const sign = new THREE.Mesh(new T3.BoxGeometry(w - 1.6, 0.8, 0.2), mat("#e9e2cf")); sign.position.set(x + w / 2, 4.3, -73.95); street.add(sign);
+    x += w;
+  }
+  for (let k = -6; k <= 6; k++) { const p = new THREE.Mesh(new T3.CylinderGeometry(0.09, 0.12, 6, 8), mat("#2b2f33")); p.position.set(k * 30 + 8, 3, -70); street.add(p); }
+  // sunlight in and out
+  const sun = new T3.Vector3(...vec(o.sun, [0.15, 0.62, -0.77])).normalize(), F = new T3.Vector3(...vec(o.focus, [4, 0.9, -61]));
+  const pts = [];
+  for (let i = 0; i < 7; i++) for (let j = 0; j < 6; j++) { const y = 40 + j * 20, xx = (-0.8 + 1.6 * i / 6) * hw(y); pts.push(new T3.Vector3(xx, y, zs(xx, y) - 0.3)); }
+  const NS = pts.length * 2, SEG = 2, pos = new Float32Array(NS * 4 * 3), col = new Float32Array(NS * 4 * 3), idx = [];
+  for (let k = 0; k < NS; k++) { const a = k * 4; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.BufferAttribute(pos, 3)); rg.setAttribute("color", new THREE.BufferAttribute(col, 3)); rg.setIndex(idx);
+  const rays = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+  rays.frustumCulled = false; rays.userData.noAO = true; root.add(rays);
+  const spot = new THREE.Mesh(new T3.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: "#fff0b0", transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  spot.rotation.x = -Math.PI / 2; spot.position.set(F.x, 0.203, F.z); spot.userData.noAO = true; root.add(spot);
+  const spot2 = spot.clone(); spot2.material = spot.material.clone(); spot2.position.y = 0.205; root.add(spot2);
+  const kb = keyed(o.build || [{ at: 0, v: 1 }], "v", 1), kc = keyed(o.curve || [], "v", 0), ki = keyed(o.rays_in || [], "v", 0), ko = keyed(o.rays_out || [], "v", 0);
+  const kh = keyed(o.hot || [], "v", 0), kf = keyed(o.fins || [], "v", 0), kg = keyed(o.glare || [], "v", 0);
+  const warm = new THREE.Color("#ffd27a"), v1 = new T3.Vector3(), v2 = new T3.Vector3(), d = new T3.Vector3(), vw = new T3.Vector3(), sd = new T3.Vector3();
+  const sd2 = new T3.Vector3();
+  const ribbon = (k, A, B, w, c, cp, w2 = w) => {
+    d.subVectors(B, A); vw.set(cp.x - (A.x + B.x) / 2, cp.y - (A.y + B.y) / 2, cp.z - (A.z + B.z) / 2); sd.crossVectors(d, vw).normalize(); sd2.copy(sd).multiplyScalar(w2); sd.multiplyScalar(w);
+    pos.set([A.x + sd.x, A.y + sd.y, A.z + sd.z, A.x - sd.x, A.y - sd.y, A.z - sd.z, B.x + sd2.x, B.y + sd2.y, B.z + sd2.z, B.x - sd2.x, B.y - sd2.y, B.z - sd2.z], k * 12);
+    col.set([c[0] * warm.r, c[0] * warm.g, c[0] * warm.b, c[0] * warm.r, c[0] * warm.g, c[0] * warm.b, c[1] * warm.r, c[1] * warm.g, c[1] * warm.b, c[1] * warm.r, c[1] * warm.g, c[1] * warm.b], k * 12);
+  };
+  POST.push((t, cp) => {
+    const pi = clamp(ki(t)), po = clamp(ko(t)), fins = clamp(kf(t));
+    rays.visible = pi > 0.005 || po > 0.005;
+    if (rays.visible) pts.forEach((P, n) => {
+      const L = 260; v1.copy(P).addScaledVector(sun, L); v2.copy(v1).lerp(P, pi);
+      ribbon(n * 2, v1, v2, 0.45, [0.0, 0.16 * pi], cp);
+      const blocked = clamp((fins * 175 - P.y) / 10);   // fins hide the rays row by row as they go up
+      const q = po * (1 - blocked); v2.copy(P).lerp(F, q);
+      ribbon(n * 2 + 1, P, v2, 0.42, [0.2 * q, 0.2 * q * (1 - 0.85 * q)], cp, lerp(0.42, 0.07, q));
+    });
+    rg.attributes.position.needsUpdate = rg.attributes.color.needsUpdate = true;
+  });
+  root.userData.tick = (t) => {
+    const b = clamp(kb(t));
+    for (const f of faces) f.me.geometry.setDrawRange(0, Math.round(b * NY) * f.na * 6);
+    roof.visible = b > 0.99; street.visible = true;
+    lineMat.opacity = clamp(kc(t));
+    const fins = clamp(kf(t)); finsMesh.visible = fins > 0.003; fg.setDrawRange(0, Math.round(fins * FR.length) * perRow);
+    const h = clamp(kh(t)) * (1 - fins);
+    spot.material.opacity = h * (0.5 + 0.08 * Math.sin(t * 9)); spot.scale.setScalar(3.6 + 0.3 * Math.sin(t * 5));
+    spot2.material.opacity = h * 0.14; spot2.scale.setScalar(8);
+    faceMat.emissiveIntensity = clamp(kg(t)) * 0.1 * (1 - 0.7 * fins);
+  };
+  return root;
+};
+
+// sedan: a black saloon (a Jaguar XJ-like car), 5.1 m long, nose along +x. o.heat [{at, v}] makes the side facing +z
+// glow; o.melt [{at, v}] droops the wing mirror and warps the door panels on that side; o.badge [{at, v}] drips the
+// badge on the boot lid; o.smoke [{at, v}] lets wisps rise.
+KIT.sedan = (o) => {
+  const g = new THREE.Group(), paint = new T3.MeshStandardMaterial({ color: o.color || "#0c0e12", metalness: 0.85, roughness: 0.22 });
+  const glassM = new T3.MeshStandardMaterial({ color: "#1b232b", metalness: 0.6, roughness: 0.08 }), chrome = new T3.MeshStandardMaterial({ color: "#d6dade", metalness: 1, roughness: 0.15 });
+  const part = (geo, m, x, y, z) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); g.add(me); return me; };
+  const bodyG = new T3.BoxGeometry(5.1, 0.72, 1.86, 10, 2, 2), bp = bodyG.attributes.position;
+  for (let k = 0; k < bp.count; k++) { const x = bp.getX(k), y = bp.getY(k); if (y > 0) bp.setY(k, y - 0.12 * Math.pow(Math.abs(x) / 2.55, 3)); if (Math.abs(x) > 2.3) bp.setZ(k, bp.getZ(k) * 0.94); }
+  bodyG.computeVertexNormals();
+  part(bodyG, paint, 0, 0.66, 0);
+  const cabG = new T3.BoxGeometry(2.7, 0.56, 1.6, 4, 1, 1), cp2 = cabG.attributes.position;
+  for (let k = 0; k < cp2.count; k++) if (cp2.getY(k) > 0) { cp2.setX(k, cp2.getX(k) * 0.72 - 0.1); cp2.setZ(k, cp2.getZ(k) * 0.86); }
+  cabG.computeVertexNormals();
+  part(cabG, glassM, -0.25, 1.3, 0);
+  const roofT = part(new T3.BoxGeometry(1.95, 0.05, 1.38), paint, -0.32, 1.585, 0); void roofT;
+  for (const [x, z] of [[1.6, 0.86], [1.6, -0.86], [-1.6, 0.86], [-1.6, -0.86]]) { const w = part(new T3.CylinderGeometry(0.36, 0.36, 0.26, 24), mat("#15171a"), x, 0.36, z); w.rotation.x = Math.PI / 2; const hub = part(new T3.CylinderGeometry(0.2, 0.2, 0.27, 16), chrome, x, 0.36, z); hub.rotation.x = Math.PI / 2; }
+  for (const z of [0.6, -0.6]) { part(new T3.BoxGeometry(0.05, 0.14, 0.42), new THREE.MeshBasicMaterial({ color: "#fff6dc" }), 2.56, 0.78, z); part(new T3.BoxGeometry(0.05, 0.12, 0.44), new THREE.MeshBasicMaterial({ color: "#a3121c" }), -2.56, 0.8, z); }
+  part(new T3.BoxGeometry(0.06, 0.26, 0.7), chrome, 2.56, 0.6, 0);
+  // the +z side: door panels that warp and glow, the wing mirror, the badge
+  const panelG = new T3.PlaneGeometry(3.4, 0.62, 30, 6), pp = panelG.attributes.position, base = pp.array.slice();
+  const panelM = new T3.MeshStandardMaterial({ color: o.color || "#0c0e12", metalness: 0.85, roughness: 0.22, emissive: new T3.Color("#ff5a14"), emissiveIntensity: 0 });
+  const panel = part(panelG, panelM, 0.1, 0.68, 0.94);
+  const mirG = new THREE.Group(); mirG.position.set(0.95, 1.1, 0.88); g.add(mirG);
+  const mirM = new T3.MeshStandardMaterial({ color: o.color || "#0c0e12", metalness: 0.8, roughness: 0.25, emissive: new T3.Color("#ff6a1a"), emissiveIntensity: 0 });
+  const mir = new THREE.Mesh(new T3.BoxGeometry(0.16, 0.16, 0.26), mirM); mir.position.set(0, 0, 0.18); mirG.add(mir);
+  const badgeM = new T3.MeshStandardMaterial({ color: "#d8dce0", metalness: 1, roughness: 0.2, emissive: new T3.Color("#ff8a2a"), emissiveIntensity: 0 });
+  const badge = new THREE.Mesh(new T3.CylinderGeometry(0.07, 0.07, 0.02, 20), badgeM); badge.rotation.z = Math.PI / 2; badge.position.set(-2.57, 0.92, 0); g.add(badge);
+  const drip = new THREE.Mesh(new T3.SphereGeometry(0.035, 10, 8), badgeM); drip.position.set(-2.58, 0.85, 0); g.add(drip);
+  const smokeN = 24, sp = new Float32Array(smokeN * 3), sm = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(sp, 3)), new THREE.PointsMaterial({ color: "#e8e8e8", size: 0.9, transparent: true, opacity: 0, depthWrite: false, map: (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })() }));
+  sm.userData.noAO = true; g.add(sm);
+  const heat = keyed(o.heat || [], "v", 0), melt = keyed(o.melt || [], "v", 0), kbadge = keyed(o.badge || [], "v", 0), smoke = keyed(o.smoke || [], "v", 0);
+  g.userData.tick = (t) => {
+    const h = clamp(heat(t)), m = clamp(melt(t)), bd = clamp(kbadge(t));
+    panelM.emissiveIntensity = mirM.emissiveIntensity = h * (0.2 + 0.05 * Math.sin(t * 7));
+    for (let k = 0; k < pp.count; k++) { const x = base[k * 3], y = base[k * 3 + 1]; pp.setZ(k, m * 0.09 * Math.sin(x * 3.1 + y * 5) * (0.5 + 0.5 * Math.sin(x * 1.3))); }
+    pp.needsUpdate = true; panelG.computeVertexNormals();
+    mirG.rotation.x = m * 0.7; mir.scale.set(1, 1 + m * 0.8, 1 - m * 0.3); mir.position.y = -m * 0.08;
+    badgeM.emissiveIntensity = bd * 0.25; badge.scale.set(1, 1, 1); drip.scale.set(1, 1 + bd * 3, 1); drip.position.y = 0.85 - bd * 0.12; drip.visible = bd > 0.05;
+    const s = clamp(smoke(t)); sm.material.opacity = s * 0.35;
+    for (let k = 0; k < smokeN; k++) { const ph = (t * 0.35 + k / smokeN) % 1; sp.set([0.6 + Math.sin(k * 2.3) * 1.4, 1.0 + ph * 3.2, 1.0 + ph * 0.6 + Math.cos(k) * 0.2], k * 3); }
+    sm.geometry.attributes.position.needsUpdate = true;
+  };
+  return g;
+};
+
+// egg: a fried egg on the pavement, o.scale times life size (about 12 cm across). o.fry [{at, v}] turns the white
+// from clear to cooked with browned edges.
+KIT.egg = (o) => {
+  const s = num(o.scale, 1), g = new THREE.Group(), r = rng(num(o.seed, 2));
+  const shape = new T3.Shape(), N = 40;
+  for (let k = 0; k <= N; k++) { const a = k / N * Math.PI * 2, rr = 0.06 * (1 + 0.18 * Math.sin(a * 3 + 1) + 0.1 * Math.sin(a * 5) + (r() - 0.5) * 0.06); const x = Math.cos(a) * rr, y = Math.sin(a) * rr; if (k === 0) shape.moveTo(x, y); else shape.lineTo(x, y); }
+  const whiteM = new T3.MeshStandardMaterial({ color: "#ffffff", roughness: 0.35, transparent: true, opacity: 0.35 });
+  const white = new THREE.Mesh(new T3.ExtrudeGeometry(shape, { depth: 0.006, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.006, bevelSegments: 2 }), whiteM);
+  white.rotation.x = -Math.PI / 2; white.position.y = 0.002; g.add(white);
+  const edgeM = new T3.MeshStandardMaterial({ color: "#b57a3a", roughness: 0.6, transparent: true, opacity: 0 });
+  const edge = new THREE.Mesh(new T3.ShapeGeometry(shape), edgeM); edge.rotation.x = -Math.PI / 2; edge.position.y = 0.0015; edge.scale.setScalar(1.06); g.add(edge);
+  const yolk = new THREE.Mesh(new T3.SphereGeometry(0.022, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), new T3.MeshStandardMaterial({ color: "#ffb21e", roughness: 0.25 }));
+  yolk.scale.set(1, 0.7, 1); yolk.position.set(0.008, 0.01, -0.006); g.add(yolk);
+  g.scale.setScalar(s);
+  const fry = keyed(o.fry || [], "v", 0);
+  g.userData.tick = (t) => { const f = clamp(fry(t)); whiteM.opacity = 0.35 + 0.65 * f; edgeM.opacity = f * 0.9; };
+  return g;
+};
+
+// gherkin: 30 St Mary Axe, 180 m, the bullet with spiral bands. cheesegrater: the Leadenhall Building, 225 m, a wedge
+// whose south face slopes. Both for the City skyline.
+KIT.gherkin = (o) => {
+  const H = num(o.h, 180), pts = [];
+  for (let k = 0; k <= 40; k++) { const t = k / 40; pts.push(new T3.Vector2(28 * Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.42) / 0.58, 2))) + 0.01, t * H)); }
+  const c = document.createElement("canvas"); c.width = 256; c.height = 256; const x = c.getContext("2d");
+  x.fillStyle = "#8fa6b6"; x.fillRect(0, 0, 256, 256);
+  x.strokeStyle = "#24364d"; x.lineWidth = 34;
+  for (let k = -2; k < 4; k++) { x.beginPath(); x.moveTo(k * 128, 256); x.lineTo(k * 128 + 256, 0); x.stroke(); }
+  x.strokeStyle = "rgba(255,255,255,0.35)"; x.lineWidth = 2;
+  for (let k = 0; k < 256; k += 16) { x.beginPath(); x.moveTo(0, k); x.lineTo(256, k); x.stroke(); x.beginPath(); x.moveTo(k, 0); x.lineTo(k, 256); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = T3.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(6, 3);
+  return new THREE.Mesh(new T3.LatheGeometry(pts, 64), new T3.MeshStandardMaterial({ map: t, roughness: 0.2, metalness: 0.5 }));
+};
+KIT.cheesegrater = (o) => {
+  const H = num(o.h, 225), geo = new T3.BoxGeometry(48, H, 42, 1, 1, 1); geo.translate(0, H / 2, 0);
+  const p = geo.attributes.position; for (let k = 0; k < p.count; k++) if (p.getY(k) > 1 && p.getZ(k) < 0) p.setZ(k, 16);
+  geo.computeVertexNormals();
+  const tex = facadeTex("#9fb0ba", "#e4e8ea", "#c0682f"); tex.repeat.set(12, 56);
+  const m = new THREE.Mesh(geo, new T3.MeshStandardMaterial({ map: tex, roughness: 0.2, metalness: 0.5 }));
+  return m;
+};
+
 // ---------------- subduction: a cutaway block of a subduction zone, the way geology diagrams draw it: an ocean plate
 // sliding under a continent, the sea on top, a coastal town and forest. Local units (block 120 wide, front face at
 // z = +depth); o.scale scales it. o.strain [{at, s}] 0..1: the locked edge is dragged down and the coast bulges;

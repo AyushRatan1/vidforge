@@ -1,0 +1,169 @@
+# Hypercurious daily Short: runbook
+
+This is the whole process for one day's Hypercurious YouTube Short plus its X post, written so a fresh session can do it
+alone. Read all of it before starting. The topic log and backlog are in `docs/hypercurious_topics.md`.
+
+## Ground rules (never break these)
+
+- Channel: **Hypercurious** only. YouTube channel `UCgF5wtdxePQtrN_cohEmQrw`, Studio with `?authuser=1`, handle
+  `@Hypercurious-n9o`. The second channel `UCcovk1hSnuAvAQb6sjEqBwQ` (`?authuser=2`) is now "Riya in Berlin": never
+  post anything there.
+- X: post only from **Hypercurious @Hypercurioryo**, never from the personal account @AyushRatan6. Never write
+  "@Hypercurious-n9o" (or any @handle) in X post text.
+- Chrome: use only the browser with deviceId `e97bee41-3546-4700-a036-5069ea5cf266` ("Browser 1"). Never use
+  `dc2f028f-63d2-419a-aa96-19e37366fa59` (work browser). Never use the work profile or ayush@onfinance.in.
+- Never type passwords, keys, tokens or verification codes. If a site asks for a sign-in, stop and report it.
+- No em dashes anywhere (script, captions, title, description, X text). Use commas, colons, periods, parentheses.
+- Never re-upload a near-duplicate of an earlier Short. Check `docs/hypercurious_topics.md` first.
+- Never delete anything on YouTube or X. Don't accept new terms or change account settings.
+- Every number in the script must come from a source you read today. If a fact can't be verified, cut it.
+- Shorts must open on a bright, clear frame (a dark or body-horror opening got a Short suppressed).
+
+## The format that works
+
+"Why does this building / structure do X?" explained by building it in 3D: realistic-ish 3D, fast cuts, one bold word
+of caption at a time on a dark pill, a few big number labels. 7 scenes, 120 to 140 words, total under 58 s.
+
+- s1: the hook question, 5 to 8 words, over the most striking shot (the answer's visual, bright).
+- s2: name it, where it is, one size number; the structure builds up floor by floor.
+- s3 to s5: the mechanism, shown, not told (cutaways, morphs, glowing lines, flows, forces).
+- s6: the payoff number or the fix.
+- s7: a one-line kicker, then "Follow for more."
+
+Templates to copy: `longform/walkie_short/build.py` (street-level story, props) and `longform/shanghai_short/build.py`
+(morphing structure, airflow), `longform/taipei_short/build.py` (cutaway, damper).
+
+## 1. Set up the workspace (fresh session)
+
+```bash
+cd /home/claude
+[ -d vidforge ] || git clone https://github.com/AyushRatan1/vidforge.git   # if this fails, attach the repo AyushRatan1/vidforge (add_repo) and retry
+cd vidforge && git fetch origin shorts-3d && git checkout shorts-3d && git pull --ff-only origin shorts-3d
+pip install -r requirements.txt --break-system-packages -q
+python3 -m playwright install chromium
+python3 run.py setup          # downloads the Kokoro voice models into models/
+mkdir -p /home/claude/work/desc /home/claude/work/x
+```
+
+Check: `python3 -c "import kokoro_onnx, playwright"` works, and `node --check engine/world3d_runtime/world.js` passes.
+
+## 2. Pick today's topic
+
+Open `docs/hypercurious_topics.md`. Take the first backlog item that is not in the done list and that you can show
+clearly in 3D. Skip anything grim, political, or about a disaster with deaths.
+
+## 3. Research (about 3 to 5 searches)
+
+Verify every fact you will say: heights, dates, numbers, what happened. Prefer the architect or owner, engineering
+press (ENR, Architectural Record, ICE, CTBUH), universities, major news. Write the source list into the build.py
+docstring and the YouTube description.
+
+## 4. Script and scenes
+
+Copy the closest template to `longform/<slug>_short/build.py`. Write SCENES (7), objects, keys, cameras (PLAN), BIG labels,
+CHIPs, sound hits. Captions block stays as in the templates. Title: the hook question.
+
+New 3D pieces go in `engine/world3d_runtime/world.js` as `KIT.<name> = (o) => {...}`, inserted just before the line
+`// ---------------- subduction:`, and each new name is added to the kit whitelist in `engine/world3d.py` (the list
+containing "walkietalkie"). Run `node --check engine/world3d_runtime/world.js`.
+
+Useful kit facts:
+- Keys are `[{at, v}]` lists; `keyed(list, "v", default)` in JS. `at(sid, frac)` or `at(sid, word="x")` in Python
+  (word = first token containing it).
+- `POST.push((t, cp) => ...)` gives the camera position for camera-facing ribbons.
+- Camera near plane is 0.5 m: keep cameras at least 1 m from what they film (use a narrow fov for tiny things).
+- Portrait 9:16: horizontal half-FOV is only about 14 to 16 degrees. Keep the subject within about 8 degrees of where the camera looks.
+- Additive glows pile up into white: keep per-ribbon brightness low (0.15 to 0.35) and fade them near where they meet.
+- Don't put cameras inside other objects (check the coordinates of nearby buildings).
+
+## 5. Voice and stills
+
+```bash
+python3 longform/<slug>_short/build.py
+OUT=/home/claude/work/<slug>/out; mkdir -p $OUT
+python3 tools/vf.py prep longform/<slug>_short/ch01.json $OUT        # prints scene starts and total; must be < 58 s
+python3 tools/vf.py stills longform/<slug>_short/ch01.json $OUT 1.5 6 10 ...   # 10 to 15 times, OUT/pXXX.XX.jpg
+```
+
+Put the stills on one contact sheet (PIL) and look at it with Read. Fix and re-run stills until every shot reads
+clearly: subject in frame, no white-out, nothing blocking the camera, labels readable. Two or three rounds is normal.
+
+## 6. Render (about 15 to 20 minutes)
+
+```bash
+bash tools/render.sh longform/<slug>_short/ch01.json $OUT    # run in the background
+# poll: grep -q RENDERDONE $OUT/compose.log ; the video is $OUT/final.mp4
+```
+
+Then pull 12 frames with ffmpeg (`-ss T -i final.mp4 -frames:v 1`), check them on a contact sheet, check
+`ffprobe` duration (< 60 s) and `-af volumedetect` (mean about -14 dB, max below 0).
+
+Commit and push the build and kit changes: `git add ... && git commit && git push origin shorts-3d`.
+
+## 7. Put the video on the media branch
+
+```bash
+DATE=$(TZ=Asia/Kolkata date +%F); NAME=<slug>.mp4
+git fetch -q --depth=1 --filter=blob:none origin media:refs/remotes/origin/media
+export GIT_INDEX_FILE=/tmp/media.idx; rm -f $GIT_INDEX_FILE; git read-tree origin/media
+B=$(git hash-object -w $OUT/final.mp4); git update-index --add --cacheinfo 100644,$B,shorts/$DATE/$NAME
+C=$(git commit-tree $(git write-tree) -p origin/media -m "$NAME"); git push -q origin $C:refs/heads/media; unset GIT_INDEX_FILE
+curl -sI https://raw.githubusercontent.com/AyushRatan1/vidforge/media/shorts/$DATE/$NAME | grep -i content-length
+```
+
+Also make the X copy (X uploads must be at most 3.8 MB):
+
+```bash
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT/final.mp4); BR=$(python3 -c "print(int(3.45*8*1024*1024/$D/1000)-96)")
+cd /home/claude/work/x
+ffmpeg -y -i $OUT/final.mp4 -vf scale=720:1280 -c:v libx264 -preset veryfast -b:v ${BR}k -pass 1 -an -f mp4 /dev/null
+ffmpeg -y -i $OUT/final.mp4 -vf scale=720:1280 -c:v libx264 -preset veryfast -b:v ${BR}k -pass 2 -c:a aac -b:a 96k -movflags +faststart <slug>.mp4
+```
+
+The X copy must sit under /home/claude (the browser upload refuses /tmp).
+
+## 8. Publish on YouTube (Claude in Chrome)
+
+1. `list_connected_browsers`, then `select_browser` with `e97bee41-3546-4700-a036-5069ea5cf266`. If that browser is not
+   connected, stop here and report (the video is on the media branch, ready).
+2. `tabs_context_mcp {createIfEmpty: true}`, then navigate to
+   `https://studio.youtube.com/channel/UCgF5wtdxePQtrN_cohEmQrw/videos/upload?d=ud&authuser=1`.
+   Check the channel name on the page is "Hypercurious".
+3. In one JS call: find `ytcp-uploads-file-picker input[type=file]`, `fetch` the raw.githubusercontent.com URL, wrap
+   the blob in `new File([blob], NAME, {type: "video/mp4"})`, set it via `DataTransfer` and dispatch `change`.
+4. Set title and description with focus + `document.execCommand("selectAll")` + `execCommand("insertText")` on
+   `#title-textarea #textbox` and `#description-textarea #textbox`. Title: `<hook question> #shorts`.
+   Hide any `ytcp-social-suggestions-dropdown`. Click `tp-yt-paper-radio-button[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]`.
+5. Click `#next-button` three times (pause about 1.8 s each), click `tp-yt-paper-radio-button[name="PUBLIC"]`.
+6. Poll for "Checks complete" in separate JS calls, each under 40 s (a single long call times out).
+   If the checks report a copyright or other issue, do not publish: switch to Private, save, and report.
+7. Click `#done-button`; read the share dialog for the `youtube.com/shorts/...` link.
+
+Description format: the hook line, 2 to 3 short paragraphs explaining it in plain words, a "Sources:" line, a note that
+the 3D model is stylised, then `A new curiosity every day. Follow @Hypercurious-n9o` and 4 to 5 hashtags starting with
+`#shorts`.
+
+## 9. Post on X
+
+1. Navigate to `https://x.com/compose/post`. Read `[aria-label="Account menu"]` innerText. It must contain
+   `@Hypercurioryo`. If it shows @AyushRatan6: click the account menu (bottom left, about (200, 768)), then the
+   "Hypercurious" row (about (220, 570)), wait about 7 s, and check again.
+2. `find` the hidden file input inside the Create post dialog (the first `file-input` ref, listed right after the dialog
+   group and its "Post text" box), `file_upload` the X copy with origin `https://x.com`.
+3. Focus `[role="dialog"] [data-testid="tweetTextarea_0"]` with JS and check it is focused, then type the post with the
+   computer `type` action. The post is the hook question plus 2 short paragraphs, at most 280 characters (the ring
+   counter shows what's left), no @handles, no em dashes.
+4. Re-check the account menu, then click `[role="dialog"] [data-testid="tweetButton"]` with JS. Click it once only.
+5. Open `https://x.com/Hypercurioryo`, take the newest post's status URL, open it, focus `[data-testid="tweetTextarea_0"]`,
+   type `Full Short on YouTube:\n<youtube link>\n\nSources: <2 or 3 short source names>` and click
+   `[data-testid="tweetButtonInline"]`. If the JS call errors after the click, check the thread before trying again.
+6. Close the tabs you opened.
+
+## 10. Log it and report
+
+Add a line to the done list in `docs/hypercurious_topics.md` (date, title, YouTube link, X link), remove the topic
+from the backlog, commit and push to shorts-3d. Then send the user a short message: the title, the YouTube link, the X
+link, and anything that went wrong or was skipped.
+
+If any step fails in a way you can't fix (browser not connected, sign-in wall, render broken), finish what you can,
+leave everything ready (video on the media branch, description file, X copy), and report exactly what is left.
