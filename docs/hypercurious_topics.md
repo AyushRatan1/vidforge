@@ -5,7 +5,7 @@ published, add it to "Done" and delete it from the backlog.
 
 ## Done (newest first)
 
-- 2026-12-15: Why did this skyscraper melt a car? (Walkie-Talkie, London)
+- 2026-12-15: Why did this skyscraper melt a car? (Walkie-Talkie, London) https://youtube.com/shorts/mfKq5Y8rRmw (X: https://x.com/Hypercurioryo/status/2132810180236841170)
 - 2026-12-12: Why is China's tallest skyscraper twisted? (Shanghai Tower) https://youtube.com/shorts/4KoD6nE8fRE
 - 2026-12-10: Why is there a giant golden ball inside this skyscraper? (Taipei 101 damper) https://youtube.com/shorts/Llbxiwhl7ac
 - 2026-12-08: What if you rode a shooting star? (Geminids) https://youtube.com/shorts/G_S4w2xNf3U
