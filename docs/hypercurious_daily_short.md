@@ -21,14 +21,22 @@ alone. Read all of it before starting. The topic log and backlog are in `docs/hy
 
 ## The format that works
 
-"Why does this building / structure do X?" explained by building it in 3D: realistic-ish 3D, fast cuts, one bold word
-of caption at a time on a dark pill, a few big number labels. 7 scenes, 120 to 140 words, total under 58 s.
+The series is called **Building Secrets**. Each Short is one episode, numbered in `docs/hypercurious_topics.md`
+("Next episode"). "Why does this building / structure do X?" explained by building it in 3D: realistic-ish 3D, fast
+cuts, one bold word of caption at a time on a dark pill, a few big number labels. 7 scenes, 125 to 145 words, total
+under 58 s.
 
-- s1: the hook question, 5 to 8 words, over the most striking shot (the answer's visual, bright).
+- s1: the hook question, 5 to 8 words. The very first frame is the payoff already happening (the car melting, the
+  tower swaying), bright, with the camera already moving: no slow establishing shot. On screen for the whole of s1:
+  `CHIP("Building Secrets #N")` at the top and the full hook question as a BIG label (size about 0.05, y 0.2).
+  Over the last few Shorts 36 to 46% of viewers swiped away; the goal is under 30%.
 - s2: name it, where it is, one size number; the structure builds up floor by floor.
 - s3 to s5: the mechanism, shown, not told (cutaways, morphs, glowing lines, flows, forces).
 - s6: the payoff number or the fix.
-- s7: a one-line kicker, then "Follow for more."
+- s7: a one-line kicker, then the next episode by name, for example "Tomorrow: why doesn't the Leaning Tower of Pisa
+  fall? Follow so you don't miss it." Show it as a BIG label ("Tomorrow: Leaning Tower of Pisa"). The next episode
+  is the backlog item after today's, and tomorrow's run must make exactly that one (it stays first in the backlog).
+  Never end on a plain "Follow for more."
 
 Templates to copy: `longform/walkie_short/build.py` (street-level story, props) and `longform/shanghai_short/build.py`
 (morphing structure, airflow), `longform/taipei_short/build.py` (cutaway, damper).
@@ -47,10 +55,18 @@ mkdir -p /home/claude/work/desc /home/claude/work/x
 
 Check: `python3 -c "import kokoro_onnx, playwright"` works, and `node --check engine/world3d_runtime/world.js` passes.
 
-## 2. Pick today's topic
+## 2. Pick today's topic, and look at how the last Shorts did
 
-Open `docs/hypercurious_topics.md`. Take the first backlog item that is not in the done list and that you can show
-clearly in 3D. Skip anything grim, political, or about a disaster with deaths.
+Open `docs/hypercurious_topics.md`. Take the first backlog item (it was teased at the end of yesterday's Short, so
+don't skip it unless it truly can't be made). The second backlog item becomes tomorrow's tease. Skip anything grim,
+political, or about a disaster with deaths.
+
+Once Chrome is connected (step 8.1), before uploading, open Studio analytics for the last 3 Shorts
+(`https://studio.youtube.com/video/<id>/analytics/tab-overview/period-default?authuser=1`, read the page text) and add
+views, "Stayed to watch" % and subscribers gained to their lines in the done list. Also read the comments on those
+Shorts (`https://www.youtube.com/shorts/<id>`, open comments): if viewers suggest a building that fits the series and
+can be verified, add it to the backlog at position 3 and say in its line who asked ("viewer request"). If a Posts poll
+from last Sunday has a winner, move the winner to backlog position 2.
 
 ## 3. Research (about 3 to 5 searches)
 
@@ -147,9 +163,24 @@ The X copy must sit under /home/claude (the browser upload refuses /tmp).
    If the checks report a copyright or other issue, do not publish: switch to Private, save, and report.
 7. Click `#done-button`; read the share dialog for the `youtube.com/shorts/...` link.
 
-Description format: the hook line, 2 to 3 short paragraphs explaining it in plain words, a "Sources:" line, a note that
+Description format: the hook line, then "Building Secrets #N", then 2 to 3 short paragraphs explaining it in plain words, a "Sources:" line, a note that
 the 3D model is stylised, then `A new curiosity every day. Follow @Hypercurious-n9o` and 4 to 5 hashtags starting with
 `#shorts`.
+
+### 8b. Related video, comment, poll
+
+1. Related video: open `https://studio.youtube.com/video/<new id>/edit?authuser=1`, `find` the "Related video" button,
+   click it and pick the previous Building Secrets episode, then click Save. If a "One-time verification needed"
+   dialog appears instead, click its Cancel button and skip this (the channel owner has to verify the channel first;
+   say so in the report). Don't start the verification.
+2. Comment: open `https://www.youtube.com/shorts/<new id>`, click "View comments", check the comment box's avatar
+   (`ytd-commentbox img` or `ytd-comment-simplebox-renderer img`) has alt "Hypercurious" (otherwise stop: wrong
+   account), click "Add a comment...", type `Which building should we explain next? Tell us below.`, click the
+   Comment button once. Then open the comment's three-dot menu and click Pin. If a "Get advanced features" dialog
+   appears, click Cancel (the comment stays, unpinned).
+3. Sundays (IST) only: on the channel's Posts tab (`https://www.youtube.com/@Hypercurious-n9o/posts`) create a poll
+   "Which building should we explain next week?" with backlog items 2 to 5 as the options (short names). If posting
+   or polls aren't available, skip it and say so.
 
 ## 9. Post on X
 

@@ -3,11 +3,18 @@
 The daily runbook is `docs/hypercurious_daily_short.md`. Take the first backlog item that is not done. When a Short is
 published, add it to "Done" and delete it from the backlog.
 
+## Series
+
+Building Secrets. **Next episode: #4.** (Episodes so far: #1 Taipei 101, #2 Shanghai Tower, #3 Walkie-Talkie.)
+Bump the number after each published episode.
+
 ## Done (newest first)
 
-- 2026-12-15: Why did this skyscraper melt a car? (Walkie-Talkie, London) https://youtube.com/shorts/mfKq5Y8rRmw (X: https://x.com/Hypercurioryo/status/2132810180236841170)
-- 2026-12-12: Why is China's tallest skyscraper twisted? (Shanghai Tower) https://youtube.com/shorts/4KoD6nE8fRE
-- 2026-12-10: Why is there a giant golden ball inside this skyscraper? (Taipei 101 damper) https://youtube.com/shorts/Llbxiwhl7ac
+Add views, "Stayed to watch" % and subscribers gained to each line when you check them (step 2 of the runbook).
+
+- 2026-12-15: #3 Why did this skyscraper melt a car? (Walkie-Talkie, London) https://youtube.com/shorts/mfKq5Y8rRmw (X: https://x.com/Hypercurioryo/status/2132810180236841170)
+- 2026-12-12: #2 Why is China's tallest skyscraper twisted? (Shanghai Tower) https://youtube.com/shorts/4KoD6nE8fRE (15 Dec: 1.4K views, 63.7% stayed, +2 subs)
+- 2026-12-10: #1 Why is there a giant golden ball inside this skyscraper? (Taipei 101 damper) https://youtube.com/shorts/Llbxiwhl7ac (15 Dec: 1.2K views, 54.0% stayed, +0 subs)
 - 2026-12-08: What if you rode a shooting star? (Geminids) https://youtube.com/shorts/G_S4w2xNf3U
 - 2026-12-05: What if you climbed Everest in one minute? https://youtube.com/shorts/n9tKFx_Dbog
 - 2026-12-03: What if you stood on every planet for one second?
