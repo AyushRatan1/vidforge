@@ -129,10 +129,18 @@ The X copy must sit under /home/claude (the browser upload refuses /tmp).
 2. `tabs_context_mcp {createIfEmpty: true}`, then navigate to
    `https://studio.youtube.com/channel/UCgF5wtdxePQtrN_cohEmQrw/videos/upload?d=ud&authuser=1`.
    Check the channel name on the page is "Hypercurious".
-3. In one JS call: find `ytcp-uploads-file-picker input[type=file]`, `fetch` the raw.githubusercontent.com URL, wrap
-   the blob in `new File([blob], NAME, {type: "video/mp4"})`, set it via `DataTransfer` and dispatch `change`.
+3. Download the video into the page without blocking (a 35 MB fetch inside one JS call can time out, and a cut-off file
+   ends in "Processing abandoned"): in one call run
+   `window.__vf = null; fetch(URL).then(r => r.blob()).then(b => { window.__vf = b })` and return at once. Then poll
+   `window.__vf && window.__vf.size` in short calls (each under 30 s) until it equals the file's size from `curl -sI`.
+   Only then wrap it in `new File([window.__vf], NAME, {type: "video/mp4"})`, set it on
+   `ytcp-uploads-file-picker input[type=file]` via `DataTransfer` and dispatch `change`.
+   If the dialog later says "Processing abandoned", close the dialog, reload the upload page and do this step again
+   (the broken draft stays in Content; mention it in the report, don't delete it).
 4. Set title and description with focus + `document.execCommand("selectAll")` + `execCommand("insertText")` on
    `#title-textarea #textbox` and `#description-textarea #textbox`. Title: `<hook question> #shorts`.
+   Read both boxes back: if either is not what you set (the call returns 0 when the page has no focus), click into the
+   box with the computer tool and retry before going on. Never press cmd+a outside a text box.
    Hide any `ytcp-social-suggestions-dropdown`. Click `tp-yt-paper-radio-button[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]`.
 5. Click `#next-button` three times (pause about 1.8 s each), click `tp-yt-paper-radio-button[name="PUBLIC"]`.
 6. Poll for "Checks complete" in separate JS calls, each under 40 s (a single long call times out).
