@@ -4868,6 +4868,180 @@ KIT.cheesegrater = (o) => {
   return m;
 };
 
+// ---------------- pisa kit. pisatower: the Leaning Tower in metres (about 54 m, 19.6 m wide foundation), leaning towards
+// -x, with the ground cut open along z = 0 so the soil layers show. Keys ([{at, v}]): o.storeys 0..8 drops the storeys in
+// one by one; o.lean degrees; o.sink metres above its final level (the layers under it sag as it settles); o.cut 1 hides
+// everything in front of z = 0; o.squeeze pushes water out of the clay and firms it; o.plumb draws the overhang line;
+// o.drill pushes seven tubes in under the high side, o.soil carries earth up them and grows the spoil heap; o.mark shows
+// a fixed red line along the low edge at o.mark_lean degrees.
+KIT.pisatower = (o) => {
+  const root = new THREE.Group(), tower = new THREE.Group(), front = new THREE.Group(), section = new THREE.Group();
+  root.add(tower, front, section);
+  const marble = mat("#efe9db"), wallM = mat("#bfb49d"), band = mat("#a9a596"), dark = mat("#3b342b"), under = mat("#8d8577");
+  const cyl = (R0, R1, h, y, m, seg = 48) => { const me = new THREE.Mesh(new T3.CylinderGeometry(R1, R0, h, seg), m); me.position.y = y + h / 2; return me; };
+  const arcade = (g, y0, h, R, n, cr, blind) => {
+    const w = 2 * R * Math.sin(Math.PI / n), ch = h * 0.6, ph = h - ch - 0.35, ar = w / 2 - cr * 0.9;
+    const sh = new T3.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(-ar, 0); sh.absarc(0, 0, ar, Math.PI, 0, true); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, ph); sh.lineTo(-w / 2, ph); sh.lineTo(-w / 2, 0);
+    const pg = new T3.ExtrudeGeometry(sh, { depth: 0.5, bevelEnabled: false, curveSegments: 10 });
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2, ac = a + Math.PI / n, rc = R * Math.cos(Math.PI / n);
+      const p = new THREE.Mesh(pg, marble); p.position.set(Math.sin(a) * rc - Math.sin(a) * 0.5, y0 + ch, Math.cos(a) * rc - Math.cos(a) * 0.5); p.rotation.y = a; g.add(p);
+      const c = new THREE.Mesh(new T3.CylinderGeometry(cr * 0.85, cr, ch - 0.5, 8), marble); c.position.set(Math.sin(ac) * (R - 0.25), y0 + (ch - 0.5) / 2, Math.cos(ac) * (R - 0.25)); g.add(c);
+      const cap = new THREE.Mesh(new T3.BoxGeometry(cr * 2.9, 0.5, cr * 2.9), marble); cap.position.set(Math.sin(ac) * (R - 0.25), y0 + ch - 0.25, Math.cos(ac) * (R - 0.25)); cap.rotation.y = ac; g.add(cap);
+      if (blind && k % 2 === 0) { const d = new THREE.Mesh(new T3.BoxGeometry(0.7, 1.4, 0.3), dark); d.position.set(Math.sin(a) * (R - 0.62), y0 + ch - 1.2, Math.cos(a) * (R - 0.62)); d.rotation.y = a; g.add(d); }
+    }
+  };
+  const storeys = [], LV = [0, 11, 17.2, 23.4, 29.6, 35.8, 42, 48.2, 54.4];
+  for (let s = 0; s < 8; s++) {
+    const g = new THREE.Group(), y = LV[s], h = LV[s + 1] - y;
+    if (s === 0) { g.add(cyl(7.2, 7.2, h - 0.4, y, marble)); arcade(g, y + 0.5, h - 0.9, 7.75, 15, 0.42, true); g.add(cyl(8.0, 8.0, 0.5, y, band)); for (const yy of [3, 5]) g.add(cyl(7.24, 7.24, 0.4, yy, band)); }
+    else if (s < 7) {
+      g.add(cyl(6.1, 6.1, h - 0.4, y, wallM)); arcade(g, y, h - 0.35, 7.7, 30, 0.2, false);
+      for (let k = 0; k < 4; k++) { const a = k * 1.57 + s * 0.8, d = new THREE.Mesh(new T3.BoxGeometry(0.95, 2.5, 0.3), dark); d.position.set(Math.sin(a) * 6.1, y + 1.4, Math.cos(a) * 6.1); d.rotation.y = a; g.add(d); }
+    } else {
+      g.add(cyl(5.0, 5.0, h - 0.8, y, marble)); arcade(g, y, h - 0.8, 5.7, 12, 0.3, false);
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, d = new THREE.Mesh(new T3.BoxGeometry(1.5, 3.1, 0.3), dark); d.position.set(Math.sin(a) * 5.0, y + 1.7, Math.cos(a) * 5.0); d.rotation.y = a; g.add(d); }
+      for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2, r = new THREE.Mesh(new T3.BoxGeometry(0.12, 1.0, 0.12), dark); r.position.set(Math.sin(a) * 7.6, y + 0.6, Math.cos(a) * 7.6); g.add(r); }
+      const rail = new THREE.Mesh(new T3.TorusGeometry(7.6, 0.07, 6, 48), dark); rail.rotation.x = Math.PI / 2; rail.position.y = y + 1.1; g.add(rail);
+    }
+    const R = s === 7 ? 6.0 : 8.05; g.add(cyl(R - 0.15, R, 0.4, y + h - 0.42, marble)); 
+    const m = merged(g, false); shadow(m); tower.add(m); storeys.push({ m, y0: m.position.y });
+  }
+  tower.add(cyl(9.4, 9.8, 2.6, -5.5, under), cyl(9.8, 9.8, 1.9, -2.9, under), cyl(8.0, 8.0, 1.1, -1.05, band));
+  // the ground: grass behind and (hidden when cut) in front; a pale path; the marble ring round the base
+  const grassM = mat("#6f9c46"), pathM = mat("#d9d0bd");
+  const half = (z0, z1, par) => { const m = new THREE.Mesh(new T3.PlaneGeometry(2400, Math.abs(z1 - z0)), grassM); m.rotation.x = -Math.PI / 2; m.position.set(0, 0, (z0 + z1) / 2); par.add(m); };
+  half(-1200, 0, root); half(0, 1200, front);
+  const ringB = new THREE.Mesh(new T3.RingGeometry(8, 12.5, 48, 1, 0, Math.PI), pathM), ringF = new THREE.Mesh(new T3.RingGeometry(8, 12.5, 48, 1, Math.PI, Math.PI), pathM);
+  for (const [m, par] of [[ringB, root], [ringF, front]]) { m.rotation.x = -Math.PI / 2; m.position.y = 0.05; par.add(m); }
+  const strip = (w, d, x, z, par) => { const m = new THREE.Mesh(new T3.PlaneGeometry(w, d), pathM); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.04, z); par.add(m); };
+  strip(5, 240, -24, -121, root); strip(5, 300, -24, 150, front); strip(60, 5, 3, 20, front);
+  // the cut face: grass edge, 10 m of silt, 30 m of soft clay, then sand; it sags under the tower
+  const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const x = c.getContext("2d"), r = rng(5), DP = 66, py = (d) => d / DP * 1024;
+  const lay = (a, b, col) => { x.fillStyle = col; x.fillRect(0, py(a), 2048, py(b) - py(a) + 1); };
+  lay(0, 10, "#c39a63"); lay(10, 40, "#6f8796"); lay(40, 66, "#d8b874"); lay(0, 0.7, "#5c7f38"); lay(0.7, 1.6, "#6e4f31");
+  for (let k = 0; k < 9000; k++) { const d = 1.6 + r() * 64, clay = d > 10 && d < 40; x.fillStyle = clay ? `rgba(${r() < 0.5 ? "40,60,75" : "190,210,220"},0.16)` : `rgba(${r() < 0.5 ? "90,60,25" : "255,235,190"},0.28)`; x.fillRect(r() * 2048, py(d), clay ? 14 + r() * 40 : 2 + r() * 4, clay ? 1.5 : 3); }
+  for (let d = 4; d < 66; d += 3) { x.strokeStyle = d > 10 && d < 40 ? "rgba(225,238,245,0.5)" : "rgba(80,52,20,0.4)"; x.lineWidth = 3; x.beginPath(); x.moveTo(0, py(d)); x.lineTo(2048, py(d)); x.stroke(); }
+  x.fillStyle = "#39474f"; x.fillRect(0, py(10) - 3, 2048, 6); x.fillRect(0, py(40) - 3, 2048, 6);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const fg = new T3.PlaneGeometry(150, DP, 150, 44); fg.translate(0, -DP / 2, 0);
+  const fp = fg.attributes.position, fy = Float32Array.from({ length: fp.count }, (_, k) => fp.getY(k));
+  section.add(new THREE.Mesh(fg, new T3.MeshStandardMaterial({ map: tex, roughness: 0.95, emissive: new T3.Color("#ffffff"), emissiveMap: tex, emissiveIntensity: 0.22 })));
+  for (const s of [-1, 1]) { const m = new THREE.Mesh(new T3.PlaneGeometry(600, DP), mat("#8d7a5c")); m.position.set(s * 375, -DP / 2, 0); section.add(m); }
+  // firmer clay under the base, and the water leaving it
+  const gc = document.createElement("canvas"); gc.width = gc.height = 128; const gx = gc.getContext("2d"), gr = gx.createRadialGradient(64, 64, 4, 64, 64, 63);
+  gr.addColorStop(0, "rgba(24,38,52,1)"); gr.addColorStop(0.6, "rgba(24,38,52,0.75)"); gr.addColorStop(1, "rgba(24,38,52,0)"); gx.fillStyle = gr; gx.fillRect(0, 0, 128, 128);
+  const firm = new THREE.Mesh(new T3.PlaneGeometry(40, 36), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, opacity: 0, depthWrite: false })); firm.position.set(0, -20, 0.15); section.add(firm);
+  const ND = 110, drops = new T3.InstancedMesh(new T3.SphereGeometry(0.34, 10, 8), new T3.MeshStandardMaterial({ color: "#5cc8ff", roughness: 0.1, emissive: new T3.Color("#1e90d8"), emissiveIntensity: 0.6 }), ND); drops.frustumCulled = false; section.add(drops);
+  const dd = []; for (let k = 0; k < ND; k++) dd.push({ x: (r() * 2 - 1) * 8, y: -11 - r() * 20, p: r(), z: 0.3 + r() * 1.2, s: 0.7 + r() * 0.6 });
+  // overhang line
+  const red = new THREE.MeshBasicMaterial({ color: "#ff3b30", toneMapped: false }), pl = new THREE.Group(); root.add(pl);
+  const vline = new THREE.Mesh(new T3.CylinderGeometry(0.13, 0.13, 1, 8), red), hline = new THREE.Mesh(new T3.BoxGeometry(1, 0.35, 0.35), red), bob = new THREE.Mesh(new T3.ConeGeometry(0.5, 1.3, 16), red), endA = new THREE.Mesh(new T3.BoxGeometry(0.2, 1.4, 0.2), red), endB = endA.clone(); bob.rotation.x = Math.PI; pl.add(vline, hline, bob, endA, endB);
+  const mark = new THREE.Group(), ml = new THREE.Mesh(new T3.CylinderGeometry(0.14, 0.14, 60, 8), red); ml.position.set(-8.3, 30, 0); mark.add(ml); mark.rotation.z = num(o.mark_lean, 8.5) * Math.PI / 180; root.add(mark);
+  // drills: tubes from the surface on the high side (+x) to just under the foundation edge
+  const A = new T3.Vector3(25, 1.0, 0), B = new T3.Vector3(5.5, -8.2, 0), dir = B.clone().sub(A), L = dir.length(), tubeG = new T3.CylinderGeometry(0.42, 0.42, L, 14, 1, true); tubeG.translate(0, -L / 2, 0);
+  const q = new T3.Quaternion().setFromUnitVectors(new T3.Vector3(0, -1, 0), dir.clone().normalize()), drills = [], rig = new THREE.Group(); root.add(rig);
+  const steel = new T3.MeshStandardMaterial({ color: "#dfe7ee", metalness: 0.3, roughness: 0.3, transparent: true, opacity: 0.5, side: T3.DoubleSide, depthWrite: false }), yellow = mat("#f2b31b"), iron = mat("#3a3f45"), clod = mat("#7a5230");
+  for (let k = 0; k < 7; k++) {
+    const z = -6.5 + k * 1.95 + (k > 3 ? -0.6 : 0), g = new THREE.Group(); g.position.set(0, 0, z); rig.add(g);
+    const tb = new THREE.Mesh(tubeG, steel); tb.position.copy(A); tb.quaternion.copy(q); g.add(tb);
+    const mc = new THREE.Group(); mc.position.copy(A); g.add(mc); mc.add(box(1.1, 2.6, 1.1, yellow, 0, 1.2, 0), box(0.5, 5, 0.3, iron, 0.8, 1.4, 0));
+    g.add(box(2.6, 0.7, 1.3, iron, 26.5, 0.35, 0));
+    const cl = []; for (let j = 0; j < 9; j++) { const m = new THREE.Mesh(new T3.IcosahedronGeometry(0.34, 0), clod); g.add(m); cl.push(m); }
+    drills.push({ tb, cl, k });
+  }
+  const heap = new THREE.Mesh(new T3.ConeGeometry(4.2, 3, 20), clod); heap.position.set(34, 1.5, -3); root.add(heap);
+  for (const g of [front, rig]) shadow(g);
+  const crowd = new THREE.Group(), kw = keyed(o.people || [], "v", 1); (o.front_people || []).forEach((p) => { const m = pisaTourist(p); m.position.set(...vec(p.pos)); m.rotation.y = num(p.rot, 0); crowd.add(m); }); front.add(crowd);
+  const kb = keyed(o.storeys || [], "v", 8), kl = keyed(o.lean || [], "v", 5.5), ks = keyed(o.sink || [], "v", 0), kc = keyed(o.cut || [], "v", 0), kq = keyed(o.squeeze || [], "v", 0), kp = keyed(o.plumb || [], "v", 0), kd = keyed(o.drill || [], "v", 0), ke = keyed(o.soil || [], "v", 0), km = keyed(o.mark || [], "v", 0), kr = keyed(o.sag || [], "v", 2);
+  const M = new T3.Matrix4(), Z = new T3.Vector3(); let last = "";
+  root.userData.tick = (t) => {
+    const b = kb(t), lean = kl(t) * Math.PI / 180, cut = kc(t) > 0.5;
+    storeys.forEach((s, k) => { const u = clamp(b - k); s.m.visible = u > 0.01; s.m.position.y = s.y0 + (1 - easeInOut(u)) * 14; });
+    tower.rotation.z = lean; tower.position.y = ks(t);
+    front.visible = !cut; crowd.visible = kw(t) > 0.5; section.visible = cut;
+    const sag = kr(t);
+    if (cut && sag.toFixed(3) !== last) {
+      last = sag.toFixed(3);
+      for (let k = 0; k < fp.count; k++) { const X = fp.getX(k), d = -fy[k]; fp.setY(k, fy[k] - sag * Math.exp(-Math.pow(X / 13, 4)) * clamp(d / 5) * Math.exp(-Math.max(0, d - 6) / 22)); }
+      fp.needsUpdate = true; fg.computeVertexNormals();
+    }
+    const sq = clamp(kq(t)); firm.material.opacity = 0.62 * sq;
+    drops.visible = cut && sq > 0.02 && sq < 0.985;
+    if (drops.visible) { dd.forEach((p, k) => { const u = (p.p + t * 0.55) % 1, s = Math.sign(p.x) || 1, w = Math.sin(u * Math.PI) * p.s; Z.set(p.x + s * u * 17, p.y + u * u * 5, p.z); M.makeScale(w, w, w); M.setPosition(Z); drops.setMatrixAt(k, M); }); drops.instanceMatrix.needsUpdate = true; }
+    const p = clamp(kp(t)); pl.visible = p > 0.01;
+    if (pl.visible) {
+      const tx = -8.1 * Math.cos(lean) - 48.2 * Math.sin(lean), ty = 48.2 * Math.cos(lean) - 8.1 * Math.sin(lean), hl = ty * clamp(p * 1.6);
+      vline.scale.y = hl; vline.position.set(tx, ty - hl / 2, 0); bob.position.set(tx, ty - hl + 0.6, 0);
+      const x0 = -8.1, w = (x0 - tx) * clamp((p - 0.6) / 0.4); hline.visible = endA.visible = endB.visible = w > 0.05; hline.scale.x = Math.max(0.01, w); hline.position.set(tx + w / 2, 0.9, 0.0); endA.position.set(tx, 0.9, 0); endB.position.set(tx + w, 0.9, 0);
+    }
+    mark.visible = km(t) > 0.5;
+    const d = clamp(kd(t)), e = clamp(ke(t)); rig.visible = d > 0.005; heap.visible = e > 0.01; heap.scale.setScalar(Math.max(0.01, Math.cbrt(e))); heap.position.y = 1.5 * Math.cbrt(e);
+    if (rig.visible) for (const D of drills) {
+      const dk = clamp(d * 1.5 - D.k * 0.07); D.tb.scale.y = Math.max(0.001, dk);
+      D.cl.forEach((m, j) => { const u = (j / D.cl.length + t * 0.45 + D.k * 0.13) % 1; m.visible = e > 0.01 && e < 0.99; m.position.copy(B).lerp(A, u); m.position.z = 0; m.rotation.set(t * 2 + j, j, t); });
+    }
+  };
+  return root;
+};
+// a tourist in everyday clothes; p.pose "push" holds both arms out and up towards local +x, as if propping up the tower
+function pisaTourist(p) {
+  const g = new THREE.Group(), skin = mat(p.skin || "#c98f6a"), top = mat(p.top || "#e2574c"), pants = mat(p.pants || "#33435c"), hair = mat(p.hair || "#2c2018");
+  const cap = (R, A, B, m) => { const a = new T3.Vector3(...A), b = new T3.Vector3(...B), d = b.clone().sub(a), me = new THREE.Mesh(new T3.CapsuleGeometry(R, d.length(), 4, 12), m); me.position.copy(a).add(b).multiplyScalar(0.5); me.quaternion.setFromUnitVectors(new T3.Vector3(0, 1, 0), d.normalize()); g.add(me); };
+  const push = p.pose === "push", lx = push ? 0.12 : 0;
+  cap(0.085, [-0.12 - lx, 0.1, 0.1], [-0.02, 0.82, 0.07], pants); cap(0.085, [0.08 + lx, 0.1, -0.1], [0.02, 0.82, -0.07], pants);
+  g.add(box(0.28, 0.1, 0.12, mat("#f4f4f4"), -0.08 - lx, 0.05, 0.1), box(0.28, 0.1, 0.12, mat("#f4f4f4"), 0.12 + lx, 0.05, -0.1));
+  cap(0.165, [0, 0.95, 0], [push ? 0.05 : 0, 1.28, 0], top);
+  if (push) { for (const z of [0.2, -0.2]) { cap(0.055, [0.05, 1.36, z], [0.32, 1.46, z * 0.9], top); cap(0.045, [0.32, 1.46, z * 0.9], [0.56, 1.66, z * 0.7], skin); g.add(box(0.05, 0.17, 0.1, skin, 0.62, 1.77, z * 0.65)); } }
+  else for (const z of [0.22, -0.22]) { cap(0.055, [0, 1.34, z], [0.02, 1.08, z * 1.2], top); cap(0.045, [0.02, 1.08, z * 1.2], [0.1, 0.86, z * 1.15], skin); }
+  const hx = push ? 0.07 : 0; cap(0.06, [hx, 1.42, 0], [hx, 1.5, 0], skin);
+  const hd = new THREE.Mesh(new T3.SphereGeometry(0.125, 20, 16), skin); hd.scale.set(1, 1.18, 0.95); hd.position.set(hx, 1.64, 0); g.add(hd);
+  const hr = new THREE.Mesh(new T3.SphereGeometry(0.137, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), hair); hr.position.set(hx - 0.02, 1.67, 0); hr.rotation.z = 0.35; g.add(hr);
+  g.scale.setScalar(num(p.scale, 1)); return g;
+}
+
+// pisasquare: what stands around the tower: the striped cathedral with its dome, the round baptistery, low ochre houses
+// with red roofs, all behind z = -25 (so the cut face stays clear).
+KIT.pisasquare = (o) => {
+  const g = new THREE.Group(), r = rng(num(o.seed, 12));
+  const arcTex = (rows, u, v) => {
+    const c = document.createElement("canvas"); c.width = 256; c.height = 256 * 2; const x = c.getContext("2d"); x.fillStyle = "#ece6d8"; x.fillRect(0, 0, 256, 512);
+    x.fillStyle = "#b9b6ab"; for (let y = 0; y < 512; y += 64) x.fillRect(0, y, 256, 12);
+    const n = 4, h = 512 / rows; for (let j = 0; j < rows; j++) for (let k = 0; k < n; k++) { const X = k * 64 + 32, Y = j * h + h * 0.42; x.fillStyle = "#8d8371"; x.beginPath(); x.arc(X, Y, 20, Math.PI, 0); x.lineTo(X + 20, j * h + h * 0.9); x.lineTo(X - 20, j * h + h * 0.9); x.fill(); x.fillStyle = "#f4efe3"; x.fillRect(X - 35, j * h, 6, h); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = T3.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.repeat.set(u, v); return t;
+  };
+  const wall = (rows, u, v) => new THREE.MeshLambertMaterial({ map: arcTex(rows, u, v), noDetail: true }), lead = mat("#8f9aa0"), red = mat("#b5573a");
+  const gable = (w, h, d, m) => { const s = new T3.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.lineTo(-w / 2, 0); const ge = new T3.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); ge.translate(0, 0, -d / 2); return new THREE.Mesh(ge, m); };
+  const put = (m, x, y, z, ry = 0) => { m.position.set(x, y, z); m.rotation.y = ry; g.add(m); return m; };
+  const CX = num(o.cathedral_x, 34);
+  put(new THREE.Mesh(new T3.BoxGeometry(32, 15, 92), wall(2, 6, 1)), CX, 7.5, -82); put(gable(33, 4, 93, lead), CX, 15, -82);
+  put(new THREE.Mesh(new T3.BoxGeometry(14, 26, 92), wall(3, 6, 1)), CX, 13, -82); put(gable(15.5, 5, 93, lead), CX, 26, -82);
+  put(new THREE.Mesh(new T3.BoxGeometry(70, 20, 17), wall(2, 5, 1)), CX, 10, -80); put(gable(18, 5, 71, lead), CX, 20, -80, Math.PI / 2);
+  const apse = put(new THREE.Mesh(new T3.CylinderGeometry(7, 7, 22, 32), wall(3, 4, 1)), CX, 11, -36); void apse; put(new THREE.Mesh(new T3.ConeGeometry(7.6, 4, 32), lead), CX, 24, -36);
+  put(new THREE.Mesh(new T3.CylinderGeometry(9, 9, 8, 32), wall(1, 6, 1)), CX, 33, -80); const dm = put(new THREE.Mesh(new T3.SphereGeometry(9, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), lead), CX, 37, -80); dm.scale.y = 1.25;
+  put(new THREE.Mesh(new T3.CylinderGeometry(17.5, 17.5, 30, 48), wall(3, 8, 1)), CX - 8, 15, -205); const bd = put(new THREE.Mesh(new T3.SphereGeometry(17, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), red), CX - 8, 30, -205); bd.scale.y = 1.2;
+  const ochre = ["#e3c08a", "#d9a871", "#ecd3a6", "#d88f63", "#e9d9bd"], win = mat("#5a5148"), houses = new THREE.Group();
+  for (let k = 0; k < 150; k++) {
+    const z = -60 - r() * 700, side = r() < 0.5 ? -1 : 1, X = z > -300 ? side * (85 + r() * 420) : (r() * 2 - 1) * 520, w = 12 + r() * 14, d = 12 + r() * 12, h = 8 + r() * 9, ry = r() * 0.3;
+    const h1 = new THREE.Group(); h1.position.set(X, 0, z); h1.rotation.y = ry; h1.add(box(w, h, d, mat(ochre[Math.floor(r() * 5)]), 0, h / 2, 0)); const rf = gable(d + 1, 3, w + 1, red); rf.position.y = h; rf.rotation.y = Math.PI / 2; h1.add(rf);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) h1.add(box(1.2, 1.8, 0.1, win, -w / 2 + (i + 0.5) * w / 4, 3 + j * 4, d / 2 + 0.04)); houses.add(h1);
+  }
+  g.add(merged(houses, false)); shadow(g); return g;
+};
+
+// marinabay: three leaning-legged hotel towers under a long boat-shaped deck (Marina Bay Sands, simplified)
+KIT.marinabay = (o) => {
+  const g = new THREE.Group(), tx = facadeTex("#7f9db0", "#e6ecef", "#5d7a8c"); tx.repeat.set(10, 46);
+  const gm = new THREE.MeshLambertMaterial({ map: tx, noDetail: true });
+  for (const x of [-92, 0, 92]) for (const s of [-1, 1]) { const ge = new T3.BoxGeometry(56, 190, 11, 1, 12, 1), p = ge.attributes.position; for (let k = 0; k < p.count; k++) { const y = (p.getY(k) + 95) / 190; p.setZ(k, p.getZ(k) + s * (6 + (s > 0 ? 20 : 4) * Math.pow(1 - y, 2))); } ge.computeVertexNormals(); const m = new THREE.Mesh(ge, gm); m.position.set(x, 95, 0); g.add(m); }
+  const sh = new T3.Shape(); sh.moveTo(-150, -17); sh.quadraticCurveTo(20, -24, 150, -15); sh.quadraticCurveTo(185, -8, 196, 0); sh.quadraticCurveTo(185, 8, 150, 15); sh.quadraticCurveTo(20, 24, -150, 17); sh.quadraticCurveTo(-160, 0, -150, -17);
+  const dg = new T3.ExtrudeGeometry(sh, { depth: 9, bevelEnabled: true, bevelSize: 3, bevelThickness: 3, curveSegments: 20 }); dg.rotateX(-Math.PI / 2); const dk = new THREE.Mesh(dg, mat("#f1f3f2")); dk.position.y = 193; g.add(dk);
+  const pool = new THREE.Mesh(new T3.BoxGeometry(150, 0.6, 6), mat("#38b6e8")); pool.position.set(-30, 205.5, 16); g.add(pool);
+  const r = rng(4); for (let k = 0; k < 46; k++) { const m = new THREE.Mesh(new T3.IcosahedronGeometry(3 + r() * 2, 1), mat(k % 2 ? "#3f7d3a" : "#5a9a48")); m.position.set(-140 + r() * 310, 208, -8 + r() * 16); g.add(m); }
+  shadow(g); return g;
+};
+for (const k of ["pisatower", "pisasquare", "marinabay"]) FLIGHT_KIT.add(k);
+
 // ---------------- subduction: a cutaway block of a subduction zone, the way geology diagrams draw it: an ocean plate
 // sliding under a continent, the sea on top, a coastal town and forest. Local units (block 120 wide, front face at
 // z = +depth); o.scale scales it. o.strain [{at, s}] 0..1: the locked edge is dragged down and the coast bulges;

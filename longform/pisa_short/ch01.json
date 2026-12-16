@@ -1,0 +1,2564 @@
+{
+ "language": "en",
+ "voice": "bm_george",
+ "speed": 1.06,
+ "aspect": "9:16",
+ "fps": 30,
+ "made_for_kids": false,
+ "footage": "off",
+ "transition": "none",
+ "music": {
+  "mood": "epic",
+  "volume": 0.09,
+  "seed": 1217
+ },
+ "captions": {
+  "style": "clean",
+  "y": 0.71,
+  "size": 0.056,
+  "max_words": 1,
+  "width": 0.86,
+  "uppercase": true,
+  "box": "#15181d",
+  "box_alpha": 0.82
+ },
+ "overlay": {
+  "handle": "@Hypercurious-n9o",
+  "progress_bar": false
+ },
+ "sound": {
+  "cuts": "swish",
+  "cut_gain": 0.3,
+  "pops": 0.12,
+  "first": "riser",
+  "first_gain": 0.3,
+  "hits": [
+   {
+    "at": {
+     "scene": "s2",
+     "word": "14,500"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "sunk"
+    },
+    "kind": "boom",
+    "gain": 0.45
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "word": "toppled."
+    },
+    "kind": "boom",
+    "gain": 0.5
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "4.5"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "38"
+    },
+    "kind": "hit",
+    "gain": 0.35
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "45"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "word": "Tomorrow:"
+    },
+    "kind": "boom",
+    "gain": 0.45
+   }
+  ]
+ },
+ "world3d": {
+  "style": "overcast",
+  "terrain": false,
+  "far": 12000,
+  "shadows": true,
+  "look": {
+   "pbr": true,
+   "tone": "aces",
+   "soft": 3,
+   "post": {
+    "bloom": {
+     "strength": 0.2,
+     "threshold": 0.95
+    }
+   }
+  },
+  "env": [
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": 0
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.03995
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.0425
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.08245000000000001
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.085
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.12495
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.1275
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.16745000000000002
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.17
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.20995000000000003
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.21250000000000002
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.25245
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.255
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.29495000000000005
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.29750000000000004
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -90,
+     45,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.33745
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0.34
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s5",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#3a7bcc",
+    "sky": "#d3e6f4",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.32,
+    "ambient": 0.12,
+    "sun": 2.0,
+    "sun_color": "#fff0d8",
+    "sun_dir": [
+     -55,
+     50,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a7fc0",
+    "sky": "#f6d9ae",
+    "fog": [
+     1500,
+     9000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.12,
+    "sun": 1.8,
+    "sun_color": "#ffd9a0",
+    "sun_dir": [
+     -70,
+     30,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s7",
+     "t": 0
+    }
+   }
+  ],
+  "objects": [
+   {
+    "type": "pisatower",
+    "id": "pisa",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "front_people": [
+     {
+      "pos": [
+       -9,
+       0,
+       34
+      ],
+      "top": "#3f8fd2",
+      "rot": 0.0,
+      "skin": "#c98f6a"
+     },
+     {
+      "pos": [
+       -13,
+       0,
+       30
+      ],
+      "top": "#f2c14e",
+      "rot": 1.1,
+      "skin": "#8a5a3a"
+     },
+     {
+      "pos": [
+       10,
+       0,
+       26
+      ],
+      "top": "#e2574c",
+      "rot": 2.2,
+      "skin": "#e3b491"
+     },
+     {
+      "pos": [
+       16,
+       0,
+       40
+      ],
+      "top": "#ffffff",
+      "rot": 3.3000000000000003,
+      "skin": "#c98f6a"
+     },
+     {
+      "pos": [
+       -18,
+       0,
+       48
+      ],
+      "top": "#7bb661",
+      "rot": 4.4,
+      "skin": "#8a5a3a"
+     },
+     {
+      "pos": [
+       7,
+       0,
+       52
+      ],
+      "top": "#8e6bbf",
+      "rot": 5.5,
+      "skin": "#e3b491"
+     },
+     {
+      "pos": [
+       -4,
+       0,
+       24
+      ],
+      "top": "#f08a4b",
+      "rot": 6.6000000000000005,
+      "skin": "#c98f6a"
+     },
+     {
+      "pos": [
+       20,
+       0,
+       60
+      ],
+      "top": "#3f8fd2",
+      "rot": 7.700000000000001,
+      "skin": "#8a5a3a"
+     },
+     {
+      "pos": [
+       -3.15,
+       0,
+       70
+      ],
+      "pose": "push",
+      "top": "#e2574c",
+      "rot": 0.25
+     }
+    ],
+    "mark_lean": 9.0,
+    "storeys": [
+     {
+      "at": 0,
+      "v": 8
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 8
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0.6
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "five"
+      },
+      "v": 3.0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 1.0
+      },
+      "v": 3.0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Without",
+       "offset": -0.02
+      },
+      "v": 3.0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Without"
+      },
+      "v": 8
+     }
+    ],
+    "lean": [
+     {
+      "at": 0,
+      "v": 5.5
+     },
+     {
+      "at": {
+       "scene": "s1",
+       "t": 0.5
+      },
+      "v": 15
+     },
+     {
+      "at": {
+       "scene": "s1",
+       "t": 0.98
+      },
+      "v": 7
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 7
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "five"
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "leaning."
+      },
+      "v": 5
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 5
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0
+      },
+      "v": 0.5
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 1.0
+      },
+      "v": 3.5
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Without",
+       "offset": -0.02
+      },
+      "v": 3.5
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Without"
+      },
+      "v": 5
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "toppled.",
+       "offset": -0.35
+      },
+      "v": 12
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0.995
+      },
+      "v": 58
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 58
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "v": 3
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "1990"
+      },
+      "v": 5.5
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 5.5
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0
+      },
+      "v": 9
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "soil,"
+      },
+      "v": 9
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "centimetres."
+      },
+      "v": 5.2
+     }
+    ],
+    "sink": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0
+      },
+      "v": 3
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "sunk",
+       "offset": -0.2
+      },
+      "v": 3
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0.97
+      },
+      "v": 0
+     }
+    ],
+    "sag": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "sunk",
+       "offset": -0.2
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0.97
+      },
+      "v": 3
+     }
+    ],
+    "cut": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0,
+       "offset": -0.011
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0,
+       "offset": -0.01
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0,
+       "offset": -0.011
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0,
+       "offset": -0.01
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Meanwhile,",
+       "offset": -0.011
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Meanwhile,",
+       "offset": -0.01
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Without",
+       "offset": -0.011
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Without",
+       "offset": -0.01
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "dig",
+       "offset": -0.011
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "dig",
+       "offset": -0.01
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "2008,",
+       "offset": -0.011
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "2008,",
+       "offset": -0.01
+      },
+      "v": 0
+     }
+    ],
+    "squeeze": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Meanwhile,",
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Meanwhile,"
+      },
+      "v": 0.03
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "firmer."
+      },
+      "v": 0.95
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Without"
+      },
+      "v": 0.99
+     }
+    ],
+    "people": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "v": 1
+     }
+    ],
+    "plumb": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "1990"
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "metres"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0
+      },
+      "v": 0
+     }
+    ],
+    "drill": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "Engineers"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "2008,",
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "2008,"
+      },
+      "v": 0
+     }
+    ],
+    "soil": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "high"
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "tipped"
+      },
+      "v": 0.97
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "2008,",
+       "offset": -0.02
+      },
+      "v": 0.97
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "2008,"
+      },
+      "v": 0
+     }
+    ],
+    "mark": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "Engineers",
+       "offset": -0.011
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "Engineers",
+       "offset": -0.01
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "2008,",
+       "offset": -0.011
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "2008,",
+       "offset": -0.01
+      },
+      "v": 0
+     }
+    ]
+   },
+   {
+    "type": "pisasquare",
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "type": "massif",
+    "pos": [
+     0,
+     -10,
+     -3200
+    ],
+    "size": [
+     8000,
+     2200
+    ],
+    "n": 140,
+    "palette": "forest",
+    "amp": 30,
+    "peaks": [
+     [
+      -1500,
+      0,
+      420,
+      1000,
+      1.6
+     ],
+     [
+      700,
+      -200,
+      520,
+      1100,
+      1.5
+     ],
+     [
+      2300,
+      100,
+      380,
+      900,
+      1.7
+     ]
+    ],
+    "seed": 6
+   },
+   {
+    "type": "trees",
+    "area": [
+     -75,
+     -130,
+     -34,
+     -30
+    ],
+    "count": 14,
+    "scale": 2.6,
+    "seed": 3,
+    "color": "#4c7f37"
+   },
+   {
+    "type": "box",
+    "pos": [
+     6000,
+     -1.2,
+     0
+    ],
+    "w": 5000,
+    "h": 1,
+    "d": 5000,
+    "color": "#2f86a6"
+   },
+   {
+    "type": "box",
+    "pos": [
+     6000,
+     -0.6,
+     -60
+    ],
+    "w": 700,
+    "h": 1,
+    "d": 220,
+    "color": "#b8b4a6"
+   },
+   {
+    "type": "marinabay",
+    "pos": [
+     6000,
+     0,
+     0
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "Soft clay",
+    "pos": [
+     -8,
+     -24,
+     1
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s3",
+       "word": "clay"
+      },
+      "to": {
+       "scene": "s3",
+       "t": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "Water squeezed out",
+    "pos": [
+     0,
+     -33,
+     1
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s4",
+       "word": "weight"
+      },
+      "to": {
+       "scene": "s4",
+       "word": "Without"
+      }
+     }
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "High side",
+    "pos": [
+     13,
+     6,
+     0
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s6",
+       "word": "dig"
+      },
+      "to": {
+       "scene": "s6",
+       "word": "Engineers"
+      }
+     }
+    ]
+   }
+  ],
+  "camera": [
+   {
+    "at": 0,
+    "pos": [
+     12,
+     2.2,
+     62
+    ],
+    "look": [
+     -4,
+     27,
+     0
+    ],
+    "fov": 66
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -10,
+     2.2,
+     56
+    ],
+    "look": [
+     -5,
+     27,
+     0
+    ],
+    "fov": 66
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0
+    },
+    "pos": [
+     44,
+     16,
+     62
+    ],
+    "look": [
+     0,
+     12,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "word": "five",
+     "offset": -0.012
+    },
+    "pos": [
+     26,
+     20,
+     70
+    ],
+    "look": [
+     0,
+     15,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "word": "five"
+    },
+    "pos": [
+     6,
+     3,
+     56
+    ],
+    "look": [
+     -1,
+     13,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     2,
+     3,
+     50
+    ],
+    "look": [
+     -1,
+     13,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0
+    },
+    "pos": [
+     6,
+     0,
+     84
+    ],
+    "look": [
+     0,
+     -4,
+     0
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     0,
+     -6,
+     76
+    ],
+    "look": [
+     0,
+     -8,
+     0
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0
+    },
+    "pos": [
+     -30,
+     8,
+     52
+    ],
+    "look": [
+     0,
+     12,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "word": "Meanwhile,",
+     "offset": -0.012
+    },
+    "pos": [
+     -14,
+     10,
+     56
+    ],
+    "look": [
+     0,
+     12,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "word": "Meanwhile,"
+    },
+    "pos": [
+     4,
+     -10,
+     74
+    ],
+    "look": [
+     0,
+     -12,
+     0
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "word": "Without",
+     "offset": -0.012
+    },
+    "pos": [
+     0,
+     -13,
+     62
+    ],
+    "look": [
+     0,
+     -14,
+     0
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "word": "Without"
+    },
+    "pos": [
+     -6,
+     3,
+     108
+    ],
+    "look": [
+     -10,
+     22,
+     0
+    ],
+    "fov": 58
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -12,
+     3,
+     112
+    ],
+    "look": [
+     -15,
+     21,
+     0
+    ],
+    "fov": 58
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0
+    },
+    "pos": [
+     -34,
+     10,
+     78
+    ],
+    "look": [
+     -2,
+     26,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "hung",
+     "offset": -0.012
+    },
+    "pos": [
+     -26,
+     8,
+     82
+    ],
+    "look": [
+     -3,
+     26,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "hung"
+    },
+    "pos": [
+     -18,
+     4,
+     66
+    ],
+    "look": [
+     -4,
+     22,
+     0
+    ],
+    "fov": 60
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -16,
+     4,
+     60
+    ],
+    "look": [
+     -5,
+     21,
+     0
+    ],
+    "fov": 60
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0
+    },
+    "pos": [
+     44,
+     12,
+     44
+    ],
+    "look": [
+     18,
+     5,
+     0
+    ],
+    "fov": 58
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "dig",
+     "offset": -0.012
+    },
+    "pos": [
+     39,
+     9,
+     45
+    ],
+    "look": [
+     19,
+     4,
+     0
+    ],
+    "fov": 58
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "dig"
+    },
+    "pos": [
+     14,
+     1,
+     52
+    ],
+    "look": [
+     10,
+     -2,
+     0
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "soil,",
+     "offset": -0.012
+    },
+    "pos": [
+     12,
+     -1,
+     48
+    ],
+    "look": [
+     9,
+     -3,
+     0
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "soil,"
+    },
+    "pos": [
+     0,
+     14,
+     100
+    ],
+    "look": [
+     -2,
+     20,
+     0
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "2008,",
+     "offset": -0.012
+    },
+    "pos": [
+     -3,
+     15,
+     94
+    ],
+    "look": [
+     -3,
+     21,
+     0
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "2008,"
+    },
+    "pos": [
+     38,
+     34,
+     92
+    ],
+    "look": [
+     -1,
+     25,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     20,
+     36,
+     100
+    ],
+    "look": [
+     -1,
+     25,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0
+    },
+    "pos": [
+     -2.3,
+     1.45,
+     75.2
+    ],
+    "look": [
+     -2.3,
+     8.6,
+     60
+    ],
+    "fov": 64
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "word": "Tomorrow:",
+     "offset": -0.012
+    },
+    "pos": [
+     -2.4,
+     1.45,
+     74.6
+    ],
+    "look": [
+     -2.4,
+     8.4,
+     60
+    ],
+    "fov": 64
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "word": "Tomorrow:"
+    },
+    "pos": [
+     6430,
+     95,
+     800
+    ],
+    "look": [
+     6012,
+     115,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 1.0,
+     "offset": 0.6
+    },
+    "pos": [
+     6300,
+     130,
+     850
+    ],
+    "look": [
+     6014,
+     115,
+     0
+    ],
+    "fov": 50
+   }
+  ]
+ },
+ "title": "Why doesn't the Leaning Tower of Pisa fall?",
+ "scenes": [
+  {
+   "narration": "Why doesn't the Leaning Tower of Pisa fall?",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Building Secrets #4",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0
+    },
+    {
+     "type": "text",
+     "text": "Why doesn't the Leaning Tower of Pisa fall?",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.05,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at": 0,
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s1"
+  },
+  {
+   "narration": "This Italian bell tower weighs 14,500 tonnes. Begun in 1173, within five years it was leaning.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Pisa, Italy",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "14,500 tonnes",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "14,500",
+     "until_word": "Begun",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "1173",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "1173,",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s2"
+  },
+  {
+   "narration": "Its problem is underneath: clay so soft that the tower has sunk about 3 metres.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Simplified, not to scale",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "Sunk 3 m",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ff9a4a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "3",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s3"
+  },
+  {
+   "narration": "But war stopped the work for almost a century. Meanwhile, the weight squeezed the clay firmer. Without that break, it would have toppled.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Work stopped about 1178 to 1272",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "Almost 100 years",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.056,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "century.",
+     "until_word": "Without",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s4"
+  },
+  {
+   "narration": "Still, the lean kept growing. By 1990 it hung 4.5 metres out, close to collapse.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "1990",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "1990",
+     "until_word": "4.5",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "4.5 m overhang",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.058,
+     "color": "#ff6a5a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "4.5",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s5"
+  },
+  {
+   "narration": "The fix sounds crazy: dig under the high side. Engineers pulled out 38 cubic metres of soil, and the tower tipped back 45 centimetres. In 2008, it stopped moving.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Movement exaggerated",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05,
+     "until_word": "2008,"
+    },
+    {
+     "type": "text",
+     "text": "38 m³ of soil",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "38",
+     "until_word": "45",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "45 cm straighter",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.056,
+     "color": "#7fe0a0",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "45",
+     "until_word": "2008,",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "2008: stopped moving",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.05,
+     "color": "#7fe0a0",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "2008,",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s6"
+  },
+  {
+   "narration": "It still leans, just not enough to fall. Tomorrow: why does Marina Bay Sands have a ship on top? Follow so you don't miss it.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Tomorrow: Marina Bay Sands",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.046,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "Tomorrow:",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s7"
+  }
+ ]
+}
