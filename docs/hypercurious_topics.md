@@ -18,6 +18,9 @@ bump the episode number.
   Tower of Pisa fall? #shorts`. Description: `longform/pisa_short/youtube.txt`. X post: `longform/pisa_short/x.txt`. Media
   branch: `shorts/2026-12-16/pisa.mp4` (YouTube, 29888057 bytes) and `shorts/2026-12-16/pisa_x.mp4` (X copy).
   It ends by teasing Marina Bay Sands.
+  Second 16 Dec run (14:40 IST): no Chrome tools again, so still not published from here. Both files on the media branch were
+  downloaded and checked (57.9 s, bright first frame, sound level fine). Before uploading, check the channel in case it was
+  published by hand.
 
 ## Done (newest first)
 
