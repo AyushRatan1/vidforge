@@ -8,6 +8,17 @@ published, add it to "Done" and delete it from the backlog.
 Building Secrets. **Next episode: #4.** (Episodes so far: #1 Taipei 101, #2 Shanghai Tower, #3 Walkie-Talkie.)
 Bump the number after each published episode.
 
+## Rendered, NOT published yet
+
+Publish this before making a new episode, and don't make it again. Then move it to Done, remove it from the backlog and
+bump the episode number.
+
+- 2026-12-16: #4 Why doesn't the Leaning Tower of Pisa fall? Chrome was not available in the 16 Dec run, so the YouTube
+  upload, X post, comment and the stats check are still to do (runbook steps 2, 8 and 9). Title: `Why doesn't the Leaning
+  Tower of Pisa fall? #shorts`. Description: `longform/pisa_short/youtube.txt`. X post: `longform/pisa_short/x.txt`. Media
+  branch: `shorts/2026-12-16/pisa.mp4` (YouTube, 29888057 bytes) and `shorts/2026-12-16/pisa_x.mp4` (X copy).
+  It ends by teasing Marina Bay Sands.
+
 ## Done (newest first)
 
 Add views, "Stayed to watch" % and subscribers gained to each line when you check them (step 2 of the runbook).
@@ -25,7 +36,7 @@ Add views, "Stayed to watch" % and subscribers gained to each line when you chec
 
 ## Backlog ("Why does this building / structure ...?")
 
-1. Why doesn't the Leaning Tower of Pisa fall over? (soft soil, the 1990 to 2001 rescue that pulled soil from the north side)
+1. (RENDERED, only needs publishing, see above) Why doesn't the Leaning Tower of Pisa fall over? (soft soil, the 1990 to 2001 rescue that pulled soil from the north side)
 2. Why does Marina Bay Sands have a ship on top? (the SkyPark, its cantilever, joints that let the towers move)
 3. Why does the Eiffel Tower grow in summer? (thermal expansion of the iron)
 4. Why is the Hoover Dam curved? (an arch-gravity dam pushes the water's force into the canyon walls)
