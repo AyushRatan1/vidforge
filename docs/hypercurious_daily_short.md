@@ -193,7 +193,11 @@ the 3D model is stylised, then `A new curiosity every day. Follow @Hypercurious-
    computer `type` action. The post is the hook question plus 2 short paragraphs, at most 280 characters (the ring
    counter shows what's left), no @handles, no em dashes.
 4. Re-check the account menu, then click `[role="dialog"] [data-testid="tweetButton"]` with JS. Click it once only.
-5. Open `https://x.com/Hypercurioryo`, take the newest post's status URL, open it, focus `[data-testid="tweetTextarea_0"]`,
+5. X can switch back to @AyushRatan6 in the background (another X tab in the same Chrome does this), and the page keeps
+   showing the old account until it reloads. So right before the reply: reload the status page, wait, and read the
+   account menu again; switch to Hypercurious if needed and reload once more. After posting, check the new reply's author
+   (`[data-testid="User-Name"]` in its article) is @Hypercurioryo; if it isn't, stop and report it, don't delete anything.
+   Open `https://x.com/Hypercurioryo`, take the newest post's status URL, open it, focus `[data-testid="tweetTextarea_0"]`,
    type `Full Short on YouTube:\n<youtube link>\n\nSources: <2 or 3 short source names>` and click
    `[data-testid="tweetButtonInline"]`. If the JS call errors after the click, check the thread before trying again.
 6. Close the tabs you opened.

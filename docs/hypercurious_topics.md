@@ -5,26 +5,14 @@ published, add it to "Done" and delete it from the backlog.
 
 ## Series
 
-Building Secrets. **Next episode: #4.** (Episodes so far: #1 Taipei 101, #2 Shanghai Tower, #3 Walkie-Talkie.)
+Building Secrets. **Next episode: #5.** (Episodes so far: #1 Taipei 101, #2 Shanghai Tower, #3 Walkie-Talkie, #4 Leaning Tower of Pisa.)
 Bump the number after each published episode.
-
-## Rendered, NOT published yet
-
-Publish this before making a new episode, and don't make it again. Then move it to Done, remove it from the backlog and
-bump the episode number.
-
-- 2026-12-16: #4 Why doesn't the Leaning Tower of Pisa fall? Chrome was not available in the 16 Dec run, so the YouTube
-  upload, X post, comment and the stats check are still to do (runbook steps 2, 8 and 9). Title: `Why doesn't the Leaning
-  Tower of Pisa fall? #shorts`. Description: `longform/pisa_short/youtube.txt`. X post: `longform/pisa_short/x.txt`. Media
-  branch: `shorts/2026-12-16/pisa.mp4` (YouTube, 29888057 bytes) and `shorts/2026-12-16/pisa_x.mp4` (X copy).
-  It ends by teasing Marina Bay Sands.
-  Second 16 Dec run (14:40 IST): no Chrome tools again, so still not published from here. Both files on the media branch were
-  downloaded and checked (57.9 s, bright first frame, sound level fine). Before uploading, check the channel in case it was
-  published by hand.
 
 ## Done (newest first)
 
 Add views, "Stayed to watch" % and subscribers gained to each line when you check them (step 2 of the runbook).
+
+- 2026-12-16: #4 Why doesn't the Leaning Tower of Pisa fall? https://youtube.com/shorts/4UA7bH2Qqc4 (X: https://x.com/Hypercurioryo/status/2133197036724113862). Teased Marina Bay Sands.
 
 - 2026-12-15: #3 Why did this skyscraper melt a car? (Walkie-Talkie, London) https://youtube.com/shorts/mfKq5Y8rRmw (X: https://x.com/Hypercurioryo/status/2132810180236841170)
 - 2026-12-12: #2 Why is China's tallest skyscraper twisted? (Shanghai Tower) https://youtube.com/shorts/4KoD6nE8fRE (15 Dec: 1.4K views, 63.7% stayed, +2 subs)
