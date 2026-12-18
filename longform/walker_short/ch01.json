@@ -1,0 +1,1381 @@
+{
+ "language": "en",
+ "voice": "bm_george",
+ "speed": 1.06,
+ "aspect": "9:16",
+ "fps": 30,
+ "made_for_kids": false,
+ "footage": "off",
+ "transition": "none",
+ "music": {
+  "mood": "epic",
+  "volume": 0.09,
+  "seed": 1219
+ },
+ "captions": {
+  "style": "clean",
+  "y": 0.71,
+  "size": 0.056,
+  "max_words": 1,
+  "width": 0.86,
+  "uppercase": true,
+  "box": "#15181d",
+  "box_alpha": 0.82
+ },
+ "overlay": {
+  "handle": "@Hypercurious-n9o",
+  "progress_bar": false
+ },
+ "sound": {
+  "cuts": "swish",
+  "cut_gain": 0.3,
+  "pops": 0.12,
+  "first": "riser",
+  "first_gain": 0.3,
+  "hits": [
+   {
+    "at": {
+     "scene": "s2",
+     "word": "7,600"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "move."
+    },
+    "kind": "hit",
+    "gain": 0.35
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "198"
+    },
+    "kind": "boom",
+    "gain": 0.45
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "62"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "18"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   }
+  ]
+ },
+ "world3d": {
+  "style": "overcast",
+  "terrain": false,
+  "far": 9000,
+  "shadows": true,
+  "look": {
+   "pbr": true,
+   "tone": "aces",
+   "soft": 3,
+   "post": {
+    "bloom": {
+     "strength": 0.3,
+     "threshold": 0.9
+    }
+   }
+  },
+  "env": [
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": 0
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s5",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a83c9",
+    "sky": "#d8e4ec",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff2de",
+    "sun_dir": [
+     -40,
+     60,
+     -55
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#1d3a7a",
+    "sky": "#f2a878",
+    "fog": [
+     1400,
+     7000
+    ],
+    "hemi": 0.3,
+    "ambient": 0.13,
+    "sun": 1.2,
+    "sun_color": "#ffb07a",
+    "sun_dir": [
+     -80,
+     14,
+     -50
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.5,
+    "at": {
+     "scene": "s7",
+     "t": 0
+    }
+   }
+  ],
+  "objects": [
+   {
+    "type": "box",
+    "pos": [
+     0,
+     -1,
+     0
+    ],
+    "w": 6000,
+    "h": 1,
+    "d": 6000,
+    "color": "#7c8186"
+   },
+   {
+    "type": "cityblocks",
+    "area": [
+     -1500,
+     -1500,
+     1500,
+     1500
+    ],
+    "clear": 190,
+    "n": 760,
+    "h": [
+     14,
+     90
+    ],
+    "seed": 21
+   },
+   {
+    "type": "lujiazui",
+    "swfc": [
+     -1350,
+     1250
+    ],
+    "jinmao": [
+     -1550,
+     1150
+    ],
+    "pearl": [
+     -1250,
+     1500
+    ],
+    "river": [
+     -1000,
+     900,
+     40
+    ]
+   },
+   {
+    "type": "schoolsite",
+    "p0": [
+     0,
+     0
+    ],
+    "ctrl": [
+     -32,
+     -6
+    ],
+    "p1": [
+     -55,
+     28
+    ],
+    "rot0": 0,
+    "turn": 21,
+    "ghost": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "office",
+       "offset": -0.2
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "complex"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "keep",
+       "offset": -0.1
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "move."
+      },
+      "v": 0
+     }
+    ],
+    "route": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "move.",
+       "offset": -0.1
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0.99
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0
+      },
+      "v": 1
+     }
+    ],
+    "from_op": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "move.",
+       "offset": -0.1
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0.99
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0
+      },
+      "v": 1
+     }
+    ],
+    "to_op": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "move.",
+       "offset": -0.1
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0.99
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0
+      },
+      "v": 1
+     }
+    ]
+   },
+   {
+    "type": "walkingschool",
+    "id": "school",
+    "p0": [
+     0,
+     0
+    ],
+    "ctrl": [
+     -32,
+     -6
+    ],
+    "p1": [
+     -55,
+     28
+    ],
+    "rot0": 0,
+    "turn": 21,
+    "steps": 40,
+    "lift": 3.0,
+    "walk": [
+     {
+      "at": 0,
+      "v": 0.3
+     },
+     {
+      "at": {
+       "scene": "s1",
+       "t": 0.99
+      },
+      "v": 0.335
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "Half",
+       "offset": -0.1
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0.99
+      },
+      "v": 0.07
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "Step"
+      },
+      "v": 0.07
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "degrees."
+      },
+      "v": 1
+     }
+    ],
+    "build": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0.55
+      },
+      "v": 1
+     }
+    ],
+    "highlight": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "Half",
+       "offset": -0.1
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "Half"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0,
+       "offset": -0.05
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0
+      },
+      "v": 0
+     }
+    ],
+    "tglow": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "T,",
+       "offset": -0.2
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "T,"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "route",
+       "offset": 0.2
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "so"
+      },
+      "v": 0
+     }
+    ]
+   }
+  ],
+  "camera": [
+   {
+    "at": 0,
+    "pos": [
+     23.93,
+     1.6,
+     -35.86
+    ],
+    "look": [
+     -16.4,
+     8.5,
+     -0.22
+    ],
+    "fov": 60
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     17.7,
+     1.8,
+     -33.46
+    ],
+    "look": [
+     -18.45,
+     9,
+     0.22
+    ],
+    "fov": 60
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0
+    },
+    "pos": [
+     115,
+     70,
+     -130
+    ],
+    "look": [
+     0,
+     9,
+     6
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     145,
+     82,
+     -98
+    ],
+    "look": [
+     0,
+     10,
+     6
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0
+    },
+    "pos": [
+     175,
+     135,
+     -175
+    ],
+    "look": [
+     -18,
+     22,
+     10
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     190,
+     145,
+     -150
+    ],
+    "look": [
+     -18,
+     24,
+     10
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0
+    },
+    "pos": [
+     -22,
+     235,
+     -40
+    ],
+    "look": [
+     -26,
+     0,
+     12
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -24,
+     228,
+     -34
+    ],
+    "look": [
+     -26,
+     0,
+     12
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0
+    },
+    "pos": [
+     6.0,
+     1.0,
+     -15.0
+    ],
+    "look": [
+     0.0,
+     1.6,
+     4.0
+    ],
+    "fov": 62
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "Half",
+     "offset": -0.012
+    },
+    "pos": [
+     4.0,
+     1.0,
+     -13.5
+    ],
+    "look": [
+     0.0,
+     1.6,
+     4.0
+    ],
+    "fov": 62
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "Half"
+    },
+    "pos": [
+     9.0,
+     0.9,
+     -10.5
+    ],
+    "look": [
+     3.0,
+     1.1,
+     -4.0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     3.7,
+     0.9,
+     -10.86
+    ],
+    "look": [
+     -1.54,
+     1.1,
+     -4.72
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0
+    },
+    "pos": [
+     45,
+     120,
+     -150
+    ],
+    "look": [
+     -28,
+     4,
+     14
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     30,
+     125,
+     -158
+    ],
+    "look": [
+     -28,
+     4,
+     14
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0
+    },
+    "pos": [
+     10,
+     28,
+     -55
+    ],
+    "look": [
+     -55,
+     9,
+     28
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 1.0,
+     "offset": 0.6
+    },
+    "pos": [
+     0,
+     32,
+     -60
+    ],
+    "look": [
+     -55,
+     10,
+     28
+    ],
+    "fov": 50
+   }
+  ]
+ },
+ "title": "Why did this building get up and walk?",
+ "scenes": [
+  {
+   "narration": "Why did this building get up and walk?",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Building Secrets #5",
+     "x": 0.5,
+     "y": 0.06,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "Why did this building get up and walk?",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.05,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at": 0.0,
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s1"
+  },
+  {
+   "narration": "This is the Lagena Primary School in Shanghai. Five storeys, built in 1935, and it weighs 7,600 tonnes.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Shanghai, China",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "7,600 tonnes",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "7,600",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s2"
+  },
+  {
+   "narration": "In 2020, it stood right where a new office complex had to go. The city wanted to keep it, so it had to move.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "October 2020",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    }
+   ],
+   "id": "s3"
+  },
+  {
+   "narration": "But it's shaped like a T, and the route curved, so the usual rails and trailers wouldn't work.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [],
+   "id": "s4"
+  },
+  {
+   "narration": "So engineers dug around the base and slid 198 hydraulic legs underneath. Half of them lift and step forward, then the other half. Left, right, like walking.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "198 legs",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "198",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "Legs drawn taller than real",
+     "x": 0.5,
+     "y": 0.06,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    }
+   ],
+   "id": "s5"
+  },
+  {
+   "narration": "Step by step, it walked 62 metres and turned 21 degrees. The whole trip took 18 days.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "62 m",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#7dff9a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "62",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "21°",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 0.05,
+     "color": "#7fd0ff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "21",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "18 days",
+     "x": 0.5,
+     "y": 0.31,
+     "size": 0.05,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "18",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s6"
+  },
+  {
+   "narration": "Next: why did Sweden move a whole church 5 kilometres? Follow so you don't miss it.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Next: Kiruna Church",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.056,
+     "color": "#ff9a4a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "Next:",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s7"
+  }
+ ]
+}

@@ -5042,6 +5042,175 @@ KIT.marinabay = (o) => {
 };
 for (const k of ["pisatower", "pisasquare", "marinabay"]) FLIGHT_KIT.add(k);
 
+
+// walkingschool: Shanghai's Lagena Primary School (1935, five storeys, T-shaped, 7,600 t) standing on 198 hydraulic legs
+// that step in two alternating groups. The whole object moves: o.walk [{at, v}] (0..1) carries it along a curve from
+// o.p0 through o.ctrl to o.p1 ([x, z]) while it turns o.turn degrees from o.rot0. o.steps full steps over the whole
+// walk. o.build [{at, v}] raises the five floors and the roof one by one. o.highlight [{at, v}] tints the lifting group
+// orange. o.tglow [{at, v}] lights a glowing T outline round the roof. o.lift: height of the underside (m).
+KIT.walkingschool = (o) => {
+  const LIFT = num(o.lift, 2.2), FH = 3.8, NF = 5, g = new THREE.Group();
+  const P0 = vec(o.p0, [0, 0]), P1 = vec(o.p1, [-55, 28]), C = vec(o.ctrl, [-32, -6]);
+  const R0 = num(o.rot0, 0) * Math.PI / 180, TURN = num(o.turn, 21) * Math.PI / 180, N = num(o.steps, 25), M = 2 * N;
+  const RECTS = [[-30, 30, -7, 7], [-7, 7, 7, 33]];       // the bar and the stem of the T (x0, x1, z0, z1)
+  // facade textures, one per wall length so the windows keep their size
+  const wallCanvas = (() => {   // 1930s render: cream wall, a smallish window with a light frame, a string course
+    const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+    x.fillStyle = "#e8dcc2"; x.fillRect(0, 0, 64, 64);
+    x.fillStyle = "#d6c8aa"; x.fillRect(0, 58, 64, 6);
+    x.fillStyle = "#f7f2e6"; x.fillRect(17, 13, 30, 38);
+    x.fillStyle = "#33404b"; x.fillRect(20, 16, 24, 32);
+    x.fillStyle = "#f7f2e6"; x.fillRect(31, 16, 2, 32); x.fillRect(20, 30, 24, 2);
+    return c;
+  })();
+  const wallT = (bays) => { const t = new THREE.CanvasTexture(wallCanvas); t.wrapS = t.wrapT = T3.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(bays, 1); return t; };
+  const wallM = (bays) => new THREE.MeshLambertMaterial({ map: wallT(bays), noDetail: true });
+  const plain = mat("#e6dece"), dark = mat("#4a4f55");
+  const floors = [];
+  const under = new THREE.Group(); g.add(under);
+  for (const [x0, x1, z0, z1] of RECTS) {
+    const w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    const fr = new THREE.Mesh(new T3.BoxGeometry(w + 0.6, 0.6, d + 0.6), dark); fr.position.set(cx, LIFT + 0.3, cz); under.add(fr);
+  }
+  for (let k = 0; k <= NF; k++) {
+    const fl = new THREE.Group(); g.add(fl); floors.push(fl);
+    for (const [x0, x1, z0, z1] of RECTS) {
+      const w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, y0 = LIFT + 0.6 + k * FH;
+      if (k < NF) {
+        const mats = [wallM(Math.round(d / 4)), wallM(Math.round(d / 4)), plain, plain, wallM(Math.round(w / 4)), wallM(Math.round(w / 4))];
+        const b = new THREE.Mesh(new T3.BoxGeometry(w, FH, d), mats); b.position.set(cx, y0 + FH / 2, cz); fl.add(b);
+        const band = new THREE.Mesh(new T3.BoxGeometry(w + 0.25, 0.28, d + 0.25), mat(k === 0 ? "#b9ad95" : "#d8ccb2")); band.position.set(cx, y0 + 0.14, cz); fl.add(band);
+      } else {
+        const p = new THREE.Mesh(new T3.BoxGeometry(w + 0.5, 0.9, d + 0.5), mat("#d3c7ae")); p.position.set(cx, y0 + 0.45, cz); fl.add(p);
+        const r = new THREE.Mesh(new T3.BoxGeometry(w - 0.4, 0.3, d - 0.4), mat("#8c8f8f")); r.position.set(cx, y0 + 0.5, cz); fl.add(r);
+      }
+    }
+  }
+  const stair = new THREE.Mesh(new T3.BoxGeometry(6, 3.2, 6), plain); stair.position.set(0, LIFT + 0.6 + NF * FH + 1.6, 3); floors[NF].add(stair);
+  // the glowing T round the roof
+  const ty = LIFT + 0.6 + NF * FH + 1.0, tpts = [[-30, -7], [30, -7], [30, 7], [7, 7], [7, 33], [-7, 33], [-7, 7], [-30, 7], [-30, -7]];
+  const tglowM = new THREE.MeshBasicMaterial({ color: "#ffd34d", toneMapped: false, transparent: true, opacity: 0 });
+  for (let i = 0; i < tpts.length - 1; i++) {
+    const a = new T3.Vector3(tpts[i][0], ty, tpts[i][1]), b = new T3.Vector3(tpts[i + 1][0], ty, tpts[i + 1][1]);
+    const m = new THREE.Mesh(new T3.BoxGeometry(1, 0.7, 0.7), tglowM); m.position.copy(a).lerp(b, 0.5); m.scale.x = a.distanceTo(b) + 0.7;
+    m.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x); m.userData.noAO = true; g.add(m);
+  }
+  // 198 legs on a grid inside the T
+  let pts = [];
+  for (let s = 2.7; s > 1.5 && pts.length < 198; s -= 0.02) {
+    pts = [];
+    for (const [x0, x1, z0, z1] of RECTS) for (let x = x0 + s / 2; x < x1; x += s) for (let z = z0 + s / 2; z < z1; z += s) {
+      if (z1 === 7 || z > 7.2) pts.push([x, z, Math.round((x - x0) / s) + Math.round((z - z0) / s)]);
+    }
+  }
+  if (pts.length > 198) { const k = pts.length / 198; pts = Array.from({ length: 198 }, (_, i) => pts[Math.floor(i * k)]); }
+  const L = pts.length, HOUS = 1.0;
+  const housing = new THREE.InstancedMesh(new T3.CylinderGeometry(0.24, 0.24, 1, 12), new T3.MeshStandardMaterial({ color: "#ffffff", roughness: 0.45, metalness: 0.3 }), L);
+  const rod = new THREE.InstancedMesh(new T3.CylinderGeometry(0.1, 0.1, 1, 10), new T3.MeshStandardMaterial({ color: "#d9dde1", roughness: 0.2, metalness: 0.95 }), L);
+  const foot = new THREE.InstancedMesh(new T3.BoxGeometry(0.8, 0.16, 0.8), mat("#2d3136"), L);
+  for (const im of [housing, rod, foot]) { im.frustumCulled = false; g.add(im); }
+  const cA = new T3.Color("#f2b01e"), cB = new T3.Color("#ff6a12");
+  for (let i = 0; i < L; i++) housing.setColorAt(i, cA);
+  const kw = keyed(o.walk || [{ at: 0, v: 0 }], "v", 0), kb = keyed(o.build || [{ at: 0, v: 1 }], "v", 1);
+  const kh = keyed(o.highlight || [], "v", 0), kt = keyed(o.tglow || [], "v", 0);
+  const pose = (u) => {
+    u = clamp(u); const a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
+    return [a * P0[0] + b * C[0] + c * P1[0], a * P0[1] + b * C[1] + c * P1[1], R0 + TURN * u];
+  };
+  const toWorld = (lx, lz, p) => { const cs = Math.cos(p[2]), sn = Math.sin(p[2]); return [p[0] + lx * cs + lz * sn, p[1] - lx * sn + lz * cs]; };
+  const M4 = new T3.Matrix4(), Q = new T3.Quaternion(), S = new T3.Vector3(), V = new T3.Vector3(), UP = new T3.Vector3(0, 1, 0), D = new T3.Vector3();
+  const seg = (im, i, a, b, r) => { D.subVectors(b, a); const len = Math.max(0.01, D.length()); Q.setFromUnitVectors(UP, D.normalize()); V.copy(a).lerp(b, 0.5); S.set(1, len, 1); M4.compose(V, Q, S); im.setMatrixAt(i, M4); };
+  const top = new T3.Vector3(), mid = new T3.Vector3(), ft = new T3.Vector3();
+  g.userData.tick = (t) => {
+    const u = clamp(kw(t)), p = pose(u), h = g.parent;
+    if (h) { h.userData.base.set(p[0], 0, p[1]); h.position.set(p[0], 0, p[1]); h.rotation.y = p[2]; h.updateMatrixWorld(true); }
+    const b = clamp(kb(t)), nvis = Math.ceil(b * (NF + 1) - 1e-6);
+    floors.forEach((f, k) => { f.visible = k < nvis; });
+    tglowM.opacity = clamp(kt(t)) * (0.75 + 0.25 * Math.sin(t * 6));
+    const hl = clamp(kh(t)), q = u * M, c = Math.min(M - 1, Math.floor(q)), hh = q - c;
+    for (let i = 0; i < L; i++) {
+      const [lx, lz, par] = pts[i], grp = par % 2;
+      let wx, wz, lift = 0;
+      if (c % 2 === grp) {
+        const s = smooth(clamp(hh)), pa = toWorld(lx, lz, pose((c - 0.5) / M)), pb = toWorld(lx, lz, pose((c + 1.5) / M));
+        wx = lerp(pa[0], pb[0], s); wz = lerp(pa[1], pb[1], s); lift = 0.55 * Math.sin(Math.PI * clamp(hh)) * (u > 0 && u < 1 ? 1 : 0);
+        housing.setColorAt(i, cA.clone().lerp(cB, hl));
+      } else {
+        const pa = toWorld(lx, lz, pose((c + 0.5) / M)); wx = pa[0]; wz = pa[1];
+        housing.setColorAt(i, cA);
+      }
+      // world foot to local
+      ft.set(wx, 0.08 + lift, wz); g.worldToLocal(ft);
+      top.set(lx, LIFT, lz); mid.set(lx, LIFT - HOUS, lz);
+      seg(housing, i, mid, top); seg(rod, i, ft.clone().setY(ft.y + 0.08), mid);
+      M4.compose(ft, Q.identity(), S.set(1, 1, 1)); foot.setMatrixAt(i, M4);
+    }
+    housing.instanceMatrix.needsUpdate = rod.instanceMatrix.needsUpdate = foot.instanceMatrix.needsUpdate = true;
+    if (housing.instanceColor) housing.instanceColor.needsUpdate = true;
+  };
+  return g;
+};
+
+// schoolsite: the building site around the walk. The ground, a hoarding fence, a tower crane, workers; the T outline
+// where the school started (o.from_op) and where it ends (o.to_op); the curved route as a glowing arrow (o.route,
+// 0..1 drawn); a see-through tower where the new office complex will stand (o.ghost, 0..1). Same o.p0, o.ctrl, o.p1,
+// o.rot0, o.turn as the school.
+KIT.schoolsite = (o) => {
+  const g = new THREE.Group(); g.userData.abs = true;
+  const P0 = vec(o.p0, [0, 0]), P1 = vec(o.p1, [-55, 28]), C = vec(o.ctrl, [-32, -6]);
+  const R0 = num(o.rot0, 0) * Math.PI / 180, TURN = num(o.turn, 21) * Math.PI / 180;
+  const pose = (u) => { const a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u; return [a * P0[0] + b * C[0] + c * P1[0], a * P0[1] + b * C[1] + c * P1[1], R0 + TURN * u]; };
+  const toWorld = (lx, lz, p) => { const cs = Math.cos(p[2]), sn = Math.sin(p[2]); return [p[0] + lx * cs + lz * sn, p[1] - lx * sn + lz * cs]; };
+  const box = (w, h, d, x, y, z, c, ry = 0) => { const m = new THREE.Mesh(new T3.BoxGeometry(w, h, d), mat(c)); m.position.set(x, y, z); m.rotation.y = ry; g.add(m); return m; };
+  box(260, 0.2, 200, -30, 0.02, 20, "#9a8468");                                    // packed dirt
+  for (const [x, z, w, d] of [[-30, -80, 260, 0.3], [-30, 120, 260, 0.3], [-160, 20, 0.3, 200], [100, 20, 0.3, 200]]) box(w, 2.4, d, x, 1.2, z, "#2f6f9f");
+  // tower crane
+  box(2.2, 64, 2.2, 62, 32, 62, "#e3a51c"); box(56, 1.6, 1.6, 48, 64.5, 62, "#e3a51c"); box(16, 1.4, 1.4, 76, 64.5, 62, "#e3a51c");
+  box(4, 3, 3, 76, 63, 62, "#7d8287"); box(2.6, 2.4, 2.6, 62, 66.2, 62, "#e3a51c");
+  const r = rng(5);
+  for (let k = 0; k < 9; k++) { const p = KIT.person({ cloth: "#ff7a1a", top: "#ff7a1a", turban: false, scale: 1 }); const a = r() * 6.28; p.position.set(20 + r() * 40 * Math.cos(a), 0.1, -25 + r() * 12); p.rotation.y = r() * 6.28; g.add(p); }
+  for (let k = 0; k < 6; k++) { const p = KIT.person({ cloth: "#ff7a1a", top: "#ff7a1a", turban: false, scale: 1 }); p.position.set(-70 + k * 4, 0.1, 50 + (k % 2) * 3); p.rotation.y = 2.5; g.add(p); }
+  // T outlines
+  const T = [[-30, -7], [30, -7], [30, 7], [7, 7], [7, 33], [-7, 33], [-7, 7], [-30, 7], [-30, -7]];
+  const outline = (p, color) => {
+    const m = new THREE.MeshBasicMaterial({ color, toneMapped: false, transparent: true, opacity: 0, depthWrite: false });
+    for (let i = 0; i < T.length - 1; i++) {
+      const a = toWorld(T[i][0], T[i][1], p), b = toWorld(T[i + 1][0], T[i + 1][1], p);
+      const s = new THREE.Mesh(new T3.BoxGeometry(1, 0.12, 0.9), m); s.position.set((a[0] + b[0]) / 2, 0.2, (a[1] + b[1]) / 2);
+      s.scale.x = Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.9; s.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]); s.userData.noAO = true; g.add(s);
+    }
+    return m;
+  };
+  const fromM = outline(pose(0), "#ffffff"), toM = outline(pose(1), "#7dff9a");
+  // the route: a ribbon along the centre path with an arrow head
+  const NR = 60, rpos = [], ridx = [];
+  for (let i = 0; i <= NR; i++) {
+    const u = i / NR, p = pose(u), q = pose(Math.min(1, u + 0.01)), dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l * 1.6, nz = dx / l * 1.6;
+    rpos.push(p[0] + nx, 0.25, p[1] + nz, p[0] - nx, 0.25, p[1] - nz);
+    if (i < NR) { const a = i * 2; ridx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  }
+  const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.Float32BufferAttribute(rpos, 3)); rg.setIndex(ridx);
+  const routeM = new THREE.MeshBasicMaterial({ color: "#ffd34d", toneMapped: false, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+  const route = new THREE.Mesh(rg, routeM); route.userData.noAO = true; g.add(route);
+  const pe = pose(1), pq = pose(0.97), ang = Math.atan2(pe[1] - pq[1], pe[0] - pq[0]);
+  const head = new THREE.Mesh(new T3.ConeGeometry(4.5, 9, 3), routeM); head.rotation.set(0, 0, -Math.PI / 2); const hg = new THREE.Group(); hg.add(head);
+  hg.position.set(pe[0], 0.3, pe[1]); hg.rotation.y = -ang; hg.scale.set(1, 0.05, 1); hg.rotation.x = 0; g.add(hg); head.userData.noAO = true;
+  // the planned office tower, see-through
+  const ghostM = new THREE.MeshBasicMaterial({ color: "#7fc4ff", transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+  const edgeM = new THREE.MeshBasicMaterial({ color: "#bfe4ff", transparent: true, opacity: 0, toneMapped: false });
+  const GW = 70, GD = 46, GH = 118, gx = 4, gz = 10;
+  const ghost = new THREE.Mesh(new T3.BoxGeometry(GW, GH, GD), ghostM); ghost.position.set(gx, GH / 2 + 0.3, gz); ghost.userData.noAO = true; g.add(ghost);
+  for (let k = 1; k < 28; k++) { const f = new THREE.Mesh(new T3.BoxGeometry(GW + 0.2, 0.25, GD + 0.2), edgeM); f.position.set(gx, k * GH / 28, gz); f.userData.noAO = true; g.add(f); }
+  for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const e = new THREE.Mesh(new T3.BoxGeometry(0.6, GH, 0.6), edgeM); e.position.set(gx + sx * GW / 2, GH / 2, gz + sz * GD / 2); e.userData.noAO = true; g.add(e); }
+  const kr = keyed(o.route || [], "v", 0), kg = keyed(o.ghost || [], "v", 0), kf = keyed(o.from_op || [], "v", 0), kto = keyed(o.to_op || [], "v", 0);
+  g.userData.tick = (t) => {
+    const rr = clamp(kr(t)); route.visible = rr > 0.01; rg.setDrawRange(0, Math.round(rr * NR) * 6); hg.visible = rr > 0.98;
+    routeM.opacity = 0.85; const gg = clamp(kg(t)); ghostM.opacity = 0.16 * gg; edgeM.opacity = 0.7 * gg; ghost.visible = gg > 0.01;
+    fromM.opacity = clamp(kf(t)) * 0.9; toM.opacity = clamp(kto(t)) * 0.9;
+  };
+  return g;
+};
+
 // ---------------- subduction: a cutaway block of a subduction zone, the way geology diagrams draw it: an ocean plate
 // sliding under a continent, the sea on top, a coastal town and forest. Local units (block 120 wide, front face at
 // z = +depth); o.scale scales it. o.strain [{at, s}] 0..1: the locked edge is dragged down and the coast bulges;

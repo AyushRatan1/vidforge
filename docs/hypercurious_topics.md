@@ -5,16 +5,18 @@ published, add it to "Done" and delete it from the backlog.
 
 ## Series
 
-Building Secrets. **Next episode: #5.** (Episodes so far: #1 Taipei 101, #2 Shanghai Tower, #3 Walkie-Talkie, #4 Leaning Tower of Pisa.)
+Building Secrets. **Next episode: #6.** (Episodes so far: #1 Taipei 101, #2 Shanghai Tower, #3 Walkie-Talkie, #4 Leaning Tower of Pisa, #5 the walking school.)
 Bump the number after each published episode.
 
 ## Done (newest first)
 
 Add views, "Stayed to watch" % and subscribers gained to each line when you check them (step 2 of the runbook).
 
-- 2026-12-16: #4 Why doesn't the Leaning Tower of Pisa fall? https://youtube.com/shorts/4UA7bH2Qqc4 (X: https://x.com/Hypercurioryo/status/2133197036724113862). Teased Marina Bay Sands.
+- 2026-12-18: #5 Why did this building get up and walk? (Lagena Primary School, Shanghai) https://youtube.com/shorts/oSTP1liVW0w (X: https://x.com/Hypercurioryo/status/2133855941162578041). Teased Kiruna Church.
 
-- 2026-12-15: #3 Why did this skyscraper melt a car? (Walkie-Talkie, London) https://youtube.com/shorts/mfKq5Y8rRmw (X: https://x.com/Hypercurioryo/status/2132810180236841170)
+- 2026-12-16: #4 Why doesn't the Leaning Tower of Pisa fall? https://youtube.com/shorts/4UA7bH2Qqc4 (X: https://x.com/Hypercurioryo/status/2133197036724113862). Teased Marina Bay Sands. (18 Dec: 1.2K views, 56.8% stayed, +2 subs)
+
+- 2026-12-15: #3 Why did this skyscraper melt a car? (Walkie-Talkie, London) https://youtube.com/shorts/mfKq5Y8rRmw (X: https://x.com/Hypercurioryo/status/2132810180236841170) (18 Dec: 221 views, 43.2% stayed, +0 subs: the glare-heavy opening lost people)
 - 2026-12-12: #2 Why is China's tallest skyscraper twisted? (Shanghai Tower) https://youtube.com/shorts/4KoD6nE8fRE (15 Dec: 1.4K views, 63.7% stayed, +2 subs)
 - 2026-12-10: #1 Why is there a giant golden ball inside this skyscraper? (Taipei 101 damper) https://youtube.com/shorts/Llbxiwhl7ac (15 Dec: 1.2K views, 54.0% stayed, +0 subs)
 - 2026-12-08: What if you rode a shooting star? (Geminids) https://youtube.com/shorts/G_S4w2xNf3U
@@ -27,22 +29,24 @@ Add views, "Stayed to watch" % and subscribers gained to each line when you chec
 
 ## Backlog ("Why does this building / structure ...?")
 
-1. Why does Marina Bay Sands have a ship on top? (the SkyPark, its cantilever, joints that let the towers move)
-2. Why does the Eiffel Tower grow in summer? (thermal expansion of the iron)
-3. Why is the Hoover Dam curved? (an arch-gravity dam pushes the water's force into the canyon walls)
-4. Why did the Millennium Bridge in London wobble on its opening day? (people walking in step, the dampers that fixed it)
-5. Why does this New York skyscraper stand on stilts? (Citicorp Center, and the 1978 secret repair)
-6. Why does Tokyo Skytree have a concrete column inside it? (the central shaft that damps earthquakes)
-7. Why does London's Tower Bridge split in half? (bascules, counterweights)
-8. Why don't the Petronas Towers' skybridge break? (it slides and pivots as the towers sway)
-9. Why do cooling towers have that shape? (the hyperboloid: strong, made of straight lines, and it draws air up)
-10. Why doesn't Venice sink? (wooden piles in the mud)
-11. Why does the Falkirk Wheel turn? (a rotating boat lift that balances itself)
-12. Why does the Burj Khalifa step back as it rises? (confusing the wind; space it far from the Shanghai Tower Short)
-13. Why did the Tacoma Narrows Bridge twist apart in 1940? (wind and flutter; no people died, a dog was lost: keep it light)
-14. Why is the Pentagon five-sided?
-15. Why does the Panama Canal need locks?
-16. Why does the Sydney Opera House roof not fall down? (all the shells are cut from one sphere)
-17. Why is the Gherkin round? (wind around it, natural ventilation)
-18. Why do Japanese skyscrapers sit on rubber? (base isolation)
-19. Why does the Golden Gate Bridge sag on hot days? (the cables stretch with heat)
+Pick stories most people haven't heard, with one surprising image (a building walking, a bridge diving into the sea),
+not textbook facts (Eiffel Tower expanding, Pentagon's five sides). Verify everything before writing.
+
+1. Why did Sweden move a whole church 5 kilometres? (Kiruna Church, 672 t, moved 19 to 20 Aug 2025 on remote-controlled trailers because the LKAB iron-ore mine is undermining the town; teased at the end of #5)
+2. Why does this bridge turn into a tunnel? (Oresund link, Copenhagen to Malmo: bridge, artificial island, tunnel; airport flight paths and shipping)
+3. Why does the Netherlands have a storm gate as long as the Eiffel Tower is tall? (Maeslantkering: two floating arms swing shut across Rotterdam's waterway)
+4. Why do Amsterdam's canal houses lean forward on purpose? (hoisting beams, goods lifted outside the facade; some also lean from sinking piles)
+5. Why does Chicago's river flow backwards? (the 1900 Sanitary and Ship Canal reversed it)
+6. Why is this airport sinking into the sea? (Kansai International, built on artificial islands)
+7. Why did engineers move a whole lighthouse? (Cape Hatteras Lighthouse, 1999, on rails)
+8. Why is there a giant underground cathedral under Tokyo? (G-Cans flood tunnel)
+9. Why did this New York skyscraper almost fall in secret? (Citicorp Center, 1978 repair)
+10. Why do Japan's old wooden pagodas survive earthquakes? (central shinbashira column)
+11. Why is there a seed vault inside an Arctic mountain? (Svalbard Global Seed Vault)
+12. Why does the Falkirk Wheel turn? (a rotating boat lift that balances itself)
+13. Why doesn't the Petronas Towers' skybridge break? (it slides and pivots as the towers sway)
+14. Why does Marina Bay Sands have a ship on top? (teased at the end of #4 but dropped for fresher topics; make it if viewers ask)
+
+Maybe later (well-known, use only with a new angle): Eiffel Tower in summer, Hoover Dam's curve, Millennium Bridge wobble,
+Tokyo Skytree core, Tower Bridge, cooling towers, Venice's piles, Burj Khalifa's setbacks, Tacoma Narrows, Pentagon,
+Panama Canal locks, Sydney Opera House.
