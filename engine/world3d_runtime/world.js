@@ -5211,6 +5211,162 @@ KIT.schoolsite = (o) => {
   return g;
 };
 
+
+// kirunachurch: Kiruna Church (1912, red wood, about 40 m wide, 672 t): low walls under very steep roofs, a cross gable
+// and a small central tower. o.rig [{at, v}] (0..1) rolls two rows of trailers (224 wheels) and steel beams in under it
+// and lifts it; o.move [{at, v}] (0..1) carries the whole object along a curve from o.p0 through o.ctrl to o.p1
+// ([x, z]), nose first; o.build [{at, v}] grows it from the ground.
+KIT.kirunachurch = (o) => {
+  const g = new THREE.Group(), ch = new THREE.Group(); g.add(ch);
+  const P0 = vec(o.p0, [0, 0]), P1 = vec(o.p1, [1250, -220]), C = vec(o.ctrl, [600, 160]);
+  const red = new THREE.MeshLambertMaterial({ color: "#8f2c22" }), roofM = new THREE.MeshLambertMaterial({ color: "#6e231c" });
+  const trim = mat("#e9dcc0"), darkM = mat("#2b2f34"), steel = mat("#e3a51c");
+  const prism = (w, h, len, m) => { const s = new T3.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.lineTo(-w / 2, 0); const ge = new T3.ExtrudeGeometry(s, { depth: len, bevelEnabled: false }); ge.translate(0, 0, -len / 2); return new THREE.Mesh(ge, m); };
+  const box = (w, h, d, x, y, z, m, par = ch) => { const b = new THREE.Mesh(new T3.BoxGeometry(w, h, d), m); b.position.set(x, y, z); par.add(b); return b; };
+  box(38, 6, 26, 0, 3, 0, red); box(22, 6, 34, 0, 3, 0, red);
+  const r1 = prism(28, 19, 40, roofM); r1.rotation.y = Math.PI / 2; r1.position.y = 6; ch.add(r1);
+  const r2 = prism(24, 17, 36, roofM); r2.position.y = 6; ch.add(r2);
+  box(7, 9, 7, 0, 25, 0, red); const sp = new THREE.Mesh(new T3.ConeGeometry(6, 10, 4), roofM); sp.position.y = 34.5; sp.rotation.y = Math.PI / 4; ch.add(sp);
+  const cross = box(0.35, 3, 0.35, 0, 41, 0, mat("#d9b23a")); void cross; box(1.6, 0.35, 0.35, 0, 41.4, 0, mat("#d9b23a"));
+  for (const sx of [-1, 1]) { box(0.3, 7, 5, sx * 20.05, 10.5, 0, trim); box(0.32, 6.2, 4.2, sx * 20.1, 10.5, 0, darkM); }
+  for (const sz of [-1, 1]) { box(5, 7, 0.3, 0, 10.5, sz * 18.05, trim); box(4.2, 6.2, 0.32, 0, 10.5, sz * 18.1, darkM); }
+  for (let k = -3; k <= 3; k++) for (const sz of [-1, 1]) if (Math.abs(k) > 1) { box(2.2, 2.6, 0.3, k * 4.6, 3.4, sz * 13.05, trim); box(1.7, 2.1, 0.32, k * 4.6, 3.4, sz * 13.1, darkM); }
+  box(6, 4.5, 4, 21, 2.25, 0, red); const pr = prism(7, 3, 4.6, roofM); pr.rotation.y = Math.PI / 2; pr.position.set(21, 4.5, 0); ch.add(pr);
+  // the rig: beams and two rows of trailers, 2 x 28 axle lines x 4 wheels = 224 wheels
+  const rig = new THREE.Group(); g.add(rig);
+  for (let k = -5; k <= 5; k++) box(0.8, 0.9, 32, k * 3.9, 2.05, 0, steel, rig);
+  for (const sz of [-1, 1]) { box(44, 0.7, 0.8, 0, 2.85, sz * 12.6, steel, rig); box(43, 0.7, 4.4, 0, 1.25, sz * 7, mat("#b9241b"), rig); box(3.4, 1.6, 2.6, 23.4, 1.7, sz * 7, mat("#8a8f94"), rig); }
+  const wheels = new THREE.InstancedMesh(new T3.CylinderGeometry(0.55, 0.55, 0.5, 14), mat("#16181b"), 224); rig.add(wheels);
+  const M4 = new T3.Matrix4(), Q = new T3.Quaternion().setFromEuler(new T3.Euler(Math.PI / 2, 0, 0)), V = new T3.Vector3(), S1 = new T3.Vector3(1, 1, 1); let wi = 0;
+  for (const sz of [-1, 1]) for (let a = 0; a < 28; a++) for (const dz of [-1.75, -0.65, 0.65, 1.75]) { V.set(-20.25 + a * 1.5, 0.55, sz * 7 + dz); M4.compose(V, Q, S1); wheels.setMatrixAt(wi++, M4); }
+  const km = keyed(o.move || [{ at: 0, v: 0 }], "v", 0), kr = keyed(o.rig || [{ at: 0, v: 1 }], "v", 1), kb = keyed(o.build || [{ at: 0, v: 1 }], "v", 1);
+  const pose = (u) => { u = clamp(u); const a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u, dx = 2 * (1 - u) * (C[0] - P0[0]) + 2 * u * (P1[0] - C[0]), dz = 2 * (1 - u) * (C[1] - P0[1]) + 2 * u * (P1[1] - C[1]); return [a * P0[0] + b * C[0] + c * P1[0], a * P0[1] + b * C[1] + c * P1[1], -Math.atan2(dz, dx)]; };
+  g.userData.tick = (t) => {
+    const p = pose(km(t)), h = g.parent;
+    if (h) { h.userData.base.set(p[0], 0, p[1]); h.position.set(p[0], 0, p[1]); h.rotation.y = p[2]; }
+    const r = clamp(kr(t)); rig.visible = r > 0.02; rig.position.x = -(1 - smooth(clamp(r * 1.6))) * 80;
+    ch.position.y = 2.5 * smooth(clamp((r - 0.6) / 0.4)) + 0.01; rig.position.y = 0;
+    const b = clamp(kb(t)); ch.scale.y = Math.max(0.001, smooth(b)); ch.visible = b > 0.005;
+  };
+  return g;
+};
+
+// kirunasite: the town around the church. The Kiirunavaara mine hill to the west, old-town houses, the zone where the
+// ground is cracking (o.zone [{at, v}] 0..1 grows it from the mine towards the church, with cracks), the road along
+// the route (o.widen [{at, v}] 0..1 takes it from 9 m to 24 m wide), a crowd, and the new town centre at the end with
+// the church's new plot outlined (o.plot [{at, v}]). Same o.p0, o.ctrl, o.p1 as the church.
+KIT.kirunasite = (o) => {
+  const g = new THREE.Group(); g.userData.abs = true;
+  const P0 = vec(o.p0, [0, 0]), P1 = vec(o.p1, [1250, -220]), C = vec(o.ctrl, [600, 160]), r = rng(num(o.seed, 4));
+  const pt = (u) => { const a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u; return [a * P0[0] + b * C[0] + c * P1[0], a * P0[1] + b * C[1] + c * P1[1]]; };
+  const distRoute = (x, z) => { let d = 1e9; for (let i = 0; i <= 40; i++) { const p = pt(i / 40 * 1.15 - 0.08); d = Math.min(d, Math.hypot(p[0] - x, p[1] - z)); } return d; };
+  const box = (w, h, d, x, y, z, c, ry = 0) => { const m = new THREE.Mesh(new T3.BoxGeometry(w, h, d), mat(c)); m.position.set(x, y, z); m.rotation.y = ry; g.add(m); return m; };
+  // the mine: a terraced hill and the headframe
+  const MX = -820, MZ = 120;
+  for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new T3.CylinderGeometry(330 - k * 40, 370 - k * 40, 34, 28), mat(shade("#5a5d60", 1 - k * 0.04))); m.position.set(MX - 150, 17 + k * 34, MZ); m.scale.z = 1.5; g.add(m); }
+  box(40, 90, 40, MX + 250, 45, MZ - 60, "#6f7780"); box(70, 30, 110, MX + 250, 15, MZ + 40, "#8a4a32"); box(16, 24, 16, MX + 250, 102, MZ - 60, "#59616a");
+  // houses of the old town and the blocks of the new one
+  const cols = ["#b7402f", "#d8b24a", "#e7e0cf", "#6e8a9a", "#9c3a2b", "#c98b3d", "#dfd5bd"];
+  for (let k = 0; k < 150; k++) {
+    const x = -520 + r() * 900, z = -420 + r() * 840; if (distRoute(x, z) < 34 || Math.hypot(x, z) < 62) continue;
+    const w = 9 + r() * 8, d = 8 + r() * 6, h = 4 + r() * 5, ry = r() * 0.6, c = cols[Math.floor(r() * cols.length)];
+    box(w, h, d, x, h / 2, z, c, ry); const rf = new THREE.Mesh(new T3.ConeGeometry(Math.max(w, d) * 0.75, 3.4, 4), mat("#3b3f44")); rf.position.set(x, h + 1.7, z); rf.rotation.y = ry + Math.PI / 4; g.add(rf);
+  }
+  for (let k = 0; k < 46; k++) {
+    const x = P1[0] - 260 + r() * 620, z = P1[1] - 330 + r() * 600; if (distRoute(x, z) < 40 || Math.hypot(x - P1[0], z - P1[1]) < 75) continue;
+    const w = 22 + r() * 22, d = 18 + r() * 16, h = 12 + r() * 26; box(w, h, d, x, h / 2, z, ["#d9d4c7", "#c9b79a", "#b9c2c8", "#e2c38a"][Math.floor(r() * 4)], r() * 0.3);
+  }
+  // the cracking zone
+  const zoneM = new THREE.MeshBasicMaterial({ color: "#ff3b2a", transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+  const zone = new THREE.Mesh(new T3.CircleGeometry(1, 64), zoneM); zone.rotation.x = -Math.PI / 2; zone.position.set(MX + 120, 0.8, MZ); zone.frustumCulled = false; zone.renderOrder = 5; zone.userData.noAO = true; g.add(zone);
+  const crackM = new THREE.MeshBasicMaterial({ color: "#1a0d0a", transparent: true, opacity: 0 }), cracks = [];
+  for (let k = 0; k < 16; k++) {
+    const a = -0.9 + k / 15 * 1.8 + (r() - 0.5) * 0.1; let x = MX + 120 + Math.cos(a) * 150, z = MZ + Math.sin(a) * 150, dir = a;
+    for (let s = 0; s < 9; s++) { const len = 45 + r() * 30; dir = a + (r() - 0.5) * 0.9; const nx = x + Math.cos(dir) * len, nz = z + Math.sin(dir) * len; const m = new THREE.Mesh(new T3.BoxGeometry(len, 0.1, 1.6 + r() * 1.6), crackM); m.position.set((x + nx) / 2, 1.0, (z + nz) / 2); m.rotation.y = -dir; m.scale.z = 2.2; m.userData.noAO = true; m.userData.rad = Math.hypot(nx - MX - 120, nz - MZ); g.add(m); cracks.push(m); x = nx; z = nz; }
+  }
+  // the road
+  const NR = 70, rpos = new Float32Array((NR + 1) * 6), ridx = []; for (let i = 0; i < NR; i++) { const a = i * 2; ridx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.BufferAttribute(rpos, 3)); rg.setIndex(ridx);
+  const road = new THREE.Mesh(rg, new THREE.MeshLambertMaterial({ color: "#484b50", side: THREE.DoubleSide })); road.frustumCulled = false; g.add(road);
+  const NE = (NR + 1) * 6, epos = new Float32Array(NE * 2), eg = new THREE.BufferGeometry(); eg.setAttribute("position", new THREE.BufferAttribute(epos, 3));
+  const eidx = []; for (let s = 0; s < 2; s++) for (let i = 0; i < NR; i++) { const a = s * (NR + 1) * 2 + i * 2; eidx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } eg.setIndex(eidx);
+  const edgeM = new THREE.MeshBasicMaterial({ color: "#ffd34d", toneMapped: false, transparent: true, opacity: 0, side: THREE.DoubleSide }); const edges = new THREE.Mesh(eg, edgeM); edges.frustumCulled = false; edges.userData.noAO = true; g.add(edges);
+  let lastW = -1;
+  const layRoad = (hw) => {
+    if (Math.abs(hw - lastW) < 0.01) return; lastW = hw;
+    for (let i = 0; i <= NR; i++) {
+      const u = i / NR * 1.12 - 0.06, p = pt(u), q = pt(u + 0.01), dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
+      rpos.set([p[0] + nx * hw, 0.3, p[1] + nz * hw, p[0] - nx * hw, 0.3, p[1] - nz * hw], i * 6);
+      for (let s = 0; s < 2; s++) { const sg = s ? -1 : 1; epos.set([p[0] + sg * nx * (hw + 0.2), 0.36, p[1] + sg * nz * (hw + 0.2), p[0] + sg * nx * (hw + 1.5), 0.36, p[1] + sg * nz * (hw + 1.5)], (s * (NR + 1) + i) * 6); }
+    }
+    rg.attributes.position.needsUpdate = eg.attributes.position.needsUpdate = true; rg.computeVertexNormals();
+  };
+  // people along the first part of the route
+  for (let k = 0; k < 44; k++) { const u = 0.02 + r() * 0.5, p = pt(u), q = pt(u + 0.01), dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz), sd = r() < 0.5 ? -1 : 1, off = 17 + r() * 9; const pe = KIT.person({ cloth: cols[Math.floor(r() * cols.length)], turban: false, scale: 1 }); pe.position.set(p[0] - dz / l * sd * off, 0.3, p[1] + dx / l * sd * off); pe.rotation.y = r() * 6.28; g.add(pe); }
+  // the new plot
+  const plotM = new THREE.MeshBasicMaterial({ color: "#7dff9a", toneMapped: false, transparent: true, opacity: 0, depthWrite: false });
+  for (const [w, d, x, z] of [[52, 1.4, 0, -22], [52, 1.4, 0, 22], [1.4, 44, -26, 0], [1.4, 44, 26, 0]]) { const m = new THREE.Mesh(new T3.BoxGeometry(w, 0.12, d), plotM); m.position.set(P1[0] + x, 0.4, P1[1] + z); m.userData.noAO = true; g.add(m); }
+  const kz = keyed(o.crack || [], "v", 0), kw = keyed(o.widen || [{ at: 0, v: 1 }], "v", 1), kp = keyed(o.plot || [], "v", 0), ke = keyed(o.edges || [], "v", 0);
+  g.userData.tick = (t) => {
+    const z = clamp(kz(t)), R = lerp(150, 800, z); zone.scale.set(R, R, 1); zoneM.opacity = 0.34 * clamp(z * 6) * (0.85 + 0.15 * Math.sin(t * 4));
+    crackM.opacity = clamp(z * 6) * 0.9; for (const c of cracks) c.visible = c.userData.rad < R;
+    layRoad(lerp(4.5, 12, smooth(clamp(kw(t))))); edgeM.opacity = clamp(ke(t)) * 0.9; plotM.opacity = clamp(kp(t)) * 0.9;
+  };
+  return g;
+};
+
+// danjiang: Taiwan's Danjiang Bridge (opened 2026). A 920 m deck along x at 22 m above the water, hung from one 200 m
+// mast at the origin: a 450 m main span to the west (-x), a 175 m span to the east, then approach spans on piers.
+// o.build [{at, v}] (0..1) raises the mast, then lays the deck and strings the cables outwards. o.twin [{at, v}] shows
+// a see-through two-tower version; o.piers [{at, v}] shows the extra piers in the water that version would need.
+// o.sun [{at, v}] lights a low sun beyond the bridge (down the river, -z). With it: the water and both banks.
+KIT.danjiang = (o) => {
+  const g = new THREE.Group(), DY = 22, HW = 18;
+  const conc = new T3.MeshStandardMaterial({ color: "#eef0ee", roughness: 0.55 }), deckM = new T3.MeshStandardMaterial({ color: "#dfe3e4", roughness: 0.6 });
+  const water = new THREE.Mesh(new T3.PlaneGeometry(9000, 9000), new T3.MeshStandardMaterial({ color: "#2f6f8c", roughness: 0.55, metalness: 0.0 })); water.rotation.x = -Math.PI / 2; water.position.y = 0; g.add(water);
+  const box = (w, h, d, x, y, z, m, par = g) => { const b = new THREE.Mesh(new T3.BoxGeometry(w, h, d), typeof m === "string" ? mat(m) : m); b.position.set(x, y, z); par.add(b); return b; };
+  box(1800, 6, 5000, -1380, 3, 0, "#6f8a5c"); box(2200, 6, 5000, 1500, 3, 0, "#788f63");       // the two banks
+  box(700, 3.4, 1400, 470, 1.7, 500, "#8aa56a");                                                // wetland on the east side
+  for (const [x, z, s, hh] of [[-1500, -700, 520, 240], [-1900, 300, 600, 300], [-1300, 900, 380, 170], [1700, -900, 560, 230], [2100, 500, 640, 280]]) { const m = new THREE.Mesh(new T3.ConeGeometry(s, hh, 9), mat("#5d7a52")); m.position.set(x, hh / 2 + 4, z); g.add(m); }
+  // the mast: two legs that lean in and join, then one spine
+  const mast = new THREE.Group(); g.add(mast);
+  const tube = (pts, r0, r1) => { const c = new T3.CatmullRomCurve3(pts.map((p) => new T3.Vector3(...p))), ge = new T3.TubeGeometry(c, 40, 1, 14), p = ge.attributes.position, n = 41, per = 15; for (let i = 0; i < n; i++) { const ctr = c.getPointAt(i / 40), rr = lerp(r0, r1, i / 40); for (let j = 0; j < per; j++) { const k = i * per + j; V.set(p.getX(k), p.getY(k), p.getZ(k)).sub(ctr).multiplyScalar(rr).add(ctr); p.setXYZ(k, V.x, V.y, V.z); } } ge.computeVertexNormals(); return new THREE.Mesh(ge, conc); };
+  const V = new T3.Vector3();
+  for (const s of [-1, 1]) mast.add(tube([[0, 0, s * 27], [0, 30, s * 24], [0, 70, s * 15], [0, 105, s * 5.5], [0, 125, s * 1.5]], 6.2, 4.2));
+  mast.add(tube([[0, 118, 0], [0, 150, 0], [0, 180, 0], [0, 200, 0]], 5.2, 1.6));
+  for (const s of [-1, 1]) box(16, 5, 16, 0, 1.5, s * 27, conc, mast);
+  // deck segments from the mast outwards, with their cables
+  const segs = [], cables = [], SL = 25;
+  const cab = (x, y, z) => { const a = new T3.Vector3(0, y, 0), b = new T3.Vector3(x, DY + 1.2, z), d = b.clone().sub(a), m = new THREE.Mesh(new T3.CylinderGeometry(0.32, 0.32, 1, 6), conc); m.position.copy(a).lerp(b, 0.5); m.scale.y = d.length(); m.quaternion.setFromUnitVectors(new T3.Vector3(0, 1, 0), d.normalize()); g.add(m); return m; };
+  for (let i = 0; i < 18; i++) { const x = -(i + 0.5) * SL, s = box(SL + 0.2, 2.6, HW * 2, x, DY, 0, deckM); box(SL + 0.2, 1.1, 0.5, x, DY + 1.8, HW, "#f7f7f5"); box(SL + 0.2, 1.1, 0.5, x, DY + 1.8, -HW, "#f7f7f5"); segs.push({ m: s, d: i }); if (i > 0) for (const sz of [-1, 1]) cables.push({ m: cab(x, 122 + i * 4.3, sz * (HW - 2)), d: i }); }
+  for (let i = 0; i < 7; i++) { const x = (i + 0.5) * SL, s = box(SL + 0.2, 2.6, HW * 2, x, DY, 0, deckM); box(SL + 0.2, 1.1, 0.5, x, DY + 1.8, HW, "#f7f7f5"); box(SL + 0.2, 1.1, 0.5, x, DY + 1.8, -HW, "#f7f7f5"); segs.push({ m: s, d: i * 2.5 }); if (i > 0) for (const sz of [-1, 1]) cables.push({ m: cab(x, 126 + i * 10.5, sz * (HW - 2)), d: i * 2.5 }); }
+  for (let i = 0; i < 6; i++) { const x = 175 + (i + 0.5) * 49.2, s = box(49.4, 2.6, HW * 2, x, DY, 0, deckM); segs.push({ m: s, d: 17 }); const p1 = box(5, DY - 1, 9, 175 + i * 49.2, (DY - 1) / 2, 0, conc); segs.push({ m: p1, d: 17 }); }
+  box(60, DY + 1.3, 60, -480, (DY + 1.3) / 2, 0, "#b9b6ad"); box(60, DY + 1.3, 60, 500, (DY + 1.3) / 2, 0, "#b9b6ad");
+  // the two-tower version and its piers, see-through
+  const ghostM = new THREE.MeshBasicMaterial({ color: "#ff5a3c", transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), ghost = new THREE.Group(); g.add(ghost);
+  for (const x of [-345, -105]) { for (const s of [-1, 1]) box(9, 150, 9, x, 75, s * 21, ghostM, ghost); box(9, 9, 46, x, 148, 0, ghostM, ghost); box(9, 7, 46, x, 95, 0, ghostM, ghost); }
+  const pierM = ghostM.clone(), pg = new THREE.Group(); g.add(pg);
+  for (const x of [-400, -345, -290, -225, -160, -105, -50]) box(14, DY + 8, 44, x, (DY + 8) / 2 - 6, 0, pierM, pg);
+  ghost.traverse((m) => { m.userData.noAO = true; }); pg.traverse((m) => { m.userData.noAO = true; });
+  // the sun
+  const sunM = new THREE.MeshBasicMaterial({ color: "#ffd28a", toneMapped: false, transparent: true, opacity: 0, fog: false }), haloM = new THREE.MeshBasicMaterial({ color: "#ff9a4a", toneMapped: false, transparent: true, opacity: 0, depthWrite: false, fog: false });
+  const sx = num(o.sun_x, -210), sun = new THREE.Mesh(new T3.SphereGeometry(150, 32, 20), sunM), halo = new THREE.Mesh(new T3.SphereGeometry(330, 32, 20), haloM);
+  sun.position.set(sx, 330, -4300); halo.position.copy(sun.position); sun.userData.noAO = halo.userData.noAO = true; g.add(halo); g.add(sun);
+  const barW = new THREE.MeshBasicMaterial({ color: "#58b8ff", toneMapped: false, transparent: true, opacity: 0 }), barE = new THREE.MeshBasicMaterial({ color: "#ffd34d", toneMapped: false, transparent: true, opacity: 0 });
+  for (const sz of [-1, 1]) { box(448, 3, 3, -226, DY + 5, sz * (HW + 4), barW).userData.noAO = true; box(173, 3, 3, 88.5, DY + 5, sz * (HW + 4), barE).userData.noAO = true; }
+  const kspan = keyed(o.spans || [], "v", 0);
+  const kb = keyed(o.build || [{ at: 0, v: 1 }], "v", 1), kt = keyed(o.twin || [], "v", 0), kp = keyed(o.piers || [], "v", 0), ks = keyed(o.sun || [], "v", 0);
+  g.userData.tick = (t) => {
+    const b = clamp(kb(t)), mb = clamp(b / 0.3), sb = clamp((b - 0.3) / 0.7) * 18.5;
+    mast.scale.y = Math.max(0.001, smooth(mb)); mast.visible = b > 0.003;
+    for (const s of segs) s.m.visible = sb > s.d + 0.2; for (const c of cables) c.m.visible = sb > c.d + 0.7;
+    const tw = clamp(kt(t)); ghostM.opacity = 0.42 * tw; ghost.visible = tw > 0.01; const pp = clamp(kp(t)); pierM.opacity = 0.5 * pp; pg.visible = pp > 0.01;
+    const sp = clamp(kspan(t)); barW.opacity = clamp(sp * 2); barE.opacity = clamp(sp * 2 - 1);
+    const s = clamp(ks(t)); sunM.opacity = s; haloM.opacity = 0.28 * s; sun.visible = halo.visible = s > 0.01;
+  };
+  return g;
+};
+
 // ---------------- subduction: a cutaway block of a subduction zone, the way geology diagrams draw it: an ocean plate
 // sliding under a continent, the sea on top, a coastal town and forest. Local units (block 120 wide, front face at
 // z = +depth); o.scale scales it. o.strain [{at, s}] 0..1: the locked edge is dragged down and the coast bulges;

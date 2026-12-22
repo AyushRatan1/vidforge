@@ -5,14 +5,17 @@ published, add it to "Done" and delete it from the backlog.
 
 ## Series
 
-Building Secrets. **Next episode: #6.** (Episodes so far: #1 Taipei 101, #2 Shanghai Tower, #3 Walkie-Talkie, #4 Leaning Tower of Pisa, #5 the walking school.)
+Building Secrets. **Next episode: #8.** (Episodes so far: #1 Taipei 101, #2 Shanghai Tower, #3 Walkie-Talkie, #4 Leaning Tower of Pisa, #5 the walking school, #6 Kiruna Church, #7 Danjiang Bridge.)
 Bump the number after each published episode.
 
 ## Done (newest first)
 
 Add views, "Stayed to watch" % and subscribers gained to each line when you check them (step 2 of the runbook).
 
-- 2026-12-18: #5 Why did this building get up and walk? (Lagena Primary School, Shanghai) https://youtube.com/shorts/oSTP1liVW0w (X: https://x.com/Hypercurioryo/status/2133855941162578041). Teased Kiruna Church.
+- 2026-12-23 (scheduled 19:00 IST): #7 Why does this giant bridge have only one tower? (Danjiang Bridge, Taiwan, opened May 2026) https://youtube.com/shorts/rfUauJWcdts. X post scheduled 19:05. Teases the Oresund bridge-tunnel.
+- 2026-12-22 (scheduled 19:00 IST): #6 Why did Sweden move a whole church 5 km? (Kiruna Church) https://youtube.com/shorts/G26z7QmIabQ. X post scheduled 19:05. Teases the one-tower bridge.
+
+- 2026-12-18: #5 Why did this building get up and walk? (Lagena Primary School, Shanghai) https://youtube.com/shorts/oSTP1liVW0w (X: https://x.com/Hypercurioryo/status/2133855941162578041). Teased Kiruna Church. (22 Dec: 1.3K views, 65.1% stayed, +2 subs: best retention so far)
 
 - 2026-12-16: #4 Why doesn't the Leaning Tower of Pisa fall? https://youtube.com/shorts/4UA7bH2Qqc4 (X: https://x.com/Hypercurioryo/status/2133197036724113862). Teased Marina Bay Sands. (18 Dec: 1.2K views, 56.8% stayed, +2 subs)
 
@@ -31,21 +34,22 @@ Add views, "Stayed to watch" % and subscribers gained to each line when you chec
 
 Pick stories most people haven't heard, with one surprising image (a building walking, a bridge diving into the sea),
 not textbook facts (Eiffel Tower expanding, Pentagon's five sides). Verify everything before writing.
+Structures in the news work well too (search engineering news for the last few months): for example the Zhangjinggao Yangtze
+bridge (set to take the longest-span record) or the new Baltimore Key Bridge design.
 
-1. Why did Sweden move a whole church 5 kilometres? (Kiruna Church, 672 t, moved 19 to 20 Aug 2025 on remote-controlled trailers because the LKAB iron-ore mine is undermining the town; teased at the end of #5)
-2. Why does this bridge turn into a tunnel? (Oresund link, Copenhagen to Malmo: bridge, artificial island, tunnel; airport flight paths and shipping)
-3. Why does the Netherlands have a storm gate as long as the Eiffel Tower is tall? (Maeslantkering: two floating arms swing shut across Rotterdam's waterway)
-4. Why do Amsterdam's canal houses lean forward on purpose? (hoisting beams, goods lifted outside the facade; some also lean from sinking piles)
-5. Why does Chicago's river flow backwards? (the 1900 Sanitary and Ship Canal reversed it)
-6. Why is this airport sinking into the sea? (Kansai International, built on artificial islands)
-7. Why did engineers move a whole lighthouse? (Cape Hatteras Lighthouse, 1999, on rails)
-8. Why is there a giant underground cathedral under Tokyo? (G-Cans flood tunnel)
-9. Why did this New York skyscraper almost fall in secret? (Citicorp Center, 1978 repair)
-10. Why do Japan's old wooden pagodas survive earthquakes? (central shinbashira column)
-11. Why is there a seed vault inside an Arctic mountain? (Svalbard Global Seed Vault)
-12. Why does the Falkirk Wheel turn? (a rotating boat lift that balances itself)
-13. Why doesn't the Petronas Towers' skybridge break? (it slides and pivots as the towers sway)
-14. Why does Marina Bay Sands have a ship on top? (teased at the end of #4 but dropped for fresher topics; make it if viewers ask)
+1. Why does this bridge turn into a tunnel? (Oresund link, Copenhagen to Malmo: bridge, artificial island, tunnel; airport flight paths and shipping)
+2. Why does the Netherlands have a storm gate as long as the Eiffel Tower is tall? (Maeslantkering: two floating arms swing shut across Rotterdam's waterway)
+3. Why do Amsterdam's canal houses lean forward on purpose? (hoisting beams, goods lifted outside the facade; some also lean from sinking piles)
+4. Why does Chicago's river flow backwards? (the 1900 Sanitary and Ship Canal reversed it)
+5. Why is this airport sinking into the sea? (Kansai International, built on artificial islands)
+6. Why did engineers move a whole lighthouse? (Cape Hatteras Lighthouse, 1999, on rails)
+7. Why is there a giant underground cathedral under Tokyo? (G-Cans flood tunnel)
+8. Why did this New York skyscraper almost fall in secret? (Citicorp Center, 1978 repair)
+9. Why do Japan's old wooden pagodas survive earthquakes? (central shinbashira column)
+10. Why is there a seed vault inside an Arctic mountain? (Svalbard Global Seed Vault)
+11. Why does the Falkirk Wheel turn? (a rotating boat lift that balances itself)
+12. Why doesn't the Petronas Towers' skybridge break? (it slides and pivots as the towers sway)
+13. Why does Marina Bay Sands have a ship on top? (teased at the end of #4 but dropped for fresher topics; make it if viewers ask)
 
 Maybe later (well-known, use only with a new angle): Eiffel Tower in summer, Hoover Dam's curve, Millennium Bridge wobble,
 Tokyo Skytree core, Tower Bridge, cooling towers, Venice's piles, Burj Khalifa's setbacks, Tacoma Narrows, Pentagon,

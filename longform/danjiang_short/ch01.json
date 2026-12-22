@@ -1,0 +1,1153 @@
+{
+ "language": "en",
+ "voice": "bm_george",
+ "speed": 1.06,
+ "aspect": "9:16",
+ "fps": 30,
+ "made_for_kids": false,
+ "footage": "off",
+ "transition": "none",
+ "music": {
+  "mood": "epic",
+  "volume": 0.09,
+  "seed": 1224
+ },
+ "captions": {
+  "style": "clean",
+  "y": 0.71,
+  "size": 0.056,
+  "max_words": 1,
+  "width": 0.86,
+  "uppercase": true,
+  "box": "#15181d",
+  "box_alpha": 0.82
+ },
+ "overlay": {
+  "handle": "@Hypercurious-n9o",
+  "progress_bar": false
+ },
+ "sound": {
+  "cuts": "swish",
+  "cut_gain": 0.3,
+  "pops": 0.12,
+  "first": "riser",
+  "first_gain": 0.3,
+  "hits": [
+   {
+    "at": {
+     "scene": "s2",
+     "word": "920"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "word": "200"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "450"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "word": "One"
+    },
+    "kind": "boom",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "longest"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   }
+  ]
+ },
+ "world3d": {
+  "style": "overcast",
+  "terrain": false,
+  "far": 14000,
+  "shadows": true,
+  "look": {
+   "pbr": true,
+   "tone": "aces",
+   "soft": 3,
+   "post": {
+    "bloom": {
+     "strength": 0.3,
+     "threshold": 0.9
+    }
+   }
+  },
+  "env": [
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": 0
+   },
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#6d6fb4",
+    "sky": "#ffb070",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.5,
+    "ambient": 0.3,
+    "sun": 0.4,
+    "sun_color": "#ffb880",
+    "sun_dir": [
+     -10,
+     9,
+     -100
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.1,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.45,
+    "at": {
+     "scene": "s4",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#6d6fb4",
+    "sky": "#ffb070",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.5,
+    "ambient": 0.3,
+    "sun": 0.4,
+    "sun_color": "#ffb880",
+    "sun_dir": [
+     -10,
+     9,
+     -100
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.1,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.45,
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s5",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#3f7fcb",
+    "sky": "#d6e6f1",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     -40,
+     60,
+     70
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#6d6fb4",
+    "sky": "#ffb070",
+    "fog": [
+     2500,
+     11000
+    ],
+    "hemi": 0.5,
+    "ambient": 0.3,
+    "sun": 0.4,
+    "sun_color": "#ffb880",
+    "sun_dir": [
+     -10,
+     9,
+     -100
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.1,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.45,
+    "at": {
+     "scene": "s7",
+     "t": 0
+    }
+   }
+  ],
+  "objects": [
+   {
+    "type": "cityblocks",
+    "area": [
+     560,
+     -1500,
+     2300,
+     1500
+    ],
+    "clear": 0,
+    "n": 420,
+    "h": [
+     12,
+     70
+    ],
+    "seed": 31
+   },
+   {
+    "type": "cityblocks",
+    "area": [
+     -1900,
+     -1300,
+     -640,
+     1300
+    ],
+    "clear": 0,
+    "n": 160,
+    "h": [
+     8,
+     36
+    ],
+    "seed": 12
+   },
+   {
+    "type": "danjiang",
+    "id": "bridge",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "build": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0.6
+      },
+      "v": 1
+     }
+    ],
+    "twin": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Two",
+       "offset": -0.15
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "Two",
+       "offset": 0.15
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "One",
+       "offset": -0.1
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "slender"
+      },
+      "v": 0
+     }
+    ],
+    "piers": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "One",
+       "offset": 0.3
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "fewer",
+       "offset": 0.1
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "water,"
+      },
+      "v": 0
+     }
+    ],
+    "spans": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "450",
+       "offset": -0.2
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "450"
+      },
+      "v": 0.5
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "175",
+       "offset": -0.2
+      },
+      "v": 0.5
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "175"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0
+      },
+      "v": 0
+     }
+    ],
+    "sun": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s7",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s7",
+       "t": 0
+      },
+      "v": 1
+     }
+    ]
+   }
+  ],
+  "camera": [
+   {
+    "at": 0,
+    "pos": [
+     -150,
+     30,
+     170
+    ],
+    "look": [
+     0,
+     118,
+     0
+    ],
+    "fov": 62
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -128,
+     34,
+     190
+    ],
+    "look": [
+     0,
+     122,
+     0
+    ],
+    "fov": 62
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0
+    },
+    "pos": [
+     -760,
+     150,
+     330
+    ],
+    "look": [
+     -60,
+     85,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -700,
+     170,
+     400
+    ],
+    "look": [
+     -60,
+     90,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0
+    },
+    "pos": [
+     -760,
+     300,
+     640
+    ],
+    "look": [
+     -150,
+     40,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -720,
+     320,
+     690
+    ],
+    "look": [
+     -150,
+     40,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0
+    },
+    "pos": [
+     -130,
+     9,
+     900
+    ],
+    "look": [
+     -130,
+     125,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -134,
+     11,
+     870
+    ],
+    "look": [
+     -130,
+     127,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0
+    },
+    "pos": [
+     -620,
+     210,
+     520
+    ],
+    "look": [
+     -190,
+     0,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -580,
+     230,
+     560
+    ],
+    "look": [
+     -190,
+     0,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0
+    },
+    "pos": [
+     330,
+     80,
+     -470
+    ],
+    "look": [
+     -70,
+     95,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     400,
+     95,
+     -400
+    ],
+    "look": [
+     -70,
+     98,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0
+    },
+    "pos": [
+     -150,
+     12,
+     880
+    ],
+    "look": [
+     -125,
+     122,
+     0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 1.0,
+     "offset": 0.6
+    },
+    "pos": [
+     -135,
+     14,
+     850
+    ],
+    "look": [
+     -125,
+     124,
+     0
+    ],
+    "fov": 52
+   }
+  ]
+ },
+ "title": "Why does this giant bridge have only one tower?",
+ "scenes": [
+  {
+   "narration": "Why does this giant bridge have only one tower?",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Building Secrets #7",
+     "x": 0.5,
+     "y": 0.06,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "Why does this giant bridge have only one tower?",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.044,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at": 0.0,
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s1"
+  },
+  {
+   "narration": "This is the Danjiang Bridge in Taiwan. It opened in May 2026: 920 metres long, hanging from a single mast 200 metres tall.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "New Taipei, Taiwan",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "920 m",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "920",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "200 m mast",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 0.05,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "200",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s2"
+  },
+  {
+   "narration": "And that mast isn't even in the middle. There's a 450 metre span on one side, and just 175 on the other.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "450 m",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#7fd0ff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "450",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "175 m",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 0.05,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "175",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s3"
+  },
+  {
+   "narration": "Why? This river mouth is famous for its sunsets. Two towers would frame the sun like a cage. One slender mast leaves the view open.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Tamsui River, looking out to sea",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    }
+   ],
+   "id": "s4"
+  },
+  {
+   "narration": "One tower also means fewer piers in the water, which protects the estuary and its wetland.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [],
+   "id": "s5"
+  },
+  {
+   "narration": "The result is the longest single-mast bridge of its kind in the world, built for typhoons and earthquakes.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "World's longest of its kind",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.046,
+     "color": "#7dff9a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "longest",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s6"
+  },
+  {
+   "narration": "Next: why does this bridge dive into the sea? Follow so you don't miss it.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Next: the bridge that dives",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.05,
+     "color": "#ff9a4a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "Next:",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s7"
+  }
+ ]
+}

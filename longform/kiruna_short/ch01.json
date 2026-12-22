@@ -1,0 +1,1250 @@
+{
+ "language": "en",
+ "voice": "bm_george",
+ "speed": 1.06,
+ "aspect": "9:16",
+ "fps": 30,
+ "made_for_kids": false,
+ "footage": "off",
+ "transition": "none",
+ "music": {
+  "mood": "epic",
+  "volume": 0.09,
+  "seed": 1223
+ },
+ "captions": {
+  "style": "clean",
+  "y": 0.71,
+  "size": 0.056,
+  "max_words": 1,
+  "width": 0.86,
+  "uppercase": true,
+  "box": "#15181d",
+  "box_alpha": 0.82
+ },
+ "overlay": {
+  "handle": "@Hypercurious-n9o",
+  "progress_bar": false
+ },
+ "sound": {
+  "cuts": "swish",
+  "cut_gain": 0.3,
+  "pops": 0.12,
+  "first": "riser",
+  "first_gain": 0.3,
+  "hits": [
+   {
+    "at": {
+     "scene": "s2",
+     "word": "672"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "cracks"
+    },
+    "kind": "boom",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "word": "224"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "half"
+    },
+    "kind": "hit",
+    "gain": 0.35
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "5"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   }
+  ]
+ },
+ "world3d": {
+  "style": "overcast",
+  "terrain": false,
+  "far": 9000,
+  "shadows": true,
+  "look": {
+   "pbr": true,
+   "tone": "aces",
+   "soft": 3,
+   "post": {
+    "bloom": {
+     "strength": 0.3,
+     "threshold": 0.9
+    }
+   }
+  },
+  "env": [
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": 0
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s5",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a86cc",
+    "sky": "#dbe7ee",
+    "fog": [
+     1800,
+     8000
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff3e0",
+    "sun_dir": [
+     40,
+     55,
+     -60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s7",
+     "t": 0
+    }
+   }
+  ],
+  "objects": [
+   {
+    "type": "box",
+    "pos": [
+     0,
+     -1,
+     0
+    ],
+    "w": 9000,
+    "h": 1,
+    "d": 9000,
+    "color": "#7f8c62"
+   },
+   {
+    "type": "kirunasite",
+    "p0": [
+     0,
+     0
+    ],
+    "ctrl": [
+     600,
+     160
+    ],
+    "p1": [
+     1250,
+     -220
+    ],
+    "crack": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "digs",
+       "offset": -0.2
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0.98
+      },
+      "v": 0.93
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0.93
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0
+      },
+      "v": 0
+     }
+    ],
+    "widen": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "widened",
+       "offset": -0.1
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "fit"
+      },
+      "v": 1
+     }
+    ],
+    "edges": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "widened"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "Then"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "rolled"
+      },
+      "v": 0
+     }
+    ],
+    "plot": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s7",
+       "t": 0
+      },
+      "v": 0
+     }
+    ]
+   },
+   {
+    "type": "kirunachurch",
+    "id": "church",
+    "p0": [
+     0,
+     0
+    ],
+    "ctrl": [
+     600,
+     160
+    ],
+    "p1": [
+     1250,
+     -220
+    ],
+    "move": [
+     {
+      "at": 0,
+      "v": 0.3
+     },
+     {
+      "at": {
+       "scene": "s1",
+       "t": 0.99
+      },
+      "v": 0.325
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "word": "Then",
+       "offset": -0.1
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0.99
+      },
+      "v": 0.42
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "t": 0
+      },
+      "v": 0.93
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "kilometres"
+      },
+      "v": 1
+     }
+    ],
+    "rig": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "slid",
+       "offset": -0.2
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0.97
+      },
+      "v": 1
+     }
+    ],
+    "build": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0.4
+      },
+      "v": 1
+     }
+    ]
+   }
+  ],
+  "camera": [
+   {
+    "at": 0,
+    "pos": [
+     438.37,
+     2.2,
+     7.16
+    ],
+    "look": [
+     364.5,
+     15,
+     47.4
+    ],
+    "fov": 58
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     464.33,
+     2.6,
+     8.21
+    ],
+    "look": [
+     395.28,
+     15.5,
+     46.96
+    ],
+    "fov": 58
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0
+    },
+    "pos": [
+     105,
+     38,
+     -110
+    ],
+    "look": [
+     0,
+     15,
+     0
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     125,
+     46,
+     -85
+    ],
+    "look": [
+     0,
+     16,
+     0
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0
+    },
+    "pos": [
+     330,
+     300,
+     470
+    ],
+    "look": [
+     -330,
+     0,
+     90
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     300,
+     330,
+     430
+    ],
+    "look": [
+     -330,
+     0,
+     90
+    ],
+    "fov": 54
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0
+    },
+    "pos": [
+     50,
+     2.4,
+     -46
+    ],
+    "look": [
+     4,
+     6,
+     -4
+    ],
+    "fov": 62
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     44,
+     2.6,
+     -41
+    ],
+    "look": [
+     4,
+     6.5,
+     -4
+    ],
+    "fov": 62
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0
+    },
+    "pos": [
+     363.04,
+     58,
+     -5.94
+    ],
+    "look": [
+     203.99,
+     4,
+     39.94
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "Then",
+     "offset": -0.012
+    },
+    "pos": [
+     381.24,
+     66,
+     7.05
+    ],
+    "look": [
+     203.99,
+     4,
+     39.94
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "Then"
+    },
+    "pos": [
+     239.2,
+     14,
+     -13.52
+    ],
+    "look": [
+     120.5,
+     14,
+     26.6
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     615.77,
+     16,
+     -32.28
+    ],
+    "look": [
+     512.82,
+     14,
+     39.14
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0
+    },
+    "pos": [
+     1145.47,
+     60,
+     -378.98
+    ],
+    "look": [
+     1211.15,
+     10,
+     -197.29
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     1176.42,
+     66,
+     -385.49
+    ],
+    "look": [
+     1224.1,
+     10,
+     -204.86
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0
+    },
+    "pos": [
+     1287.77,
+     12,
+     -313.9
+    ],
+    "look": [
+     1250.0,
+     17,
+     -220.0
+    ],
+    "fov": 52
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 1.0,
+     "offset": 0.6
+    },
+    "pos": [
+     1304.19,
+     15,
+     -309.6
+    ],
+    "look": [
+     1250.0,
+     18,
+     -220.0
+    ],
+    "fov": 52
+   }
+  ]
+ },
+ "title": "Why did Sweden move a whole church 5 kilometres?",
+ "scenes": [
+  {
+   "narration": "Why did Sweden move a whole church 5 kilometres?",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Building Secrets #6",
+     "x": 0.5,
+     "y": 0.06,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "Why did Sweden move a whole church 5 km?",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.046,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at": 0.0,
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s1"
+  },
+  {
+   "narration": "This is Kiruna Church, in Sweden's Arctic. Built of wood in 1912, it's 40 metres wide and weighs 672 tonnes.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Kiruna, Sweden",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "672 tonnes",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "672",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s2"
+  },
+  {
+   "narration": "The problem is underneath. Kiruna sits beside Europe's biggest underground mine, and as it digs deeper, the ground under the town cracks and sinks.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "LKAB iron ore mine",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    }
+   ],
+   "id": "s3"
+  },
+  {
+   "narration": "So engineers slid steel beams under the church, then rolled in remote-controlled trailers with 224 wheels.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "224 wheels",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "224",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s4"
+  },
+  {
+   "narration": "A road was widened from 9 metres to 24 to fit it. Then it rolled at half a kilometre an hour, slower than walking.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "9 m to 24 m",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.056,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "9",
+     "until_word": "Then",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "0.5 km/h",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#7fd0ff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "half",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s5"
+  },
+  {
+   "narration": "Two days later, in August 2025, it reached its new home, 5 kilometres away, in one piece.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "20 August 2025",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "5 km",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#7dff9a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "5",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s6"
+  },
+  {
+   "narration": "Next: why does this giant bridge have only one tower? Follow so you don't miss it.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Next: the one-tower bridge",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.05,
+     "color": "#ff9a4a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "Next:",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s7"
+  }
+ ]
+}
