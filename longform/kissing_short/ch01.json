@@ -1,0 +1,1363 @@
+{
+ "language": "en",
+ "voice": "bm_george",
+ "speed": 1.06,
+ "aspect": "9:16",
+ "fps": 30,
+ "made_for_kids": false,
+ "footage": "off",
+ "transition": "none",
+ "music": {
+  "mood": "epic",
+  "volume": 0.09,
+  "seed": 1229
+ },
+ "captions": {
+  "style": "clean",
+  "y": 0.71,
+  "size": 0.056,
+  "max_words": 1,
+  "width": 0.86,
+  "uppercase": true,
+  "box": "#15181d",
+  "box_alpha": 0.82
+ },
+ "overlay": {
+  "handle": "@Hypercurious-n9o",
+  "progress_bar": false
+ },
+ "sound": {
+  "cuts": "swish",
+  "cut_gain": 0.3,
+  "pops": 0.12,
+  "first": "riser",
+  "first_gain": 0.3,
+  "hits": [
+   {
+    "at": {
+     "scene": "s2",
+     "word": "disease,"
+    },
+    "kind": "hit",
+    "gain": 0.35
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "21"
+    },
+    "kind": "boom",
+    "gain": 0.45
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "word": "4,500"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "46"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   }
+  ]
+ },
+ "world3d": {
+  "style": "overcast",
+  "terrain": false,
+  "far": 3000,
+  "shadows": true,
+  "look": {
+   "pbr": true,
+   "tone": "aces",
+   "soft": 3,
+   "post": {
+    "bloom": {
+     "strength": 0.3,
+     "threshold": 0.9
+    }
+   }
+  },
+  "env": [
+   {
+    "sky_top": "#4f6db0",
+    "sky": "#ffc58a",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.7,
+    "sun_color": "#ffd2a0",
+    "sun_dir": [
+     -50,
+     30,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.6,
+    "at": 0
+   },
+   {
+    "sky_top": "#4f6db0",
+    "sky": "#ffc58a",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.7,
+    "sun_color": "#ffd2a0",
+    "sun_dir": [
+     -50,
+     30,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.6,
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     40,
+     70,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     40,
+     70,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     40,
+     70,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     40,
+     70,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4f6db0",
+    "sky": "#ffc58a",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.7,
+    "sun_color": "#ffd2a0",
+    "sun_dir": [
+     -50,
+     30,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.6,
+    "at": {
+     "scene": "s4",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4f6db0",
+    "sky": "#ffc58a",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.7,
+    "sun_color": "#ffd2a0",
+    "sun_dir": [
+     -50,
+     30,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.6,
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     40,
+     70,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s5",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.9,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     40,
+     70,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4f6db0",
+    "sky": "#ffc58a",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.7,
+    "sun_color": "#ffd2a0",
+    "sun_dir": [
+     -50,
+     30,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.6,
+    "at": {
+     "scene": "s6",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4f6db0",
+    "sky": "#ffc58a",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.7,
+    "sun_color": "#ffd2a0",
+    "sun_dir": [
+     -50,
+     30,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.6,
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4f6db0",
+    "sky": "#ffc58a",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.7,
+    "sun_color": "#ffd2a0",
+    "sun_dir": [
+     -50,
+     30,
+     60
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.6,
+    "at": {
+     "scene": "s7",
+     "t": 0
+    }
+   }
+  ],
+  "objects": [
+   {
+    "type": "savanna",
+    "clear": [
+     [
+      0,
+      0,
+      1.0
+     ],
+     [
+      0,
+      3,
+      1.8
+     ],
+     [
+      1.4,
+      2.0,
+      1.7
+     ],
+     [
+      -1.3,
+      2.4,
+      1.7
+     ]
+    ],
+    "n": 9000
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     -0.187,
+     0,
+     0
+    ],
+    "rot": 90,
+    "skin": "#5f3822",
+    "beard": true,
+    "wear": 1,
+    "pose": [
+     {
+      "at": 0,
+      "pose": "near"
+     },
+     {
+      "at": {
+       "scene": "s1",
+       "word": "kissing",
+       "offset": -0.5
+      },
+      "pose": "kiss"
+     }
+    ],
+    "tilt": 0.22,
+    "still": true,
+    "blend": 0.9
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     0.187,
+     0,
+     0
+    ],
+    "rot": -90,
+    "skin": "#7a4a2e",
+    "hair": "#1d1410",
+    "long": true,
+    "wear": 1,
+    "hide": "#6e5a44",
+    "pose": [
+     {
+      "at": 0,
+      "pose": "near"
+     },
+     {
+      "at": {
+       "scene": "s1",
+       "word": "kissing",
+       "offset": -0.5
+      },
+      "pose": "kiss"
+     }
+    ],
+    "tilt": 0.22,
+    "still": true,
+    "brow": false,
+    "phase": 1.5,
+    "seed": 7,
+    "blend": 0.9
+   },
+   {
+    "type": "savanna",
+    "pos": [
+     2500,
+     0,
+     0
+    ],
+    "seed": 11,
+    "clear": [
+     [
+      0,
+      0,
+      1.0
+     ],
+     [
+      0,
+      3,
+      1.8
+     ]
+    ],
+    "n": 7000
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     2499.813,
+     0,
+     0
+    ],
+    "rot": 90,
+    "skin": "#5f3822",
+    "beard": true,
+    "wear": 1,
+    "pose": "kiss",
+    "tilt": 0.22,
+    "still": true
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     2500.187,
+     0,
+     0
+    ],
+    "rot": -90,
+    "skin": "#c99a78",
+    "hair": "#7a3a1c",
+    "long": true,
+    "wear": 1,
+    "hide": "#6e5a44",
+    "pose": "kiss",
+    "tilt": 0.22,
+    "still": true,
+    "brow": true,
+    "phase": 1.5,
+    "seed": 7
+   },
+   {
+    "type": "germs",
+    "a": [
+     -0.16,
+     1.63,
+     0.02
+    ],
+    "b": [
+     0.16,
+     1.63,
+     0.02
+    ],
+    "size": 0.007,
+    "spread": 0.3,
+    "n": 90,
+    "op": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "spread",
+       "offset": -0.2
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "disease,"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0.98
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0
+      },
+      "v": 0
+     }
+    ]
+   },
+   {
+    "type": "savanna",
+    "pos": [
+     5000,
+     0,
+     0
+    ],
+    "seed": 21,
+    "ground": "#6f7d3c",
+    "clear": [
+     [
+      0,
+      0,
+      1.0
+     ],
+     [
+      0,
+      3,
+      2.4
+     ]
+    ],
+    "n": 5000
+   },
+   {
+    "type": "hominin",
+    "ape": true,
+    "fur": "#b5561f",
+    "skin": "#5a4038",
+    "pos": [
+     4999.535,
+     0,
+     0
+    ],
+    "rot": 90,
+    "pose": [
+     {
+      "at": 0,
+      "pose": "squat"
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "Chimps,"
+      },
+      "pose": "squatkiss"
+     }
+    ],
+    "still": true,
+    "tilt": 0.15
+   },
+   {
+    "type": "hominin",
+    "ape": true,
+    "fur": "#a04a1a",
+    "skin": "#5a4038",
+    "pos": [
+     5000.465,
+     0,
+     0
+    ],
+    "rot": -90,
+    "pose": [
+     {
+      "at": 0,
+      "pose": "squat"
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "Chimps,"
+      },
+      "pose": "squatkiss"
+     }
+    ],
+    "still": true,
+    "tilt": 0.15,
+    "phase": 2
+   },
+   {
+    "type": "kisstree",
+    "pos": [
+     8000,
+     0,
+     0
+    ],
+    "grow": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "Oxford"
+      },
+      "v": 0.02
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "million"
+      },
+      "v": 1
+     }
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "Orangutans",
+    "pos": [
+     7998.5,
+     8.75,
+     0
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s3",
+       "word": "21"
+      },
+      "to": {
+       "scene": "s3",
+       "t": 0.99
+      }
+     }
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "Chimps, bonobos",
+    "pos": [
+     7999.25,
+     9.5,
+     0
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s3",
+       "word": "21"
+      },
+      "to": {
+       "scene": "s3",
+       "t": 0.99
+      }
+     }
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "Neanderthals",
+    "pos": [
+     8000.6,
+     10.25,
+     0
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s3",
+       "word": "21"
+      },
+      "to": {
+       "scene": "s3",
+       "t": 0.99
+      }
+     }
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "Us",
+    "pos": [
+     8001.75,
+     8.75,
+     0
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s3",
+       "word": "21"
+      },
+      "to": {
+       "scene": "s3",
+       "t": 0.99
+      }
+     }
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "First kiss",
+    "pos": [
+     8000,
+     -0.8,
+     0
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s3",
+       "word": "traced"
+      },
+      "to": {
+       "scene": "s3",
+       "t": 0.99
+      }
+     }
+    ]
+   },
+   {
+    "type": "claytablet",
+    "pos": [
+     11000,
+     0,
+     0
+    ],
+    "read": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0.1
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0.95
+      },
+      "v": 1
+     }
+    ]
+   }
+  ],
+  "camera": [
+   {
+    "at": 0,
+    "pos": [
+     0.5,
+     1.5,
+     2.6
+    ],
+    "look": [
+     0,
+     1.45,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     0.25,
+     1.55,
+     1.9
+    ],
+    "look": [
+     0,
+     1.52,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0
+    },
+    "pos": [
+     0.1,
+     1.62,
+     1.15
+    ],
+    "look": [
+     0,
+     1.6,
+     0
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -0.1,
+     1.62,
+     0.95
+    ],
+    "look": [
+     0,
+     1.6,
+     0
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0
+    },
+    "pos": [
+     5000.5,
+     0.9,
+     3.0
+    ],
+    "look": [
+     5000,
+     0.85,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "Oxford",
+     "offset": -0.012
+    },
+    "pos": [
+     5000.2,
+     0.95,
+     2.4
+    ],
+    "look": [
+     5000,
+     0.9,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "Oxford"
+    },
+    "pos": [
+     8000,
+     4.6,
+     16
+    ],
+    "look": [
+     8000,
+     4.6,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     8000,
+     4.9,
+     15
+    ],
+    "look": [
+     8000,
+     4.9,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0
+    },
+    "pos": [
+     2499.1,
+     1.4,
+     2.7
+    ],
+    "look": [
+     2500,
+     1.4,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     2500.5,
+     1.5,
+     2.0
+    ],
+    "look": [
+     2500,
+     1.5,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0
+    },
+    "pos": [
+     11000.9,
+     1.3,
+     3.2
+    ],
+    "look": [
+     11000,
+     1.0,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     10999.8,
+     1.1,
+     2.5
+    ],
+    "look": [
+     11000,
+     0.98,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0
+    },
+    "pos": [
+     -0.6,
+     1.58,
+     1.3
+    ],
+    "look": [
+     0,
+     1.58,
+     0
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "Another",
+     "offset": -0.012
+    },
+    "pos": [
+     -0.3,
+     1.58,
+     1.15
+    ],
+    "look": [
+     0,
+     1.58,
+     0
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "Another"
+    },
+    "pos": [
+     1.6,
+     1.0,
+     3.4
+    ],
+    "look": [
+     0,
+     1.15,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     1.0,
+     1.1,
+     3.0
+    ],
+    "look": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0
+    },
+    "pos": [
+     -1.4,
+     0.9,
+     3.8
+    ],
+    "look": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 1.0,
+     "offset": 0.6
+    },
+    "pos": [
+     -0.8,
+     1.0,
+     3.4
+    ],
+    "look": [
+     0,
+     1.22,
+     0
+    ],
+    "fov": 50
+   }
+  ]
+ },
+ "title": "Why did humans start kissing?",
+ "scenes": [
+  {
+   "narration": "Why did humans start kissing?",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Ancient Humans #2",
+     "x": 0.5,
+     "y": 0.06,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "Why did humans start kissing?",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.056,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at": 0.0,
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s1"
+  },
+  {
+   "narration": "It's a bit of a mystery. Kissing can spread disease, and it has no obvious survival benefit. So why do it?",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [],
+   "id": "s2"
+  },
+  {
+   "narration": "For a start, it's older than us. Chimps, bonobos and orangutans kiss too. Oxford scientists traced it back to an ape ancestor, up to 21 million years ago.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "21 million years ago",
+     "x": 0.5,
+     "y": 0.05,
+     "size": 0.048,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "21",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s3"
+  },
+  {
+   "narration": "Neanderthals probably kissed as well. We shared mouth microbes and had children with them, so humans and Neanderthals likely kissed each other.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Human + Neanderthal",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    }
+   ],
+   "id": "s4"
+  },
+  {
+   "narration": "The oldest written kisses are on clay tablets from Mesopotamia, 4,500 years old.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "4,500 years old",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#7fd0ff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "4,500",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s5"
+  },
+  {
+   "narration": "As for why, one idea is that it's a close-up test of a partner. Another is that it builds a bond. But it's not universal. Romantic kissing is documented in only 46 percent of cultures.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "46% of cultures",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#7dff9a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "46",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s6"
+  },
+  {
+   "narration": "Next: how did ancient humans sleep without beds? Follow so you don't miss it.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Next: the first beds",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.056,
+     "color": "#ff9a4a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "Next:",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s7"
+  }
+ ]
+}

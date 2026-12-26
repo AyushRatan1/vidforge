@@ -15,6 +15,9 @@ Add views, "Stayed to watch" % and subscribers gained to each line when you chec
 - 2026-12-23 (scheduled 19:00 IST): #7 Why does this giant bridge have only one tower? (Danjiang Bridge, Taiwan, opened May 2026) https://youtube.com/shorts/rfUauJWcdts. X post scheduled 19:05. Teases the Oresund bridge-tunnel.
 - 2026-12-22 (scheduled 19:00 IST): #6 Why did Sweden move a whole church 5 km? (Kiruna Church) https://youtube.com/shorts/G26z7QmIabQ. X post scheduled 19:05. Teases the one-tower bridge.
 
+- READY, NOT YET POSTED (browser was offline 27 Dec 02:40 IST): Ancient Humans #1 How did humans survive without clothes? media: shorts/2026-12-27/noclothes.mp4, copy in longform/noclothes_short/. Publish straight away. Teases kissing.
+- READY, NOT YET SCHEDULED: Ancient Humans #2 Why did humans start kissing? media: shorts/2026-12-28/kissing.mp4, copy in longform/kissing_short/. Schedule 28 Dec 19:00 IST (X 19:05). Teases "how did ancient humans sleep without beds?", so make that next.
+
 - 2026-12-18: #5 Why did this building get up and walk? (Lagena Primary School, Shanghai) https://youtube.com/shorts/oSTP1liVW0w (X: https://x.com/Hypercurioryo/status/2133855941162578041). Teased Kiruna Church. (22 Dec: 1.3K views, 65.1% stayed, +2 subs: best retention so far)
 
 - 2026-12-16: #4 Why doesn't the Leaning Tower of Pisa fall? https://youtube.com/shorts/4UA7bH2Qqc4 (X: https://x.com/Hypercurioryo/status/2133197036724113862). Teased Marina Bay Sands. (18 Dec: 1.2K views, 56.8% stayed, +2 subs)

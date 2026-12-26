@@ -1,0 +1,1433 @@
+{
+ "language": "en",
+ "voice": "bm_george",
+ "speed": 1.06,
+ "aspect": "9:16",
+ "fps": 30,
+ "made_for_kids": false,
+ "footage": "off",
+ "transition": "none",
+ "music": {
+  "mood": "epic",
+  "volume": 0.09,
+  "seed": 1228
+ },
+ "captions": {
+  "style": "clean",
+  "y": 0.71,
+  "size": 0.056,
+  "max_words": 1,
+  "width": 0.86,
+  "uppercase": true,
+  "box": "#15181d",
+  "box_alpha": 0.82
+ },
+ "overlay": {
+  "handle": "@Hypercurious-n9o",
+  "progress_bar": false
+ },
+ "sound": {
+  "cuts": "swish",
+  "cut_gain": 0.3,
+  "pops": 0.12,
+  "first": "riser",
+  "first_gain": 0.3,
+  "hits": [
+   {
+    "at": {
+     "scene": "s2",
+     "word": "million"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "word": "170,000"
+    },
+    "kind": "hit",
+    "gain": 0.4
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "sweat."
+    },
+    "kind": "hit",
+    "gain": 0.35
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "word": "darker"
+    },
+    "kind": "hit",
+    "gain": 0.35
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "word": "Lice."
+    },
+    "kind": "boom",
+    "gain": 0.45
+   }
+  ]
+ },
+ "world3d": {
+  "style": "overcast",
+  "terrain": false,
+  "far": 3000,
+  "shadows": true,
+  "look": {
+   "pbr": true,
+   "tone": "aces",
+   "soft": 3,
+   "post": {
+    "bloom": {
+     "strength": 0.3,
+     "threshold": 0.9
+    }
+   }
+  },
+  "env": [
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": 0
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s2",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s3",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s4",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#0f1c3c",
+    "sky": "#2c3f66",
+    "fog": [
+     60,
+     500
+    ],
+    "hemi": 0.22,
+    "ambient": 0.16,
+    "sun": 0.35,
+    "sun_color": "#a8c0ff",
+    "sun_dir": [
+     -30,
+     60,
+     -50
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "night",
+    "bg": "dome",
+    "env_intensity": 0.25,
+    "at": {
+     "scene": "s5",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#0f1c3c",
+    "sky": "#2c3f66",
+    "fog": [
+     60,
+     500
+    ],
+    "hemi": 0.22,
+    "ambient": 0.16,
+    "sun": 0.35,
+    "sun_color": "#a8c0ff",
+    "sun_dir": [
+     -30,
+     60,
+     -50
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "night",
+    "bg": "dome",
+    "env_intensity": 0.25,
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s6",
+     "t": 0
+    }
+   },
+   {
+    "sky_top": "#4a8fd0",
+    "sky": "#efe0bd",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 2.0,
+    "sun_color": "#fff0d4",
+    "sun_dir": [
+     50,
+     80,
+     45
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "clear",
+    "bg": "dome",
+    "env_intensity": 0.7,
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    }
+   },
+   {
+    "sky_top": "#3a5590",
+    "sky": "#ffb877",
+    "fog": [
+     260,
+     1400
+    ],
+    "hemi": 0.34,
+    "ambient": 0.13,
+    "sun": 1.5,
+    "sun_color": "#ffc48a",
+    "sun_dir": [
+     -60,
+     22,
+     50
+    ],
+    "cloud": "#ffffff",
+    "ocean": "#1f4e6b",
+    "exposure": 1.0,
+    "hdri": "sunset",
+    "bg": "dome",
+    "env_intensity": 0.5,
+    "at": {
+     "scene": "s7",
+     "t": 0
+    }
+   }
+  ],
+  "objects": [
+   {
+    "type": "savanna",
+    "clear": [
+     [
+      0,
+      0,
+      0.3
+     ],
+     [
+      0,
+      3.3,
+      1.9
+     ],
+     [
+      1.4,
+      2.6,
+      1.2
+     ],
+     [
+      -1.4,
+      2.6,
+      1.2
+     ]
+    ],
+    "tall": 0.86,
+    "n": 18000,
+    "near": 0.35
+   },
+   {
+    "type": "hominin",
+    "id": "a",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "skin": "#b98a68",
+    "skin2": "#5a3320",
+    "beard": true,
+    "spear": true,
+    "pose": [
+     {
+      "at": 0,
+      "pose": "spear"
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0
+      },
+      "pose": "shade"
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "pose": "spear"
+     }
+    ],
+    "tone": [
+     {
+      "at": 0,
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 0.45
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "million",
+       "offset": 0.6
+      },
+      "v": 0.45
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "clothes"
+      },
+      "v": 0.95
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0.95
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0
+      },
+      "v": 0.8
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0.8
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "darkened",
+       "offset": -0.6
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "word": "darkened",
+       "offset": 0.5
+      },
+      "v": 1
+     }
+    ],
+    "fuzz": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "t": 0
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "fur"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "million"
+      },
+      "v": 0
+     }
+    ],
+    "wear": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "clothes"
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "170,000"
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "That's",
+       "offset": 0.2
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s2",
+       "word": "long"
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s7",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s7",
+       "t": 0
+      },
+      "v": 1
+     }
+    ],
+    "sweat": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "sweat."
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0
+      },
+      "v": 0
+     }
+    ]
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     -1.5,
+     0,
+     -1.6
+    ],
+    "rot": 12,
+    "skin": "#6b4028",
+    "long": true,
+    "pose": "stand",
+    "phase": 2,
+    "seed": 5
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     1.7,
+     0,
+     -2.2
+    ],
+    "rot": -14,
+    "skin": "#5a3320",
+    "pose": "stand",
+    "phase": 4,
+    "seed": 9
+   },
+   {
+    "type": "antelope",
+    "pos": [
+     -4,
+     0,
+     -9
+    ],
+    "rot": 0,
+    "run": [
+     {
+      "at": 0,
+      "v": -60
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "African",
+       "offset": -0.2
+      },
+      "v": -9
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "furry"
+      },
+      "v": 4
+     },
+     {
+      "at": 999,
+      "v": 4
+     }
+    ],
+    "tired": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "furry"
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s3",
+       "word": "overheated.",
+       "offset": -0.1
+      },
+      "v": 1
+     }
+    ]
+   },
+   {
+    "type": "sunshield",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "op": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s4",
+       "t": 0.12
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0,
+       "offset": -0.02
+      },
+      "v": 1
+     },
+     {
+      "at": {
+       "scene": "s5",
+       "t": 0
+      },
+      "v": 0
+     }
+    ]
+   },
+   {
+    "type": "firecamp",
+    "pos": [
+     3000,
+     0,
+     0
+    ]
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     2999.05,
+     0,
+     0.75
+    ],
+    "rot": 128,
+    "skin": "#5a3320",
+    "beard": true,
+    "pose": "warm"
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     2999.75,
+     0,
+     1.2
+    ],
+    "rot": 168,
+    "skin": "#6b4028",
+    "long": true,
+    "pose": "sit",
+    "phase": 2
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     3000.25,
+     0,
+     1.2
+    ],
+    "rot": 192,
+    "skin": "#4d2c1b",
+    "pose": "sit",
+    "phase": 3
+   },
+   {
+    "type": "hominin",
+    "pos": [
+     3000.98,
+     0,
+     0.7
+    ],
+    "rot": 234,
+    "skin": "#6b4028",
+    "long": true,
+    "pose": "warm",
+    "phase": 5,
+    "seed": 8
+   },
+   {
+    "type": "licesplit",
+    "pos": [
+     6000,
+     0,
+     0
+    ],
+    "split": [
+     {
+      "at": 0,
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "DNA",
+       "offset": -0.2
+      },
+      "v": 0
+     },
+     {
+      "at": {
+       "scene": "s6",
+       "word": "head"
+      },
+      "v": 1
+     }
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "Head louse",
+    "pos": [
+     5998.9,
+     1.75,
+     -0.6
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s6",
+       "word": "head"
+      },
+      "to": {
+       "scene": "s6",
+       "t": 0.99
+      }
+     }
+    ]
+   },
+   {
+    "type": "tag",
+    "text": "Body louse",
+    "pos": [
+     6001.1,
+     1.75,
+     -0.6
+    ],
+    "show": [
+     {
+      "from": {
+       "scene": "s6",
+       "word": "head"
+      },
+      "to": {
+       "scene": "s6",
+       "t": 0.99
+      }
+     }
+    ]
+   }
+  ],
+  "camera": [
+   {
+    "at": 0,
+    "pos": [
+     0.5,
+     1.15,
+     4.6
+    ],
+    "look": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     0.35,
+     1.2,
+     3.7
+    ],
+    "look": [
+     0,
+     1.25,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s2",
+     "t": 0
+    },
+    "pos": [
+     -1.5,
+     1.35,
+     3.5
+    ],
+    "look": [
+     0,
+     1.08,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     1.3,
+     1.35,
+     3.4
+    ],
+    "look": [
+     0,
+     1.1,
+     0
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "t": 0
+    },
+    "pos": [
+     0.35,
+     1.52,
+     1.25
+    ],
+    "look": [
+     0,
+     1.45,
+     0
+    ],
+    "fov": 44
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "African",
+     "offset": -0.012
+    },
+    "pos": [
+     0.2,
+     1.5,
+     1.05
+    ],
+    "look": [
+     0,
+     1.44,
+     0
+    ],
+    "fov": 44
+   },
+   {
+    "at": {
+     "scene": "s3",
+     "word": "African"
+    },
+    "pos": [
+     1.5,
+     1.7,
+     -1.5
+    ],
+    "look": [
+     -2,
+     1.0,
+     -9
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     1.5,
+     1.6,
+     -3.2
+    ],
+    "look": [
+     0.1,
+     0.9,
+     -9
+    ],
+    "fov": 46
+   },
+   {
+    "at": {
+     "scene": "s4",
+     "t": 0
+    },
+    "pos": [
+     -0.9,
+     1.1,
+     3.6
+    ],
+    "look": [
+     0.1,
+     1.25,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     -0.5,
+     1.15,
+     3.1
+    ],
+    "look": [
+     0.1,
+     1.3,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s5",
+     "t": 0
+    },
+    "pos": [
+     3000.3,
+     1.25,
+     -4.6
+    ],
+    "look": [
+     3000,
+     0.75,
+     0.6
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     2999.8,
+     1.2,
+     -3.8
+    ],
+    "look": [
+     3000,
+     0.75,
+     0.6
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s6",
+     "t": 0
+    },
+    "pos": [
+     6000.6,
+     3.0,
+     5.6
+    ],
+    "look": [
+     6000,
+     0.6,
+     -0.1
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0,
+     "offset": -0.012
+    },
+    "pos": [
+     6000,
+     5.0,
+     8.2
+    ],
+    "look": [
+     6000,
+     0.7,
+     -0.2
+    ],
+    "fov": 48
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 0
+    },
+    "pos": [
+     1.1,
+     1.0,
+     3.6
+    ],
+    "look": [
+     0,
+     1.25,
+     0
+    ],
+    "fov": 50
+   },
+   {
+    "at": {
+     "scene": "s7",
+     "t": 1.0,
+     "offset": 0.6
+    },
+    "pos": [
+     0.6,
+     1.1,
+     3.2
+    ],
+    "look": [
+     0,
+     1.28,
+     0
+    ],
+    "fov": 50
+   }
+  ]
+ },
+ "title": "How did humans survive without clothes?",
+ "scenes": [
+  {
+   "narration": "How did humans survive without clothes?",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Ancient Humans #1",
+     "x": 0.5,
+     "y": 0.06,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    },
+    {
+     "type": "text",
+     "text": "How did humans survive without clothes?",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.05,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at": 0.0,
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s1"
+  },
+  {
+   "narration": "Our ancestors lost their fur about a million years ago. But clothes may have come only 170,000 years ago. That's a very long time with nothing on.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Fur gone: 1 million years ago",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.042,
+     "color": "#ffffff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "million",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    },
+    {
+     "type": "text",
+     "text": "Clothes: 170,000 years ago",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 0.042,
+     "color": "#ffd54a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "170,000",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s2"
+  },
+  {
+   "narration": "Trick one: sweat. Bare skin has two to five million sweat glands. In the African heat, humans stayed cool while furry animals overheated.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "2 to 5 million sweat glands",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.044,
+     "color": "#7fd0ff",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "five",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s3"
+  },
+  {
+   "narration": "Trick two: darker skin. As the fur disappeared, skin likely darkened, a built-in shield from the burning sun.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Natural sunscreen",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.03,
+     "color": "#ffffff",
+     "bg": "#14181f",
+     "bg_alpha": 0.82,
+     "style": "label",
+     "stroke": false,
+     "enter": "fade",
+     "at": 0.05
+    }
+   ],
+   "id": "s4"
+  },
+  {
+   "narration": "And on cold nights? Shelter, body heat, and later, fire.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [],
+   "id": "s5"
+  },
+  {
+   "narration": "So how do we know when clothes began? Lice. Body lice live in clothing, and their DNA split from head lice around 170,000 years ago.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "The clue: lice",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.064,
+     "color": "#7dff9a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "Lice.",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s6"
+  },
+  {
+   "narration": "Next: why did humans start kissing? Follow so you don't miss it.",
+   "background": {
+    "type": "world3d"
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "Next: the first kiss",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.056,
+     "color": "#ff9a4a",
+     "style": "title",
+     "stroke": false,
+     "shadow": true,
+     "enter": "pop",
+     "at_word": "Next:",
+     "bg": "#0b0f16",
+     "bg_alpha": 0.55
+    }
+   ],
+   "id": "s7"
+  }
+ ]
+}
